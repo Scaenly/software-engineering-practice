@@ -70,7 +70,7 @@ export default function App() {
 
   const [startTime, setStartTime] = useState('09:00');
   const [endTime, setEndTime] = useState('10:00');
-  const [result, setResult] = useState<CheckedSlot | null>(null);
+  const [hasChecked, setHasChecked] = useState(false);
 
   const selectedRoom = useMemo(
     () => rooms.find((room) => room.id === selectedRoomId) ?? null,
@@ -101,15 +101,14 @@ export default function App() {
   const startMin = timeToMinutes(startTime);
   const endMin = timeToMinutes(endTime);
 
-  function handleCheck(e: React.FormEvent) {
-    e.preventDefault();
+  const result = useMemo<CheckedSlot | null>(() => {
+    if (!hasChecked) return null;
 
     if (startMin === null || endMin === null) {
-      setResult({
+      return {
         available: false,
         reasons: ['Enter valid times in HH:MM (24-hour) format.'],
-      });
-      return;
+      };
     }
 
     const roomBookings = selectedRoom
@@ -133,7 +132,7 @@ export default function App() {
       bookings,
     );
 
-    setResult({
+    return {
       available,
       reasons,
       explanationInput: selectedRoom ? {
@@ -143,7 +142,12 @@ export default function App() {
         isAvailable: available,
         reasonCode,
       } : undefined,
-    });
+    };
+  }, [hasChecked, startMin, endMin, nowMinutes, selectedRoom, bookings, startTime, endTime]);
+
+  function handleCheck(event: React.FormEvent) {
+    event.preventDefault();
+    setHasChecked(true);
   }
 
   return (
@@ -191,7 +195,7 @@ export default function App() {
               rooms={rooms}
               selectedRoomId={selectedRoomId}
               onSelect={(roomId) => {
-                if (roomId !== selectedRoomId) setResult(null);
+                if (roomId !== selectedRoomId) setHasChecked(false);
                 setSelectedRoomId(roomId);
               }}
               bookingsByRoom={bookingsByRoom}
@@ -226,7 +230,7 @@ export default function App() {
                     value={startTime}
                     onChange={(e) => {
                       setStartTime(e.target.value);
-                      setResult(null);
+                      setHasChecked(false);
                     }}
                     className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono tabular-nums focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-200"
                     aria-label="Start time"
@@ -242,7 +246,7 @@ export default function App() {
                     value={endTime}
                     onChange={(e) => {
                       setEndTime(e.target.value);
-                      setResult(null);
+                      setHasChecked(false);
                     }}
                     className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono tabular-nums focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-200"
                     aria-label="End time"
