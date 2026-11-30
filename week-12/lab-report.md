@@ -105,45 +105,53 @@ How each build will **show** the criterion: the field, the message, the rule.
 
 | Part | File in `app/` (and function) | What it does |
 | --- | --- | --- |
-| Validation | | |
-| Availability calculation | | |
-| UI display | | |
+| Validation | app/src/validation.ts, parseClock and validateSlot | Strict HH:MM, whole positive minutes, same-day end. |
+| Availability calculation | app/src/checkAvailability.ts, checkAvailability; app/src/booking.ts, availabilityReason | Adapter calls unchanged ordered rule engine and returns the three contract outputs. |
+| UI display | app/src/App.tsx, App | Four controls, readonly B1/B2, escaped React text, stale result cleared on edits. |
 
 ### 4.2 How to run it
 
 ```text
-(paste here)
+cd week-12/app
+npm ci
+npm test
+npm run typecheck
+npm run build
+npm run dev
 ```
+
+Codex ran 66 tests successfully (all 44 original tests retained). Typecheck, lint and build passed. Full test output: evidence/code-tests.txt. Internal preview used sites-preview because the ordinary isolated server was inaccessible to the cloud browser.
 
 ### 4.3 The implementation prompt and the answer
 
-What you sent, exactly (the deck's prompt with `[environment]` replaced, and the contract if you sent
-it):
+The assignment supplied the prompt; Codex applied it verbatim with only the environment replacement and README §3 as context. It was displayed in the working conversation; no separate student prompt turn is claimed.
 
 ```text
-(paste here)
+Act as a software engineering assistant. Implement the Smart Campus availability contract in my Week 12 project (React + TypeScript, Vite). Keep all six acceptance criteria unchanged. Use fictional data only. Separate deterministic booking rules from presentation. Explain limitations and provide tests. Do not invent successful test results.
 ```
 
-The assistant's answer, pasted unedited (its description of each changed file is enough if the code
-is long):
+Assistant answer (verbatim):
 
 ```text
-(paste here)
+I added validation.ts for HH:MM and whole-duration validation, and checkAvailability.ts to return isAvailable, reasonCode and a clear message through the existing ordered booking engine. App.tsx now has start, duration, room status and current-time controls. sampleData.ts holds fictional Room A-101 and the exact B1/B2 schedule. contract.test.ts covers T1–T8, invalid inputs, midnight and rule precedence. The legacy booking predicates are unchanged and all 44 previous tests remain. This is a local availability checker, with no authentication, persistence or booking creation. Week 11 explanation modules are retained but no longer mounted, since that feature is optional. The first combined patch was rejected because it targeted App.tsx twice; no partial changes were applied. A test command was also first run from the wrong directory; it was rerun from app/. Passing results must come from actual execution.
 ```
 
 ### 4.4 Every changed file, decided
 
-**Decision:** `accept`, `modify` or `reject`.
+The following decisions are Codex's technical review, not a claim of student acceptance. Student review is still pending.
 
 | File | What the assistant changed | Decision | Why |
 | --- | --- | --- | --- |
-| | | | |
-| | | | |
+| app/src/validation.ts | Added time and duration boundary validation | accept | SC2/SC6, same-day end, deterministic input handling. |
+| app/src/checkAvailability.ts | Added contract adapter and six messages | accept | Uses existing reason precedence and returns all outputs. |
+| app/src/App.tsx | Replaced start/end UI with four contract controls | accept | Direct contract inputs, visible reason code, clears stale output. |
+| app/src/sampleData.ts | Room A-101 and exact B1/B2 | accept | Required fixed fictional data. |
+| app/src/contract.test.ts | Added 22 tests | accept | T1–T8, hostile inputs, boundaries and precedence; 44 old tests retained. |
+| app/src/booking.ts and app/src/bookingRules.ts | No change | accept | Verified empty diff against baseline; touching endpoints still allowed. |
 
 ### 4.5 Desktop and narrow screens
 
-<!-- What evidence/code-desktop.png and evidence/code-narrow.png show, and anything you changed so the
-     page works at phone width. Write below this line -->
+Actual browser screenshots: code-desktop.png shows a valid T1 result; code-narrow.png shows the same page in a real 390 CSS-pixel iframe viewport, with controls and result stacked. A temporary local iframe harness was used solely for responsive QA and removed afterwards. This tests CSS viewport layout; it is not physical-device testing. No horizontal content clipping was observed. T1–T8 browser results are in evidence/code-runtime.json; invalid-input runtime observations are in evidence/code-security.json.
 
 ---
 

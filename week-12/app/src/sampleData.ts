@@ -1,10 +1,10 @@
 import type { Booking, Room } from './types';
 
 export const SAMPLE_ROOMS: Room[] = [
-  { id: 'r1', name: 'Demo Room', building: 'Fictional Campus', capacity: 12, blocked: false },
+  { id: 'r1', name: 'Room A-101', building: 'Fictional Campus', capacity: 12, blocked: false },
 ];
 
 export const SAMPLE_BOOKINGS: Booking[] = [
-  { id: 'b1', roomId: 'r1', title: 'Fictional session A', start: 540, end: 600 },
-  { id: 'b2', roomId: 'r1', title: 'Fictional session B', start: 720, end: 780 },
+  { id: 'B1', roomId: 'r1', title: 'B1', start: 600, end: 660 },
+  { id: 'B2', roomId: 'r1', title: 'B2', start: 840, end: 900 },
 ];
