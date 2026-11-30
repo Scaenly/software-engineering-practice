@@ -25,7 +25,7 @@ This describes Codex's authorized work on the student's builds/account. No third
 Codex checked and labelled those claims; student verification is still pending.
 
 **I used another assistant as well (to explain an error, to draft text in lab-report.md, …):** no
-The same ChatGPT/Codex assistant drafted the technical report sections 1–9, formulas, declarations and PR description. No second assistant, sub-agent or Gemini was used. Section 10 remains for the student.
+The same ChatGPT/Codex assistant drafted the technical report sections 1–9, formulas, declarations and PR description. No second assistant, sub-agent or Gemini was used. The student supplied section 10 verbatim in this conversation; it was inserted without rewriting. Personal time was not timed.
 
 **Every terminal output in lab-report.md was pasted from a real run, unedited:** yes
 The baseline block is actual npm test output; code test output is retained in evidence/code-tests.txt. API result JSON is recorded separately as observations, not passed off as terminal output.
@@ -35,3 +35,5 @@ Not yet answered by the student. All AI-generated files remain pending personal 
 
 Signed: pending student review (prepared for Yerassyl Arystanbek)
 Date prepared: 2026-11-30
+
+Student contribution: original reflection supplied and inserted verbatim. The reflection describes the earlier verification state; current completed results are in §6. Student app execution and code/claim acceptance remain pending.

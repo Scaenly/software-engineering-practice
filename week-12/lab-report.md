@@ -4,7 +4,7 @@
 **Group:** Monday 16:00–19:00
 **Date:** 2026-11-30
 
-Technical work and verification below are performed by Codex; student review and §10 are pending.
+Technical work and verification below are performed by Codex. The student supplied §10 verbatim and reported personal time as unmeasured. Personal app execution and file/claim review remain pending.
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
@@ -280,7 +280,7 @@ Whole minutes, rounded up from recorded elapsed seconds. These are **assistant s
 | Debugging | 0 | 0 |
 | Testing | 3 | 4 |
 
-Scope limitations: initial attachment/repository discovery and npm installation occurred before timer instrumentation and are excluded, not guessed. Code setup includes baseline/contract capture and preview repair. Low-code setup includes preparing the formula-authoring script; implementation measures workbook generation/import. Testing includes browser/API checks, security inputs, export and review. Tool-command mistakes were corrected within implementation/testing, with no separately timed debugging phase. The phase boundaries differ, so build-only times cannot establish which development approach is generally faster. No human minutes are invented. Ongoing final report/authentication work is excluded from these frozen build measurements.
+Scope limitations: initial attachment/repository discovery and npm installation occurred before timer instrumentation and are excluded, not guessed. Code setup includes baseline/contract capture and preview repair. Low-code setup includes preparing the formula-authoring script; implementation measures workbook generation/import. Testing includes browser/API checks, security inputs, export and review. Tool-command mistakes were corrected within implementation/testing, with no separately timed debugging phase. The phase boundaries differ, so build-only times cannot establish which development approach is generally faster. The student reports: не засекал (not timed). No human minutes are invented. Ongoing final report/authentication work is excluded from these frozen build measurements.
 
 ---
 
@@ -397,14 +397,11 @@ Provisional recommendation authored by Codex, for the student to review: I recom
 | Check | Why it stays |
 | --- | --- |
 | E3 | The working native Sheet exists and T1–T8 ran, but the cloud browser is signed out. No real working-builder screenshot is available yet. A rendered XLSX preview is deliberately not counted as a screenshot. |
-| L12 | The student's required 80–150 word personal reflection has been requested. Codex will not write it or claim the student's personal verification. |
 
-These are honest outstanding requirements, not functional test failures. The PR remains a draft until the missing evidence and student review are supplied. The declarations must be refreshed after those changes.
+These are honest outstanding requirements, not functional test failures. The PR remains a draft until the missing screenshot and student review are supplied. The personal reflection is now supplied verbatim. The declarations must be refreshed after those changes.
 
 ---
 
 ## 10. Reflection
 
-Pending: the student must provide an original 80–150 word reflection without the assistant and name a T1–T8 case. Personal execution and file acceptance have not yet been confirmed. This placeholder is intentionally incomplete and is declared as L12, rather than presented as the student's work.
-
----
+В этой работе ИИ помог подготовить кодовую версию Smart Campus и проверить её по тестам T1–T8. Сам я пока приложение не запускал, поэтому опираюсь на результаты проверки Codex. Мне стало понятнее, зачем обе версии проверять на одинаковых данных: так можно сравнить, правильно ли они выполняют одни и те же правила. Например, в T7 бронирование с 13:00 до 14:00 должно быть доступно, потому что следующая бронь начинается ровно в 14:00. T8 проверяет, что исходные бронирования не изменились после остальных проверок. По отчёту Codex кодовая версия проходит все восемь тестов. Проверка low-code ещё продолжается, поэтому окончательный вывод делать рано. Дальше я хочу самостоятельно повторить тесты и сравнить результаты обеих версий.
