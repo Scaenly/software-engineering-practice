@@ -1,11 +1,8 @@
 # Week 11 — Lab report
 
-**Name:**
-**Group:**
-**Date:**
-
-Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
-grader find your answers by them. You can add rows to any table, but never remove its header.
+**Name:** Yerassyl Arystanbek
+**Group:** Monday 16:00–19:00
+**Date:** 2026-11-30
 
 ---
 
@@ -28,75 +25,72 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 ### 2.1 The project's commands
 
-Run each command in `week-11/app/` before any change. **Exists:** `yes` or `no`. **Result:**
-`pass`, `fail`, `missing` or `not run`.
-
 | Command | Exists | Result | Note |
 | --- | --- | --- | --- |
-| `npx vitest run` | | | |
-| `npm run build` | | | |
-| `npm run lint` | | | |
+| `npx vitest run` | yes | pass | 30 baseline tests |
+| `npm run build` | yes | pass | Production build completed with Vite 7.3.7. |
+| `npm run lint` | yes | pass | ESLint exited with code 0. |
 
 ### 2.2 The baseline test run
 
-The **real** output of `npx vitest run` in `week-11/app/`, before any change:
-
 ```text
-(paste here)
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+ RUN  v5.1.0 /workspace/scratch/f0fb3f5cb006/repo/week-11/app
+
+
+ Test Files  1 passed (1)
+      Tests  30 passed (30)
+   Start at  13:34:50
+   Duration  305ms (transform 71%, tests 12%, import 12%, worker 4%)
 ```
 
 ### 2.3 What I located
 
 | What | Where (file, and the function or component name) |
 | --- | --- |
-| The availability function | |
-| The UI component | |
-| The repository instructions | |
-
----
+| The availability function | app/src/booking.ts, canBook |
+| The UI component | app/src/App.tsx, App |
+| The repository instructions | app/AGENTS.md, including AC1–AC6 |
 
 ## 3. Task 2 — the feature, defined before the code
 
 ### 3.1 The user story
 
-<!-- The deck's sentence, exactly. -->
+As a student, I want a short explanation of room availability so I understand the decision.
 
 ### 3.2 The contract
 
-One row per field. **Validation** is what you reject, and how.
-
 | Field | Direction | Type / format | Validation |
 | --- | --- | --- | --- |
-| `roomLabel` | input | | |
-| `start` | input | | |
-| `end` | input | | |
-| `isAvailable` | input | | |
-| `reasonCode` | input | | |
-| `explanation` | output | | |
+| `roomLabel` | input | string | Trim. Require 1–60 characters. Treat the label as data. |
+| `start` | input | HH:MM | Require a valid two-digit 24-hour time. An inverted interval still has a reason to explain. |
+| `end` | input | HH:MM | Same clock format as start. Preserve the requested end time. |
+| `isAvailable` | input | boolean | Require the checker’s Boolean result. Only an available reason can accompany true. |
+| `reasonCode` | input | enum | Accept available, invalid_time, past_time, too_long, room_blocked or overlap from the rule engine. |
+| `explanation` | output | string inside an object | Require nonempty text, at most 280 characters and two sentences. Allow only facts consistent with the reason and only times in the request. Otherwise show the safe fallback. |
 
 ### 3.3 Acceptance criteria and failure behaviour
 
-F1–F5 (README §3.4), then what the student sees in each failure:
-
-<!-- Write below this line -->
+F1. Keep the existing availability and overlap rules.
+F2. Explain the rule engine’s result using only facts supplied in this request.
+F3. Reject empty, malformed or oversized input before calling an adapter.
+F4. Return a local explanation if the adapter times out, throws or lacks a key.
+F5. Show the confirmed status separately and label any generated explanation.
 
 | Failure | What the student sees |
 | --- | --- |
-| Invalid input (empty, malformed, too long) | |
-| The model times out | |
-| The model fails (error, no key) | |
-| The model's answer contradicts the decision, or invents a detail | |
+| Invalid input (empty, malformed, too long) | A validation message. The adapter is never called. |
+| The model times out | A local fallback based on the checked reason. The status stays visible. |
+| The model fails (error, no key) | The same local fallback with its source identified. |
+| The model's answer contradicts the decision, or invents a detail | Discard the answer and display the local reason. |
 
 ### 3.4 The flow
 
-A written flow with arrows (`->`), or a diagram in a code block. Name your checker function and the
-adapter, and say which one decides availability.
-
 ```text
-(paste here)
+Student request -> canBook / availabilityReason (decides) -> confirmed status in the UI
+Checked fields -> explainAvailability validates -> mockAdapter -> output check -> generated text or local fallback
 ```
-
----
 
 ## 4. Task 3 — build it with an AI assistant
 
