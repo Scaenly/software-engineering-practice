@@ -1,0 +1,212 @@
+[
+  {
+    "id": "T1",
+    "input": {
+      "start": "11:30",
+      "durationMinutes": 60,
+      "roomBlocked": "no",
+      "now": "09:00"
+    },
+    "expected": "available",
+    "isAvailable": true,
+    "reasonCode": "available",
+    "message": "Room A-101 is available for this interval.",
+    "bookings": [
+      [
+        "B1",
+        "10:00",
+        "11:00"
+      ],
+      [
+        "B2",
+        "14:00",
+        "15:00"
+      ]
+    ],
+    "verdict": "PASS"
+  },
+  {
+    "id": "T2",
+    "input": {
+      "start": "10:30",
+      "durationMinutes": 60,
+      "roomBlocked": "no",
+      "now": "09:00"
+    },
+    "expected": "overlap",
+    "isAvailable": false,
+    "reasonCode": "overlap",
+    "message": "The interval overlaps an existing booking.",
+    "bookings": [
+      [
+        "B1",
+        "10:00",
+        "11:00"
+      ],
+      [
+        "B2",
+        "14:00",
+        "15:00"
+      ]
+    ],
+    "verdict": "PASS"
+  },
+  {
+    "id": "T3",
+    "input": {
+      "start": "11:30",
+      "durationMinutes": 60,
+      "roomBlocked": "yes",
+      "now": "09:00"
+    },
+    "expected": "room_blocked",
+    "isAvailable": false,
+    "reasonCode": "room_blocked",
+    "message": "Room A-101 is blocked.",
+    "bookings": [
+      [
+        "B1",
+        "10:00",
+        "11:00"
+      ],
+      [
+        "B2",
+        "14:00",
+        "15:00"
+      ]
+    ],
+    "verdict": "PASS"
+  },
+  {
+    "id": "T4",
+    "input": {
+      "start": "11:30",
+      "durationMinutes": 0,
+      "roomBlocked": "no",
+      "now": "09:00"
+    },
+    "expected": "invalid_time",
+    "isAvailable": false,
+    "reasonCode": "invalid_time",
+    "message": "Enter valid HH:MM times and positive whole minutes ending by 24:00.",
+    "bookings": [
+      [
+        "B1",
+        "10:00",
+        "11:00"
+      ],
+      [
+        "B2",
+        "14:00",
+        "15:00"
+      ]
+    ],
+    "verdict": "PASS"
+  },
+  {
+    "id": "T5",
+    "input": {
+      "start": "11:30",
+      "durationMinutes": 121,
+      "roomBlocked": "no",
+      "now": "09:00"
+    },
+    "expected": "too_long",
+    "isAvailable": false,
+    "reasonCode": "too_long",
+    "message": "A booking can last at most 120 minutes.",
+    "bookings": [
+      [
+        "B1",
+        "10:00",
+        "11:00"
+      ],
+      [
+        "B2",
+        "14:00",
+        "15:00"
+      ]
+    ],
+    "verdict": "PASS"
+  },
+  {
+    "id": "T6",
+    "input": {
+      "start": "08:00",
+      "durationMinutes": 30,
+      "roomBlocked": "no",
+      "now": "09:00"
+    },
+    "expected": "past_time",
+    "isAvailable": false,
+    "reasonCode": "past_time",
+    "message": "Choose a start time later than now.",
+    "bookings": [
+      [
+        "B1",
+        "10:00",
+        "11:00"
+      ],
+      [
+        "B2",
+        "14:00",
+        "15:00"
+      ]
+    ],
+    "verdict": "PASS"
+  },
+  {
+    "id": "T7",
+    "input": {
+      "start": "13:00",
+      "durationMinutes": 60,
+      "roomBlocked": "no",
+      "now": "09:00"
+    },
+    "expected": "available",
+    "isAvailable": true,
+    "reasonCode": "available",
+    "message": "Room A-101 is available for this interval.",
+    "bookings": [
+      [
+        "B1",
+        "10:00",
+        "11:00"
+      ],
+      [
+        "B2",
+        "14:00",
+        "15:00"
+      ]
+    ],
+    "verdict": "PASS"
+  },
+  {
+    "id": "T8",
+    "expected": [
+      [
+        "B1",
+        "10:00",
+        "11:00"
+      ],
+      [
+        "B2",
+        "14:00",
+        "15:00"
+      ]
+    ],
+    "observed": [
+      [
+        "B1",
+        "10:00",
+        "11:00"
+      ],
+      [
+        "B2",
+        "14:00",
+        "15:00"
+      ]
+    ],
+    "verdict": "PASS"
+  }
+]

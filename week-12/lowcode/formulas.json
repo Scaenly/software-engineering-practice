@@ -1,0 +1,9 @@
+{
+  "B12": "=B13=\"available\"",
+  "B13": "=IF(OR(F12<0;F13<0;NOT(F15);F14>1440);\"invalid_time\";IF(F12<=F13;\"past_time\";IF(B7>120;\"too_long\";IF(B8=\"yes\";\"room_blocked\";IF(OR(AND(F12<(VALUE(LEFT($G$7;2))*60+VALUE(RIGHT($G$7;2)));F14>(VALUE(LEFT($F$7;2))*60+VALUE(RIGHT($F$7;2))));AND(F12<(VALUE(LEFT($G$8;2))*60+VALUE(RIGHT($G$8;2)));F14>(VALUE(LEFT($F$8;2))*60+VALUE(RIGHT($F$8;2)))));\"overlap\";\"available\")))))",
+  "B14": "=IF(B13=\"invalid_time\";\"Enter valid HH:MM times and positive whole minutes ending by 24:00.\";IF(B13=\"past_time\";\"Choose a start time later than now.\";IF(B13=\"too_long\";\"A booking can last at most 120 minutes.\";IF(B13=\"room_blocked\";\"Room A-101 is blocked.\";IF(B13=\"overlap\";\"The interval overlaps an existing booking.\";\"Room A-101 is available for this interval.\")))))",
+  "F12": "=IFERROR(IF(AND(LEN(B6)=5;MID(B6;3;1)=\":\";TEXT(VALUE(LEFT(B6;2));\"00\")=LEFT(B6;2);TEXT(VALUE(RIGHT(B6;2));\"00\")=RIGHT(B6;2);VALUE(LEFT(B6;2))>=0;VALUE(LEFT(B6;2))<=23;VALUE(RIGHT(B6;2))>=0;VALUE(RIGHT(B6;2))<=59);VALUE(LEFT(B6;2))*60+VALUE(RIGHT(B6;2));-1);-1)",
+  "F13": "=IFERROR(IF(AND(LEN(B9)=5;MID(B9;3;1)=\":\";TEXT(VALUE(LEFT(B9;2));\"00\")=LEFT(B9;2);TEXT(VALUE(RIGHT(B9;2));\"00\")=RIGHT(B9;2);VALUE(LEFT(B9;2))>=0;VALUE(LEFT(B9;2))<=23;VALUE(RIGHT(B9;2))>=0;VALUE(RIGHT(B9;2))<=59);VALUE(LEFT(B9;2))*60+VALUE(RIGHT(B9;2));-1);-1)",
+  "F14": "=IF(ISNUMBER(B7);IF(B7=INT(B7);F12+B7;-1);-1)",
+  "F15": "=IF(ISNUMBER(B7);AND(B7=INT(B7);B7>0);FALSE)"
+}

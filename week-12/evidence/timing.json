@@ -1,0 +1,32 @@
+{
+  "started_at": "2026-11-30",
+  "code_setup_start": 404.864195249,
+  "scope": "Measured assistant phase time from instrumentation onward; excludes initial archive/repository discovery and npm installation. Student time not supplied.",
+  "code_setup_end": 586.921154885,
+  "code_implementation_start": 658.484275621,
+  "code_implementation_end": 732.027417117,
+  "code_testing_start": 732.027417778,
+  "code_testing_end": 870.878022642,
+  "code_debugging_seconds": 0,
+  "lowcode_setup_start": 870.878023303,
+  "lowcode_setup_end": 921.359277192,
+  "lowcode_implementation_start": 921.359277713,
+  "lowcode_implementation_end": 945.760896632,
+  "lowcode_testing_start": 945.760896942,
+  "lowcode_testing_end": 1153.535621513,
+  "lowcode_debugging_seconds": 0,
+  "rounded_minutes": {
+    "code": {
+      "setup": 4,
+      "implementation": 2,
+      "testing": 3,
+      "debugging": 0
+    },
+    "lowcode": {
+      "setup": 1,
+      "implementation": 1,
+      "testing": 4,
+      "debugging": 0
+    }
+  }
+}

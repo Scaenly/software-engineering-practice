@@ -1,0 +1,57 @@
+[
+  {
+    "id": "T1",
+    "expected": "available",
+    "reasonCode": "available",
+    "isAvailable": "true",
+    "verdict": "PASS"
+  },
+  {
+    "id": "T2",
+    "expected": "overlap",
+    "reasonCode": "overlap",
+    "isAvailable": "false",
+    "verdict": "PASS"
+  },
+  {
+    "id": "T3",
+    "expected": "room_blocked",
+    "reasonCode": "room_blocked",
+    "isAvailable": "false",
+    "verdict": "PASS"
+  },
+  {
+    "id": "T4",
+    "expected": "invalid_time",
+    "reasonCode": "invalid_time",
+    "isAvailable": "false",
+    "verdict": "PASS"
+  },
+  {
+    "id": "T5",
+    "expected": "too_long",
+    "reasonCode": "too_long",
+    "isAvailable": "false",
+    "verdict": "PASS"
+  },
+  {
+    "id": "T6",
+    "expected": "past_time",
+    "reasonCode": "past_time",
+    "isAvailable": "false",
+    "verdict": "PASS"
+  },
+  {
+    "id": "T7",
+    "expected": "available",
+    "reasonCode": "available",
+    "isAvailable": "true",
+    "verdict": "PASS"
+  },
+  {
+    "id": "T8",
+    "before": "B1 10:00–11:00\nB2 14:00–15:00",
+    "after": "B1 10:00–11:00\nB2 14:00–15:00",
+    "verdict": "PASS"
+  }
+]

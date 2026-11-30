@@ -1,0 +1,41 @@
+[
+  {
+    "value": "abc",
+    "isAvailable": {
+      "boolValue": false
+    },
+    "reasonCode": {
+      "stringValue": "invalid_time"
+    },
+    "message": {
+      "stringValue": "Enter valid HH:MM times and positive whole minutes ending by 24:00."
+    },
+    "method": "Native Google Sheets input changed through connector; browser manual check separate"
+  },
+  {
+    "value": -5,
+    "isAvailable": {
+      "boolValue": false
+    },
+    "reasonCode": {
+      "stringValue": "invalid_time"
+    },
+    "message": {
+      "stringValue": "Enter valid HH:MM times and positive whole minutes ending by 24:00."
+    },
+    "method": "Native Google Sheets input changed through connector; browser manual check separate"
+  },
+  {
+    "value": "<img src=x onerror=alert(1)>",
+    "isAvailable": {
+      "boolValue": false
+    },
+    "reasonCode": {
+      "stringValue": "invalid_time"
+    },
+    "message": {
+      "stringValue": "Enter valid HH:MM times and positive whole minutes ending by 24:00."
+    },
+    "method": "Native Google Sheets input changed through connector; browser manual check separate"
+  }
+]
