@@ -21,11 +21,11 @@ counts:
 decision:
   recommended: code-based
 checker:
-  pass: 16
-  fail: 2
+  pass: 17
+  fail: 1
   error: 0
-  commit: 3bfcd6a
-  known_fails: [E3, L12]
+  commit: 7341956
+  known_fails: [E3]
 review_findings:
   - T7 returned available in both builds because 13:00 plus 60 minutes touches B2 without overlap.
   - T8 left both B1 and B2 unchanged after seven actual checks in the browser and native Sheets engine.
