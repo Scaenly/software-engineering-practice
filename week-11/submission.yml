@@ -1,0 +1,49 @@
+schema: 1
+week: "11"
+student:
+  name: Yerassyl Arystanbek
+  student_id: 24B030280
+  github: Scaenly
+assistant:
+  tool: ChatGPT / Codex
+  model: not displayed
+  environment: other
+reviewer:
+  tool: ChatGPT / Codex, read-only conversation
+  model: not displayed
+  same_model_as_builder: yes
+project:
+  starting_point: week-10
+  baseline_commit: 5c658e6
+  language: ts
+  vitest: 5.1.0
+feature:
+  adapter: mock
+  timeout_ms: 2000
+  prompt_chosen: B
+counts:
+  tests_baseline: 30
+  tests_final: 44
+  cases_run: 9
+  findings_verified: 4
+  findings_confirmed: 4
+decision:
+  fixed: [V1, V2]
+  demo_ready: yes
+checker:
+  pass: 27
+  fail: 0
+  error: 0
+  commit: cf9e740
+  known_fails: []
+review_findings:
+  - "V1: the saved decision remained available when the UI clock reached the slot start; reproduced in Chromium and fixed."
+  - "V2: correct grounded explanations were discarded while a status-only reply passed; both failures reproduced with adapter tests and fixed."
+  - "V3: forcing statusText to return available still passed the original E2; its negative-status assertion was strengthened alongside V2."
+  - "V4: explain.ts allocates the complete label as a code-point array before rejecting it; low priority with the fixed sample label."
+honesty:
+  changes_reviewed_by_me: no
+  no_key_in_browser: yes
+  review_was_read_only: yes
+  outputs_unedited: yes
+  ai_usage_disclosed: yes
