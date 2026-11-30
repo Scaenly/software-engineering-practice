@@ -74,19 +74,43 @@ export function mockAdapter(input: ExplanationInput): { explanation: string } {
   return { explanation: explanationForSlot(input) };
 }
 
+// Grounded one-sentence alternatives to the mock's two-sentence explanation.
+const reasonClauses: Record<ReasonCode, readonly string[]> = {
+  available: ['the requested time meets the booking rules', 'the room is free during that time'],
+  invalid_time: ['the time interval is invalid'],
+  past_time: ['the start time is not in the future'],
+  too_long: ['the request is too long'],
+  room_blocked: ['the room is blocked', 'it is blocked', 'the room is blocked during that time'],
+  overlap: [
+    'the requested time overlaps an existing booking',
+    'the requested time overlaps another scheduled use',
+    'the request overlaps another booking',
+  ],
+};
+
 function validateOutput(output: unknown, input: ExplanationInput): string | null {
   if (!isRecord(output) || typeof output.explanation !== 'string' || Object.keys(output).length !== 1) return null;
   const text = output.explanation.trim();
   if (!text || text.length > 280) return null;
 
-  // Only these complete sentences are grounded in the decision. An extra clause
-  // about a person, another time or a different reason must never reach the page.
-  const status = statusText(input);
-  const grounded = [fallback(input), explanationForSlot(input)];
-  if (input.isAvailable) {
-    grounded.push(`${status}.`, `${status} from ${input.start} to ${input.end}.`);
+  // Match complete statements. A known subject, status, optional requested interval
+  // and reason are required, so appending a new time or a booking detail fails.
+  const lower = text.toLowerCase();
+  const subjects = ['the room', 'this room'];
+  if (/^[\p{L}\p{N}]+(?:[ -][\p{L}\p{N}]+)*$/u.test(input.roomLabel)) {
+    subjects.push(input.roomLabel.toLowerCase());
   }
-  return grounded.some((sentence) => sentence.toLowerCase() === text.toLowerCase()) ? text : null;
+  const status = input.isAvailable ? 'available' : 'unavailable';
+  const when = ` from ${input.start} to ${input.end}`;
+  const detail = reasonDetails[input.reasonCode].toLowerCase();
+  for (const subject of subjects) {
+    for (const interval of ['', when]) {
+      const lead = `${subject} is ${status}${interval}`;
+      if (lower === `${lead}. ${detail}`) return text;
+      if (reasonClauses[input.reasonCode].some((reason) => lower === `${lead} because ${reason}.`)) return text;
+    }
+  }
+  return null;
 }
 
 export async function explainAvailability(

@@ -35,6 +35,7 @@ test('E2 F2: a request intersecting the booking explains the overlap', async () 
   expect(input).toMatchObject({ reasonCode: 'overlap', isAvailable: false });
   const result = await explainAvailability(input, mockAdapter);
   expect(result.source).toBe('generated');
+  expect(result.explanation).toMatch(/\bunavailable\b/i);
   expect(result.explanation).toMatch(/overlap|conflict/i);
 });
 
@@ -107,5 +108,27 @@ test('F2: unsafe adapter output falls back to the original decision', async () =
   for (const explanation of ['', 'This room is unavailable.', 'This room is available at 19:30.',
     'This room is available. Another sentence. A third sentence.', 'A'.repeat(281)]) {
     expect((await explainAvailability(input, async () => ({ explanation }))).source).toBe('fallback');
+  }
+});
+
+test('V2 F2: grounded paraphrases from the selected prompt are accepted', async () => {
+  const examples = [
+    [checked(), 'Demo Room is available from 11:00 to 12:00 because the room is free during that time.'],
+    [checked({ start: 630, end: 690 }), 'The room is unavailable because the requested time overlaps an existing booking.'],
+    [checked({ start: 630, end: 690 }), 'Demo Room is unavailable from 10:30 to 11:30 because the requested time overlaps another scheduled use.'],
+    [checked({ blocked: true }), 'Demo Room is unavailable from 11:00 to 12:00 because the room is blocked during that time.'],
+  ] as const;
+  for (const [input, explanation] of examples) {
+    expect(await explainAvailability(input, () => ({ explanation }))).toEqual({ source: 'generated', explanation });
+  }
+});
+
+test('V2 F2: bare status, invented details and a mismatched reason use the fallback', async () => {
+  for (const explanation of ['The room is available.',
+    'Demo Room is available because the room is blocked during that time.',
+    'Demo Room is available because the room is free during that time. A tutor will be there.']) {
+    const result = await explainAvailability(checked(), () => ({ explanation }));
+    expect(result.source).toBe('fallback');
+    expect(result.explanation).toContain('meets the booking rules');
   }
 });
