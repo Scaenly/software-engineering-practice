@@ -16,7 +16,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 | | |
 | --- | --- |
 | Starting point (`week-11`, `week-10`, `week-08` or `new`) | week-11 |
-| Baseline commit — Part 1, step 5 | |
+| Baseline commit — Part 1, step 5 | e62e4e3 |
 | Code-based stack (language, framework, test runner) | TypeScript, React 18, Vite 7.3.7, Vitest 5.1.0 |
 | Low-code builder | Google Sheets, ordinary free spreadsheet features; no purchase |
 | Assistant (tool) | ChatGPT / Codex |
@@ -69,7 +69,7 @@ evidence/baseline.png is an actual browser capture of unchanged Week 11 at ?test
 
 ### 3.1 The user story
 
-<!-- One story both builds share: As a ..., I want ..., so that ... -->
+As a student, I want to enter a future start time and duration for fictional Room A-101, so that I can see whether the slot is available and understand the reason without changing the schedule.
 
 ### 3.2 SC1–SC6, for both builds
 
@@ -77,25 +77,25 @@ How each build will **show** the criterion: the field, the message, the rule.
 
 | ID | Criterion (the deck's) | Code-based build | Low-code build |
 | --- | --- | --- | --- |
-| SC1 | Start time must be in the future. | | |
-| SC2 | Duration must be greater than zero and at most 120 minutes. | | |
-| SC3 | Overlapping bookings are unavailable. | | |
-| SC4 | Blocked room is unavailable. | | |
-| SC5 | Display a clear decision without changing existing bookings. | | |
-| SC6 | Invalid input receives understandable feedback. | | |
+| SC1 | Start time must be in the future. | start and now HH:MM controls; start > now; past_time otherwise | B6 start and B9 now cells; same strict comparison and past_time |
+| SC2 | Duration must be greater than zero and at most 120 minutes. | durationMinutes text input; whole minutes 1–120; invalid_time or too_long | B7 numeric input; integer validation in the formula; same codes |
+| SC3 | Overlapping bookings are unavailable. | Pure booking.ts overlap predicate: start < end and end > start | Formula compares request to B1/B2 using strict inequalities |
+| SC4 | Blocked room is unavailable. | roomBlocked yes/no select; room_blocked | B8 yes/no dropdown; room_blocked |
+| SC5 | Display a clear decision without changing existing bookings. | isAvailable, reasonCode, message; readonly B1/B2 displayed | B12:B14 computed outputs; E7:G8 bookings read only by formulas |
+| SC6 | Invalid input receives understandable feedback. | invalid_time with clear feedback; check does not depend on browser validation | Input validation formula and clear B14 message; invalid inputs never execute as HTML |
 
 ### 3.3 Inputs and outputs
 
 | Field | Type and allowed values | Code-based control or value | Low-code control or value |
 | --- | --- | --- | --- |
-| `start` | | | |
-| `durationMinutes` | | | |
-| `roomBlocked` | | | |
-| `now` | | | |
-| `bookings` | | | |
-| `isAvailable` | | | |
-| `reasonCode` | | | |
-| `message` | | | |
+| `start` | input: HH:MM, 00:00–23:59 | Start time input | B6, plain-text HH:MM input |
+| `durationMinutes` | input: whole minutes; validation returns a code for invalid values | Duration input | B7, editable numeric cell |
+| `roomBlocked` | input: yes / no | Room status select | B8, yes/no dropdown |
+| `now` | input: HH:MM; 09:00 for tests | Current time input | B9, plain-text HH:MM input |
+| `bookings` | input: fixed B1 10:00–11:00 and B2 14:00–15:00; never changed | Readonly SAMPLE_BOOKINGS | E7:G8 fixed booking cells |
+| `isAvailable` | output: true / false | Boolean in result status | B12 formula Boolean |
+| `reasonCode` | output: invalid_time, past_time, too_long, room_blocked, overlap, available | Code in result status | B13 formula result |
+| `message` | output: clear sentence explaining decision | React plain-text result | B14 formula text |
 
 ---
 
@@ -192,14 +192,14 @@ One row per requirement it could not meet, and what you did instead. If it met t
 
 | ID | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| T1 | | | | | | |
-| T2 | | | | | | |
-| T3 | | | | | | |
-| T4 | | | | | | |
-| T5 | | | | | | |
-| T6 | | | | | | |
-| T7 | | | | | | |
-| T8 | | | | | | |
+| T1 | 11:30, 60 min | Available · available | | | | |
+| T2 | 10:30, 60 min | Unavailable · overlap | | | | |
+| T3 | 11:30, 60 min, blocked = yes | Unavailable · room_blocked | | | | |
+| T4 | 11:30, 0 min | validation error · invalid_time | | | | |
+| T5 | 11:30, 121 min | validation error · too_long | | | | |
+| T6 | 08:00, 30 min | validation error · past_time | | | | |
+| T7 | 13:00, 60 min (ends when B2 starts) | Available · available | | | | |
+| T8 | run T1–T7, then look at the bookings | still exactly B1 and B2 · unchanged | | | | |
 
 ---
 
