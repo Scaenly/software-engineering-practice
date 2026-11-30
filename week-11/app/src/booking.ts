@@ -8,13 +8,25 @@ import {
 
 export { MINUTES_PER_DAY, MAX_BOOKING_MINUTES } from './bookingRules';
 
-export function canBook({ start, end, now, blocked, bookings }: BookingRequest): boolean {
-  if (!isValidInterval(start, end)) return false;
-  if (!isFutureStart(start, now)) return false;
-  if (exceedsDuration(start, end)) return false;
-  if (blocked) return false;
+export type ReasonCode =
+  | 'invalid_time'
+  | 'past_time'
+  | 'too_long'
+  | 'room_blocked'
+  | 'overlap'
+  | 'available';
+
+export function availabilityReason({ start, end, now, blocked, bookings }: BookingRequest): ReasonCode {
+  if (!isValidInterval(start, end)) return 'invalid_time';
+  if (!isFutureStart(start, now)) return 'past_time';
+  if (exceedsDuration(start, end)) return 'too_long';
+  if (blocked) return 'room_blocked';
   for (const b of bookings) {
-    if (overlaps(start, end, b.start, b.end)) return false;
+    if (overlaps(start, end, b.start, b.end)) return 'overlap';
   }
-  return true;
+  return 'available';
+}
+
+export function canBook(request: BookingRequest): boolean {
+  return availabilityReason(request) === 'available';
 }

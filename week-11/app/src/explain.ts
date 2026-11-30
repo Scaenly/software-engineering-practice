@@ -1,0 +1,112 @@
+import { MAX_BOOKING_MINUTES, type ReasonCode } from './booking';
+
+export type ExplanationInput = Readonly<{
+  roomLabel: string;
+  start: string;
+  end: string;
+  isAvailable: boolean;
+  reasonCode: ReasonCode;
+}>;
+
+export type ExplanationAdapter = (input: ExplanationInput, signal: AbortSignal) => unknown;
+
+export type ExplanationResult = {
+  explanation: string;
+  source: 'generated' | 'fallback';
+};
+
+const reasonDetails: Record<ReasonCode, string> = {
+  available: 'The requested time meets the booking rules.',
+  invalid_time: 'Choose a start time before the end time within the same day.',
+  past_time: 'The start time must be later than the current time.',
+  too_long: `The requested time exceeds the ${MAX_BOOKING_MINUTES}-minute limit.`,
+  room_blocked: 'The room is blocked.',
+  overlap: 'The requested time overlaps an existing booking.',
+};
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isClockTime(value: unknown): value is string {
+  return typeof value === 'string' && value.length === 5 && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value);
+}
+
+function isReasonCode(value: unknown): value is ReasonCode {
+  return typeof value === 'string' && Object.prototype.hasOwnProperty.call(reasonDetails, value);
+}
+
+function validateInput(input: unknown): ExplanationInput {
+  if (!isRecord(input) || typeof input.roomLabel !== 'string') {
+    throw new TypeError('Enter a room label.');
+  }
+  const roomLabel = input.roomLabel.trim();
+  if (!roomLabel || [...roomLabel].length > 60) {
+    throw new TypeError('Use a room label between 1 and 60 characters.');
+  }
+  const { start, end, isAvailable, reasonCode } = input;
+  if (!isClockTime(start) || !isClockTime(end)) {
+    throw new TypeError('Enter both times in HH:MM format.');
+  }
+  if (!isReasonCode(reasonCode) || typeof isAvailable !== 'boolean' || isAvailable !== (reasonCode === 'available')) {
+    throw new TypeError('Check availability again to get a valid decision.');
+  }
+  return Object.freeze({ roomLabel, start, end, isAvailable, reasonCode });
+}
+
+function statusText(input: ExplanationInput): string {
+  return input.isAvailable ? 'The room is available' : 'The room is unavailable';
+}
+
+function fallback(input: ExplanationInput): string {
+  return `${statusText(input)}. ${reasonDetails[input.reasonCode]}`;
+}
+
+function explanationForSlot(input: ExplanationInput): string {
+  return `${statusText(input)} from ${input.start} to ${input.end}. ${reasonDetails[input.reasonCode]}`;
+}
+
+export function mockAdapter(input: ExplanationInput): { explanation: string } {
+  return { explanation: explanationForSlot(input) };
+}
+
+function validateOutput(output: unknown, input: ExplanationInput): string | null {
+  if (!isRecord(output) || typeof output.explanation !== 'string' || Object.keys(output).length !== 1) return null;
+  const text = output.explanation.trim();
+  if (!text || text.length > 280) return null;
+
+  // Only these complete sentences are grounded in the decision. An extra clause
+  // about a person, another time or a different reason must never reach the page.
+  const status = statusText(input);
+  const grounded = [fallback(input), explanationForSlot(input)];
+  if (input.isAvailable) {
+    grounded.push(`${status}.`, `${status} from ${input.start} to ${input.end}.`);
+  }
+  return grounded.some((sentence) => sentence.toLowerCase() === text.toLowerCase()) ? text : null;
+}
+
+export async function explainAvailability(
+  input: unknown,
+  adapter: ExplanationAdapter = mockAdapter,
+  timeoutMs = 2000,
+): Promise<ExplanationResult> {
+  const checked = validateInput(input);
+  const controller = new AbortController();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    const deadline = new Promise<never>((_, reject) => {
+      timer = setTimeout(() => {
+        reject(new Error('Explanation timed out'));
+        controller.abort();
+      }, timeoutMs);
+    });
+    const output = await Promise.race([adapter(checked, controller.signal), deadline]);
+    const explanation = validateOutput(output, checked);
+    if (explanation) return { explanation, source: 'generated' };
+  } catch {
+    // A failed or unavailable adapter leaves the checked decision intact.
+  } finally {
+    clearTimeout(timer);
+  }
+  return { explanation: fallback(checked), source: 'fallback' };
+}

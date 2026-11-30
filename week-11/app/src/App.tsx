@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, Clock4, DoorClosed, XCircle } from 'lucide-react';
 import RoomList from './components/RoomList';
+import AvailabilityExplanation from './components/AvailabilityExplanation';
 import { SAMPLE_BOOKINGS, SAMPLE_ROOMS } from './sampleData';
-import { canBook } from './booking';
+import { availabilityReason } from './booking';
+import type { ExplanationInput } from './explain';
 import {
   MINUTES_PER_DAY_VALUE,
   getAvailabilityReasons,
@@ -10,6 +12,8 @@ import {
   timeToMinutes,
 } from './availability';
 import type { AvailabilityResult, Booking, Room } from './types';
+
+type CheckedSlot = AvailabilityResult & { explanationInput?: ExplanationInput };
 
 function useNowMinutes(): number {
   const isTestMode =
@@ -66,7 +70,7 @@ export default function App() {
 
   const [startTime, setStartTime] = useState('09:00');
   const [endTime, setEndTime] = useState('10:00');
-  const [result, setResult] = useState<AvailabilityResult | null>(null);
+  const [result, setResult] = useState<CheckedSlot | null>(null);
 
   const selectedRoom = useMemo(
     () => rooms.find((room) => room.id === selectedRoomId) ?? null,
@@ -112,7 +116,7 @@ export default function App() {
       ? bookings.filter((booking) => booking.roomId === selectedRoom.id)
       : [];
 
-    const available = canBook({
+    const reasonCode = availabilityReason({
       start: startMin,
       end: endMin,
       now: nowMinutes,
@@ -120,6 +124,7 @@ export default function App() {
       bookings: roomBookings,
     });
 
+    const available = reasonCode === 'available';
     const reasons = getAvailabilityReasons(
       selectedRoom,
       startMin,
@@ -128,7 +133,17 @@ export default function App() {
       bookings,
     );
 
-    setResult({ available, reasons });
+    setResult({
+      available,
+      reasons,
+      explanationInput: selectedRoom ? {
+        roomLabel: selectedRoom.name,
+        start: startTime,
+        end: endTime,
+        isAvailable: available,
+        reasonCode,
+      } : undefined,
+    });
   }
 
   return (
@@ -175,7 +190,10 @@ export default function App() {
             <RoomList
               rooms={rooms}
               selectedRoomId={selectedRoomId}
-              onSelect={setSelectedRoomId}
+              onSelect={(roomId) => {
+                if (roomId !== selectedRoomId) setResult(null);
+                setSelectedRoomId(roomId);
+              }}
               bookingsByRoom={bookingsByRoom}
             />
           </section>
@@ -291,6 +309,13 @@ export default function App() {
                     </ul>
                   )}
                 </div>
+              )}
+
+              {result?.explanationInput && (
+                <AvailabilityExplanation
+                  key={result.explanationInput.reasonCode}
+                  input={result.explanationInput}
+                />
               )}
 
               <p className="mt-4 text-[11px] leading-relaxed text-slate-400">
