@@ -2,7 +2,7 @@
 
 **Date:** 2 December 2026
 
-Review draft. Technical checks and judgements explicitly attributed to Codex are pending personal student review. The student supplied the risk-review prompt and the reflection.
+Review draft. The student supplied the risk-review prompt and the reflection and reran the final tests in VS Code. The code review, risk scores and release decision are pending student approval.
 
 ---
 
@@ -16,7 +16,7 @@ Review draft. Technical checks and judgements explicitly attributed to Codex are
 | Baseline commit — the project brought in unchanged (§3 of the README) | 29d1f599bc485ec1a71bad5f36e56eadda830327 |
 | Assistant (tool) | ChatGPT Work / Codex |
 | Exact model (with its version, or not displayed) | not displayed |
-| Where I ran the commands (my computer / Codespace / Bolt terminal / …) | Codex Linux workspace, Python 3.12.16. The student says personal checks are pending. |
+| Where I ran the commands (my computer / Codespace / Bolt terminal / …) | Codex ran the baseline and final checks in a Linux workspace with Python 3.12.16. The student reran the final unit suite in VS Code. |
 
 ---
 
@@ -249,7 +249,7 @@ The answer, pasted unedited:
 
 ### 5.2 The findings, investigated
 
-Candidate labels below are based on the checks performed by Codex. The student said they were relying on Codex and had yet to open the source or run the tests personally.
+Candidate labels below are based on the baseline checks performed by Codex. The student later reran the final suite in VS Code. The baseline probes and individual labels still need personal verification.
 
 | # | Finding (short) | Category | What I opened or ran | Label | Evidence or why not |
 | --- | --- | --- | --- | --- | --- |
@@ -551,9 +551,13 @@ Enter marks (comma - seperated): No marks received on standard input.
 Exit code: 2
 ```
 
+The student then ran the final unit suite in VS Code. The terminal screenshot shows **Ran 8 tests in 0.319s** and **OK**. The screenshot records the result of the final suite.
+
+[Student VS Code test run](evidence/student-vscode-test-run.png)
+
 Tests and checks I did not run, and why:
 
-A full linter or type checker was not configured. Windows and other Python versions were not exercised. No GitHub Actions workflow ran for this project. There is no third-party dependency audit to run. The student has not repeated the checks personally.
+A full linter or type checker was not configured. Codex ran the indentation and compilation checks in Linux. The student screenshot records only the unit tests. No GitHub Actions workflow ran for this project. There is no third-party dependency audit to run.
 
 ### 8.4 Updated scores and what remains
 
@@ -587,11 +591,13 @@ The risk scores are Codex proposals. Summary values retain the original float di
 
 **Decision:** CONDITIONAL
 
-Codex proposes releasing this version only as a local CLI for fictional marks, after the owner reviews the changes and reruns the checks. The Linux run passed eight tests, including R1 around the pass and range boundaries and R2 for empty standard input. Bytecode compilation and the indentation check passed. R1 still has a display limitation because the summary uses the existing floating-point formatting. R6 remains open because there is no checked-in CI. The final audit is still Level 0, so the owner should record a successful run on the reviewed commit before using the tool. The student’s release decision and independent approval are pending.
+Codex proposes releasing this version as a local CLI for fictional marks after the owner reviews the changes. The Linux run passed eight tests, including R1 around the pass and range boundaries and R2 for empty standard input. The student reran the final suite in VS Code and all eight tests passed. Bytecode compilation and the indentation check passed in Linux. R1 still has a display limitation from the existing floating-point formatting. R6 remains open because there is no checked-in CI. The final audit is still Level 0. The student’s decisions on the risk register and release are pending.
 
 ---
 
 ## 10. AI reflection
+
+> The student wrote this reflection before the final VS Code test run recorded in §8.3.
 
 Для этой работы я использовал Codex (точная версия модели не отображалась). Я дал ему код Marks Analyzer и попросил посмотреть, какие проблемы могут возникнуть при работе программы. Во время аудита файлы менять было нельзя. Ещё я попросил не придумывать результаты тестов и прямо говорить, если какая-то проверка не запускалась.
 
@@ -639,7 +645,7 @@ Exchanges from the actual ChatGPT Work conversation on 2 December 2026. The veri
 | Exact model | not displayed |
 | Prompt (summary) | When asked how they had evaluated Strategy and the two priority risks, the student said they had yet to open the code and would rely on Codex. |
 | Output I used | Codex proposed avoiding Strategy, ranked R1 and R2, and prepared the two narrowly scoped changes. |
-| Problems I found in it | The evidence is assistant-run and independent student approval has yet to happen. |
+| Problems I found in it | Codex ran the baseline verification. The student later reran the final suite. Independent approval of the findings and diffs is pending. |
 | Changes I made | Added exact decimal comparisons and a specific EOF diagnostic with CLI regression tests. |
 | How I verified it | Inspected both staged diffs, checked three tests fail before their fixes and ran the final eight-test suite. |
 

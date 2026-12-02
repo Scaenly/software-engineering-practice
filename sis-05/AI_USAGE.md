@@ -14,11 +14,13 @@ and the external CI example.
 The review checkout had clean Git status before and after the audit.
 The project instructions were explicitly included in the review context.
 
-The student says they have not opened the source or run the local checks
-personally. Codex ran the recorded commands, classified the evidence and
-reviewed both staged diffs. The student's personal review and approval are
-pending. The proposed weaknesses, labels, scores and decisions are attributable
-to Codex. The pasted outputs come from real workspace runs.
+Codex ran the recorded baseline and final commands, classified the evidence
+and reviewed both staged diffs. The student later reran the final unit suite
+in VS Code. They supplied the terminal screenshot showing eight passing tests.
+Codex added that screenshot and updated the verification record. The student
+has yet to verify the baseline findings and approve the diffs. The proposed
+weaknesses, labels, scores and decisions are attributable to Codex. The pasted
+outputs come from real workspace runs.
 
 Only fictional marks were used. Student identity fields stay blank in this
 public draft at the student's request.
