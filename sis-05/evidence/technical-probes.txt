@@ -1,0 +1,64 @@
+git status --porcelain
+$ git status --porcelain
+Exit code: 0
+
+Git-tracked project files
+$ git ls-tree -r --name-only HEAD .
+AGENTS.md
+README.md
+marks.py
+Exit code: 0
+
+Out-of-range rounding
+$ python marks.py 100.0000000000000001,50
+Valid marks count: 2
+Average: 75.00
+Highest:100
+Lowest:50
+Pass rate:100.0%
+Exit code: 0
+
+Pass-threshold rounding
+$ python marks.py 49.9999999999999999
+Valid marks count: 1
+Average: 50.00
+Highest:50
+Lowest:50
+Pass rate:100.0%
+Exit code: 0
+
+EOF on stdin
+$ python marks.py
+Enter marks (comma - seperated): Traceback (most recent call last):
+  File "/workspace/scratch/05573803a72a/repo/sis-05/project/marks.py", line 41, in <module>
+    raw_input = input("Enter marks (comma - seperated): ")  
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+EOFError: EOF when reading a line
+Exit code: 1
+
+Partly invalid entry
+$ python marks.py 70,abc
+Valid marks count: 1
+Average: 70.00
+Highest:70
+Lowest:70
+Pass rate:100.0%
+Exit code: 0
+
+NaN and infinity
+$ python marks.py nan,inf,-inf,50
+Valid marks count: 1
+Average: 50.00
+Highest:50
+Lowest:50
+Pass rate:100.0%
+Exit code: 0
+
+Import check
+$ python -c 'import marks'
+Exit code: 0
+
+git status --porcelain
+$ git status --porcelain
+Exit code: 0
+

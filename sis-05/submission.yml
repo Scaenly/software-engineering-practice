@@ -1,0 +1,52 @@
+schema: 1
+assignment: "sis-05"
+
+student:
+  # Withheld by the student for the public draft.
+  name:
+  student_id:
+  group:
+  github: "Scaenly"
+
+assistant:
+  tool: "ChatGPT Work / Codex"
+  model: "not displayed"
+
+project:
+  name: "Marks Analyzer"
+  language: "python"
+  origin: "own"
+  baseline_commit: "29d1f599bc485ec1a71bad5f36e56eadda830327"
+
+counts:
+  findings: 7
+  risks: 6
+  risks_confirmed: 6
+  exchanges: 3
+
+decision:
+  pattern: "not-warranted"
+  level: 0
+  top_two: [R1, R2]
+  mitigated: [R1, R2]
+  release: "conditional"
+
+checker:
+  pass: 22
+  fail: 1
+  error: 0
+  commit: "fa3a91b"
+  known_fails: [L7]
+
+review_findings:
+  - "R1: Baseline float rounding changes the pass result and admits an out-of-range mark. Both regressions now pass."
+  - "R2: Closed standard input produced EOFError. The CLI now reports an error and exits with status 2."
+  - "R6: No per-push workflow is tracked in the review snapshot. External CI was not established."
+  - "marks.py: The baseline rejects nan, inf and -inf in the range comparison."
+
+honesty:
+  baseline_unchanged: yes
+  review_was_read_only: yes
+  runs_unedited: yes
+  no_secrets_or_personal_data: yes
+  ai_usage_disclosed: yes
