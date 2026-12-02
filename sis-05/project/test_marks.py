@@ -64,3 +64,26 @@ class MarksCliTests(unittest.TestCase):
 
     def test_R1_does_not_count_a_mark_just_below_50_as_passing(self):
         self.assertIn("Pass rate:0.0%", run_marks("49.9999999999999999"))
+
+    def test_reads_marks_from_standard_input(self):
+        result = subprocess.run(
+            [sys.executable, "marks.py"],
+            cwd=PROJECT_DIR,
+            input="10,20,30\n",
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        self.assertIn("Average: 20.00", result.stdout)
+        self.assertEqual(result.stderr, "")
+
+    def test_R2_empty_stdin_gets_a_clear_error(self):
+        result = subprocess.run(
+            [sys.executable, "marks.py"],
+            cwd=PROJECT_DIR,
+            input="",
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(result.stderr, "No marks received on standard input.\n")

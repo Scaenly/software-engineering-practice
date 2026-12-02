@@ -43,7 +43,11 @@ if __name__  == "__main__":
     if len(sys.argv) > 1:
         raw_input = " ".join(sys.argv[1:])
     else:
-        raw_input = input("Enter marks (comma - seperated): ")  
+        try:
+            raw_input = input("Enter marks (comma - seperated): ")
+        except EOFError:
+            print("No marks received on standard input.", file=sys.stderr)
+            raise SystemExit(2)
 
     process_marks(raw_input)        
 

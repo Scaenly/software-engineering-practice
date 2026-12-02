@@ -17,8 +17,8 @@ provides all dependencies. Follow the commands in the project README.
 ## Safe commands
 
 - Run: `python marks.py "85, 23, 45, 90, 92"`
-- Test discovery: `python -m unittest discover -v`
-- Indentation check: `python -m tabnanny -v marks.py`
+- Tests: `python -m unittest discover -v`
+- Indentation check: `python -m tabnanny -v marks.py test_marks.py`
 - Build check: `python -m py_compile marks.py`
 
 ## Coding conventions

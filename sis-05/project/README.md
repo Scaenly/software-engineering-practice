@@ -11,10 +11,12 @@ From this directory (`sis-05/project/`):
 
     python marks.py "85, 23, 45, 90, 92"
     python marks.py
-    python -m tabnanny -v marks.py
+    python -m unittest discover -v
+    python -m tabnanny -v marks.py test_marks.py
     python -m py_compile marks.py
 
 The first command prints five valid marks, an average of 67.00 and a pass rate
-of 60.0%. The second reads one line from standard input. The third checks
-indentation ambiguity. The fourth checks whether the source compiles to Python
-bytecode.
+of 60.0%. The second reads one line from standard input. If the input stream
+ends before a line arrives, the program prints an error on standard error
+and exits with status 2. Test discovery runs the CLI regression tests.
+The last two commands check indentation ambiguity and bytecode compilation.
