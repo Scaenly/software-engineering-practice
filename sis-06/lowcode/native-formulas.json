@@ -1,0 +1,68 @@
+{
+  "created_time": "2026-12-06T14:22:56.886Z",
+  "modified_time": "2026-12-06T14:25:22.192Z",
+  "range": "'Stock Check'!F6:H17",
+  "majorDimension": "ROWS",
+  "values": [
+    [
+      "=IFERROR(AND(COUNT(C6:D6)=2;C6=INT(C6);D6=INT(D6);C6>=0;C6<=999;D6>=1;D6<=99;OR(EXACT(E6;\"READY\");EXACT(E6;\"ERROR\")));FALSE)",
+      "=IF(NOT(F6);\"INVALID\";IF(EXACT(E6;\"ERROR\");\"ERROR\";IF(C6>=D6;\"AVAILABLE\";\"INSUFFICIENT\")))",
+      "=IF(G6=\"AVAILABLE\";\"Enough stock.\";IF(G6=\"INSUFFICIENT\";\"Not enough stock.\";IF(G6=\"INVALID\";\"Enter stock 0-999, request 1-99 and source READY or ERROR.\";\"Stock source unavailable. Try again.\")))"
+    ],
+    [
+      "=IFERROR(AND(COUNT(C7:D7)=2;C7=INT(C7);D7=INT(D7);C7>=0;C7<=999;D7>=1;D7<=99;OR(EXACT(E7;\"READY\");EXACT(E7;\"ERROR\")));FALSE)",
+      "=IF(NOT(F7);\"INVALID\";IF(EXACT(E7;\"ERROR\");\"ERROR\";IF(C7>=D7;\"AVAILABLE\";\"INSUFFICIENT\")))",
+      "=IF(G7=\"AVAILABLE\";\"Enough stock.\";IF(G7=\"INSUFFICIENT\";\"Not enough stock.\";IF(G7=\"INVALID\";\"Enter stock 0-999, request 1-99 and source READY or ERROR.\";\"Stock source unavailable. Try again.\")))"
+    ],
+    [
+      "=IFERROR(AND(COUNT(C8:D8)=2;C8=INT(C8);D8=INT(D8);C8>=0;C8<=999;D8>=1;D8<=99;OR(EXACT(E8;\"READY\");EXACT(E8;\"ERROR\")));FALSE)",
+      "=IF(NOT(F8);\"INVALID\";IF(EXACT(E8;\"ERROR\");\"ERROR\";IF(C8>=D8;\"AVAILABLE\";\"INSUFFICIENT\")))",
+      "=IF(G8=\"AVAILABLE\";\"Enough stock.\";IF(G8=\"INSUFFICIENT\";\"Not enough stock.\";IF(G8=\"INVALID\";\"Enter stock 0-999, request 1-99 and source READY or ERROR.\";\"Stock source unavailable. Try again.\")))"
+    ],
+    [
+      "=IFERROR(AND(COUNT(C9:D9)=2;C9=INT(C9);D9=INT(D9);C9>=0;C9<=999;D9>=1;D9<=99;OR(EXACT(E9;\"READY\");EXACT(E9;\"ERROR\")));FALSE)",
+      "=IF(NOT(F9);\"INVALID\";IF(EXACT(E9;\"ERROR\");\"ERROR\";IF(C9>=D9;\"AVAILABLE\";\"INSUFFICIENT\")))",
+      "=IF(G9=\"AVAILABLE\";\"Enough stock.\";IF(G9=\"INSUFFICIENT\";\"Not enough stock.\";IF(G9=\"INVALID\";\"Enter stock 0-999, request 1-99 and source READY or ERROR.\";\"Stock source unavailable. Try again.\")))"
+    ],
+    [
+      "=IFERROR(AND(COUNT(C10:D10)=2;C10=INT(C10);D10=INT(D10);C10>=0;C10<=999;D10>=1;D10<=99;OR(EXACT(E10;\"READY\");EXACT(E10;\"ERROR\")));FALSE)",
+      "=IF(NOT(F10);\"INVALID\";IF(EXACT(E10;\"ERROR\");\"ERROR\";IF(C10>=D10;\"AVAILABLE\";\"INSUFFICIENT\")))",
+      "=IF(G10=\"AVAILABLE\";\"Enough stock.\";IF(G10=\"INSUFFICIENT\";\"Not enough stock.\";IF(G10=\"INVALID\";\"Enter stock 0-999, request 1-99 and source READY or ERROR.\";\"Stock source unavailable. Try again.\")))"
+    ],
+    [
+      "=IFERROR(AND(COUNT(C11:D11)=2;C11=INT(C11);D11=INT(D11);C11>=0;C11<=999;D11>=1;D11<=99;OR(EXACT(E11;\"READY\");EXACT(E11;\"ERROR\")));FALSE)",
+      "=IF(NOT(F11);\"INVALID\";IF(EXACT(E11;\"ERROR\");\"ERROR\";IF(C11>=D11;\"AVAILABLE\";\"INSUFFICIENT\")))",
+      "=IF(G11=\"AVAILABLE\";\"Enough stock.\";IF(G11=\"INSUFFICIENT\";\"Not enough stock.\";IF(G11=\"INVALID\";\"Enter stock 0-999, request 1-99 and source READY or ERROR.\";\"Stock source unavailable. Try again.\")))"
+    ],
+    [
+      "=IFERROR(AND(COUNT(C12:D12)=2;C12=INT(C12);D12=INT(D12);C12>=0;C12<=999;D12>=1;D12<=99;OR(EXACT(E12;\"READY\");EXACT(E12;\"ERROR\")));FALSE)",
+      "=IF(NOT(F12);\"INVALID\";IF(EXACT(E12;\"ERROR\");\"ERROR\";IF(C12>=D12;\"AVAILABLE\";\"INSUFFICIENT\")))",
+      "=IF(G12=\"AVAILABLE\";\"Enough stock.\";IF(G12=\"INSUFFICIENT\";\"Not enough stock.\";IF(G12=\"INVALID\";\"Enter stock 0-999, request 1-99 and source READY or ERROR.\";\"Stock source unavailable. Try again.\")))"
+    ],
+    [
+      "=IFERROR(AND(COUNT(C13:D13)=2;C13=INT(C13);D13=INT(D13);C13>=0;C13<=999;D13>=1;D13<=99;OR(EXACT(E13;\"READY\");EXACT(E13;\"ERROR\")));FALSE)",
+      "=IF(NOT(F13);\"INVALID\";IF(EXACT(E13;\"ERROR\");\"ERROR\";IF(C13>=D13;\"AVAILABLE\";\"INSUFFICIENT\")))",
+      "=IF(G13=\"AVAILABLE\";\"Enough stock.\";IF(G13=\"INSUFFICIENT\";\"Not enough stock.\";IF(G13=\"INVALID\";\"Enter stock 0-999, request 1-99 and source READY or ERROR.\";\"Stock source unavailable. Try again.\")))"
+    ],
+    [
+      "=IFERROR(AND(COUNT(C14:D14)=2;C14=INT(C14);D14=INT(D14);C14>=0;C14<=999;D14>=1;D14<=99;OR(EXACT(E14;\"READY\");EXACT(E14;\"ERROR\")));FALSE)",
+      "=IF(NOT(F14);\"INVALID\";IF(EXACT(E14;\"ERROR\");\"ERROR\";IF(C14>=D14;\"AVAILABLE\";\"INSUFFICIENT\")))",
+      "=IF(G14=\"AVAILABLE\";\"Enough stock.\";IF(G14=\"INSUFFICIENT\";\"Not enough stock.\";IF(G14=\"INVALID\";\"Enter stock 0-999, request 1-99 and source READY or ERROR.\";\"Stock source unavailable. Try again.\")))"
+    ],
+    [
+      "=IFERROR(AND(COUNT(C15:D15)=2;C15=INT(C15);D15=INT(D15);C15>=0;C15<=999;D15>=1;D15<=99;OR(EXACT(E15;\"READY\");EXACT(E15;\"ERROR\")));FALSE)",
+      "=IF(NOT(F15);\"INVALID\";IF(EXACT(E15;\"ERROR\");\"ERROR\";IF(C15>=D15;\"AVAILABLE\";\"INSUFFICIENT\")))",
+      "=IF(G15=\"AVAILABLE\";\"Enough stock.\";IF(G15=\"INSUFFICIENT\";\"Not enough stock.\";IF(G15=\"INVALID\";\"Enter stock 0-999, request 1-99 and source READY or ERROR.\";\"Stock source unavailable. Try again.\")))"
+    ],
+    [
+      "=IFERROR(AND(COUNT(C16:D16)=2;C16=INT(C16);D16=INT(D16);C16>=0;C16<=999;D16>=1;D16<=99;OR(EXACT(E16;\"READY\");EXACT(E16;\"ERROR\")));FALSE)",
+      "=IF(NOT(F16);\"INVALID\";IF(EXACT(E16;\"ERROR\");\"ERROR\";IF(C16>=D16;\"AVAILABLE\";\"INSUFFICIENT\")))",
+      "=IF(G16=\"AVAILABLE\";\"Enough stock.\";IF(G16=\"INSUFFICIENT\";\"Not enough stock.\";IF(G16=\"INVALID\";\"Enter stock 0-999, request 1-99 and source READY or ERROR.\";\"Stock source unavailable. Try again.\")))"
+    ],
+    [
+      "=IFERROR(AND(COUNT(C17:D17)=2;C17=INT(C17);D17=INT(D17);C17>=0;C17<=999;D17>=1;D17<=99;OR(EXACT(E17;\"READY\");EXACT(E17;\"ERROR\")));FALSE)",
+      "=IF(NOT(F17);\"INVALID\";IF(EXACT(E17;\"ERROR\");\"ERROR\";IF(C17>=D17;\"AVAILABLE\";\"INSUFFICIENT\")))",
+      "=IF(G17=\"AVAILABLE\";\"Enough stock.\";IF(G17=\"INSUFFICIENT\";\"Not enough stock.\";IF(G17=\"INVALID\";\"Enter stock 0-999, request 1-99 and source READY or ERROR.\";\"Stock source unavailable. Try again.\")))"
+    ]
+  ]
+}

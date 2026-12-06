@@ -1,0 +1,53 @@
+[
+  {
+    "created_time": "2026-12-06T14:22:56.886Z",
+    "modified_time": "2026-12-06T14:22:58.786Z",
+    "range": "'Stock Check'!B12:H12",
+    "majorDimension": "ROWS",
+    "values": [
+      [
+        "T7",
+        10,
+        11,
+        "READY",
+        true,
+        "INSUFFICIENT",
+        "Not enough stock."
+      ]
+    ]
+  },
+  {
+    "created_time": "2026-12-06T14:22:56.886Z",
+    "modified_time": "2026-12-06T14:25:22.192Z",
+    "range": "'Stock Check'!B12:H12",
+    "majorDimension": "ROWS",
+    "values": [
+      [
+        "T7",
+        10,
+        3,
+        "READY",
+        true,
+        "AVAILABLE",
+        "Enough stock."
+      ]
+    ]
+  },
+  {
+    "created_time": "2026-12-06T14:22:56.886Z",
+    "modified_time": "2026-12-06T14:25:22.192Z",
+    "range": "'Stock Check'!B12:H12",
+    "majorDimension": "ROWS",
+    "values": [
+      [
+        "T7",
+        10,
+        3,
+        "READY",
+        true,
+        "AVAILABLE",
+        "Enough stock."
+      ]
+    ]
+  }
+]
