@@ -1,0 +1,2 @@
+UI1 PASS editing inputs clears the old availability result.
+UI2 PASS request 100 is rejected on the next submission.
