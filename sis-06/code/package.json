@@ -1,0 +1,6 @@
+{
+  "name": "fictional-stock-check",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node ../tests/run_feature_tests.mjs" }
+}

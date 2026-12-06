@@ -1,0 +1,9 @@
+body { margin: 0; background: #f1f4f7; color: #1f2937; font: 17px/1.5 system-ui, sans-serif; }
+main { max-width: 660px; margin: 40px auto; padding: 36px; background: white; border: 1px solid #dce2e8; border-radius: 12px; }
+h1 { margin: 5px 0 16px; font-size: 32px; }
+.eyebrow, .note { color: #586575; font-size: 14px; }
+form { display: grid; gap: 8px; margin: 24px 0; }
+input, select, button { padding: 10px; border: 1px solid #9ca3af; border-radius: 6px; font: inherit; }
+button { margin-top: 12px; color: white; background: #1f4e79; cursor: pointer; }
+#result { min-height: 30px; padding: 16px; background: #edf2f7; font-weight: 600; }
+@media (max-width: 740px) { main { margin: 16px; padding: 20px; } }

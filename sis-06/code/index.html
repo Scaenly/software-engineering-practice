@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fictional Stock Check</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <p class="eyebrow">SIS 06 / CODE VERSION</p>
+  <h1>Fictional Stock Check</h1>
+  <p>Check a request against a fictional stock quantity. A check does not reserve stock.</p>
+  <form novalidate>
+    <label for="stock">Stock quantity (0–999)</label>
+    <input id="stock" name="stock" type="number" value="10" step="1">
+    <label for="requested">Requested quantity (1–99)</label>
+    <input id="requested" name="requested" type="number" value="3" step="1">
+    <label for="source">Source status</label>
+    <select id="source" name="source">
+      <option>READY</option><option>ERROR</option>
+    </select>
+    <button type="submit">Check stock</button>
+  </form>
+  <p id="result" role="status" aria-live="polite">Enter quantities and check stock.</p>
+  <p class="note">Source status is an explicit input for this offline demo. No warehouse or network service is connected.</p>
+</main>
+<script type="module" src="app.js"></script>
+</html>
