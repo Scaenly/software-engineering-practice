@@ -1,0 +1,170 @@
+[
+  {
+    "id": "T1",
+    "category": "normal",
+    "input": {
+      "stock": 10,
+      "requested": 3,
+      "source": "READY"
+    },
+    "expected": {
+      "status": "AVAILABLE",
+      "message": "Enough stock."
+    },
+    "repeat": 1
+  },
+  {
+    "id": "T2",
+    "category": "boundary",
+    "input": {
+      "stock": 0,
+      "requested": 1,
+      "source": "READY"
+    },
+    "expected": {
+      "status": "INSUFFICIENT",
+      "message": "Not enough stock."
+    },
+    "repeat": 1
+  },
+  {
+    "id": "T3",
+    "category": "boundary",
+    "input": {
+      "stock": 999,
+      "requested": 99,
+      "source": "READY"
+    },
+    "expected": {
+      "status": "AVAILABLE",
+      "message": "Enough stock."
+    },
+    "repeat": 1
+  },
+  {
+    "id": "T4",
+    "category": "boundary",
+    "input": {
+      "stock": 10,
+      "requested": 0,
+      "source": "READY"
+    },
+    "expected": {
+      "status": "INVALID",
+      "message": "Enter stock 0-999, request 1-99 and source READY or ERROR."
+    },
+    "repeat": 1
+  },
+  {
+    "id": "T5",
+    "category": "boundary",
+    "input": {
+      "stock": 10,
+      "requested": 100,
+      "source": "READY"
+    },
+    "expected": {
+      "status": "INVALID",
+      "message": "Enter stock 0-999, request 1-99 and source READY or ERROR."
+    },
+    "repeat": 1
+  },
+  {
+    "id": "T6",
+    "category": "invalid",
+    "input": {
+      "stock": 10,
+      "requested": 2.5,
+      "source": "READY"
+    },
+    "expected": {
+      "status": "INVALID",
+      "message": "Enter stock 0-999, request 1-99 and source READY or ERROR."
+    },
+    "repeat": 1
+  },
+  {
+    "id": "T7",
+    "category": "repeated",
+    "input": {
+      "stock": 10,
+      "requested": 3,
+      "source": "READY"
+    },
+    "expected": {
+      "status": "AVAILABLE",
+      "message": "Enough stock."
+    },
+    "repeat": 2
+  },
+  {
+    "id": "T8",
+    "category": "error",
+    "input": {
+      "stock": 10,
+      "requested": 3,
+      "source": "ERROR"
+    },
+    "expected": {
+      "status": "ERROR",
+      "message": "Stock source unavailable. Try again."
+    },
+    "repeat": 1
+  },
+  {
+    "id": "T9",
+    "category": "invalid",
+    "input": {
+      "stock": null,
+      "requested": 3,
+      "source": "READY"
+    },
+    "expected": {
+      "status": "INVALID",
+      "message": "Enter stock 0-999, request 1-99 and source READY or ERROR."
+    },
+    "repeat": 1
+  },
+  {
+    "id": "T10",
+    "category": "boundary",
+    "input": {
+      "stock": -1,
+      "requested": 3,
+      "source": "READY"
+    },
+    "expected": {
+      "status": "INVALID",
+      "message": "Enter stock 0-999, request 1-99 and source READY or ERROR."
+    },
+    "repeat": 1
+  },
+  {
+    "id": "T11",
+    "category": "boundary",
+    "input": {
+      "stock": 1000,
+      "requested": 3,
+      "source": "READY"
+    },
+    "expected": {
+      "status": "INVALID",
+      "message": "Enter stock 0-999, request 1-99 and source READY or ERROR."
+    },
+    "repeat": 1
+  },
+  {
+    "id": "T12",
+    "category": "invalid",
+    "input": {
+      "stock": "<script>alert(1)</script>",
+      "requested": 3,
+      "source": "READY"
+    },
+    "expected": {
+      "status": "INVALID",
+      "message": "Enter stock 0-999, request 1-99 and source READY or ERROR."
+    },
+    "repeat": 1
+  }
+]

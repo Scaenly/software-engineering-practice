@@ -1,0 +1,9 @@
+{
+  "note": "Assistant wall-clock intervals only. Earlier discovery and student effort were not timed. Do not present these as student active minutes.",
+  "events": [
+    {
+      "phase": "code setup",
+      "at": "2026-12-06T14:20:48.959125+00:00"
+    }
+  ]
+}

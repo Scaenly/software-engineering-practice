@@ -137,20 +137,24 @@ How each part of the contract (§2.3) is configured in the builder.
 
 ## 5. Task 4 — common test suite
 
-At least eight cases, T1–T8, written **before** either version was built. **Category:** `normal`,
+T1–T12 below are a Codex-authored technical test specification, committed **before** either version was built. Student approval and personal verdicts are pending. At least eight cases are required. **Category:** `normal`,
 `boundary`, `invalid`, `repeated`, `error`, every one at least once. **Verdict:** `PASS`, `FAIL`,
 `SIMULATED` or `NOT RUN`. A simulated result is never `PASS`.
 
 | ID | Category | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | | | | | | | |
-| T2 | | | | | | | |
-| T3 | | | | | | | |
-| T4 | | | | | | | |
-| T5 | | | | | | | |
-| T6 | | | | | | | |
-| T7 | | | | | | | |
-| T8 | | | | | | | |
+| T1 | normal | {"stock": 10, "requested": 3, "source": "READY"} | AVAILABLE | Not executed yet | NOT RUN | Not executed yet | NOT RUN |
+| T2 | boundary | {"stock": 0, "requested": 1, "source": "READY"} | INSUFFICIENT | Not executed yet | NOT RUN | Not executed yet | NOT RUN |
+| T3 | boundary | {"stock": 999, "requested": 99, "source": "READY"} | AVAILABLE | Not executed yet | NOT RUN | Not executed yet | NOT RUN |
+| T4 | boundary | {"stock": 10, "requested": 0, "source": "READY"} | INVALID | Not executed yet | NOT RUN | Not executed yet | NOT RUN |
+| T5 | boundary | {"stock": 10, "requested": 100, "source": "READY"} | INVALID | Not executed yet | NOT RUN | Not executed yet | NOT RUN |
+| T6 | invalid | {"stock": 10, "requested": 2.5, "source": "READY"} | INVALID | Not executed yet | NOT RUN | Not executed yet | NOT RUN |
+| T7 | repeated | {"stock": 10, "requested": 3, "source": "READY"} | AVAILABLE | Not executed yet | NOT RUN | Not executed yet | NOT RUN |
+| T8 | error | {"stock": 10, "requested": 3, "source": "ERROR"} | ERROR | Not executed yet | NOT RUN | Not executed yet | NOT RUN |
+| T9 | invalid | {"stock": null, "requested": 3, "source": "READY"} | INVALID | Not executed yet | NOT RUN | Not executed yet | NOT RUN |
+| T10 | boundary | {"stock": -1, "requested": 3, "source": "READY"} | INVALID | Not executed yet | NOT RUN | Not executed yet | NOT RUN |
+| T11 | boundary | {"stock": 1000, "requested": 3, "source": "READY"} | INVALID | Not executed yet | NOT RUN | Not executed yet | NOT RUN |
+| T12 | invalid | {"stock": "<script>alert(1)</script>", "requested": 3, "source": "READY"} | INVALID | Not executed yet | NOT RUN | Not executed yet | NOT RUN |
 
 ---
 
