@@ -19,7 +19,7 @@
 | Exact model (with its version, or `not displayed`) | not displayed |
 | Environment (OS, browser, editor, runtime versions) | Linux; cloud Chrome could not reach local app, Sheets browser required login; Codex file editor; Node.js v24.22.3; Python 3.12.16. Student VS Code run is pending. |
 
-Initial empty-source commit: `2ffa4da`. Test specification commit: `2edd5da`. These are local preparation hashes; the GitHub commits preserve the same file sequence but have different hashes because they are created through the account connector.
+GitHub empty-source commit: `bc107475f306acaab656082fded99314a5b5f690`. GitHub pre-implementation test-specification commit: `1a0ead7c1c031e66ff36852b10acb43d1b032778`. These preserve the original local sequence. Local preparation hashes remain in diagnostic provenance below. All GitHub commits are created through the connected account, with AI authorship disclosed.
 
 ## 2. Task 1 — baseline and requirements
 

@@ -1,0 +1,18 @@
+SIS #06 submission.yml - shape only, never quality   (submission.yml)
+
+PASS   D1   schema and assignment                                     schema 1, assignment sis-06
+FAIL   D2   student.name and student.group                            empty: student.name, student.group
+FAIL   D3   student.student_id                                        student.student_id is empty
+PASS   D4   student.github                                            student.github: Scaenly
+PASS   D5   assistant.tool                                            assistant.tool: ChatGPT Work / Codex
+PASS   D6   assistant.model is an exact model name or not displayed   assistant.model: not displayed
+PASS   D7   app: name, language, low-code platform, starting version  Fictional Stock Check (javascript, and Google Sheets), starting from new
+PASS   D8   checker numbers add up                                    pass + fail + error = 22
+PASS   D9   checker numbers match a run made now                      declared 12/10/0, a run now gives 12/10/0
+PASS   D10  checker.commit                                            checker.commit: 345a19f
+PASS   D11  known_fails lists exactly what still fails                known_fails matches the checker: ['E1', 'E2', 'L3', 'L10', 'L11', 'L13', 'L14', 'L15', 'L16', 'L17']
+FAIL   D12  counts and decisions match report.md                      decision.selected must be one of: code-based | low-code; decision.release must be one of: ready | ready-with-conditions | not-ready
+PASS   D13  review_findings: three, each naming what it is about      3 review findings
+PASS   D14  honesty block answered                                    honesty block answered
+------------------------------------------------------------------------------
+SUMMARY pass=11 fail=3 error=0   (14 checks)
