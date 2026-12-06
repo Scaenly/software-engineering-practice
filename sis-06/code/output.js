@@ -6,6 +6,7 @@ const messages = Object.freeze({
 });
 
 export function present(status) {
+  if (!Object.hasOwn(messages, status)) status = 'ERROR';
   return { status, message: messages[status] };
 }
 
