@@ -9,6 +9,8 @@ const form = {
 const result = {textContent:'Enter quantities and check stock.'};
 globalThis.document = {querySelector: (s) => s === 'form' ? form : result};
 await import('../code/app.js');
+assert.equal(listeners.input.name, 'clearStaleResult');
+assert.equal(listeners.submit.name, 'checkForm');
 listeners.submit({preventDefault(){}});
 assert.equal(result.textContent, 'AVAILABLE: Enough stock.');
 form.elements.requested.value = '100';
@@ -20,5 +22,7 @@ assert.match(result.textContent, /^INVALID:/);
 console.log('UI2 PASS request 100 is rejected on the next submission.');
 assert.deepEqual(present('unknown'), {status:'ERROR', message:'Stock source unavailable. Try again.'});
 assert.deepEqual(present('toString'), {status:'ERROR', message:'Stock source unavailable. Try again.'});
-console.log('OUT1 PASS unknown and inherited status names receive explicit failure feedback.');
+assert.deepEqual(present(Object.create(null)), {status:'ERROR', message:'Stock source unavailable. Try again.'});
+assert.deepEqual(present({toString(){throw new Error('Must not coerce status objects');}}), {status:'ERROR', message:'Stock source unavailable. Try again.'});
+console.log('OUT1 PASS unknown, inherited and non-string statuses receive explicit failure feedback without coercion.');
 delete globalThis.document;

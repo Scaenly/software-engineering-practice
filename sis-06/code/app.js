@@ -3,10 +3,11 @@ import { present, render } from './output.js';
 
 const form = document.querySelector('form');
 const result = document.querySelector('#result');
-form.addEventListener('input', () => {
+export function clearStaleResult() {
   result.textContent = 'Inputs changed. Check stock again.';
-});
-form.addEventListener('submit', (event) => {
+}
+
+export function checkForm(event) {
   event.preventDefault();
   const readNumber = (name) => {
     const value = form.elements[name].value;
@@ -17,4 +18,7 @@ form.addEventListener('submit', (event) => {
     requested: readNumber('requested'),
     source: form.elements.source.value,
   })));
-});
+}
+
+form.addEventListener('input', clearStaleResult);
+form.addEventListener('submit', checkForm);

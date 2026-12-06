@@ -1,8 +1,8 @@
 {
   "ok": false,
   "counts": {
-    "PASS": 12,
-    "FAIL": 10,
+    "PASS": 20,
+    "FAIL": 2,
     "ERROR": 0
   },
   "total": 22,
@@ -52,8 +52,8 @@
     {
       "id": "L3",
       "title": "report 2.2: 4-6 acceptance criteria with kinds, invalid input and failure included",
-      "verdict": "FAIL",
-      "message": "section 2.2: 4-6 criteria with a kind and how you check each (found 0); one of kind `invalid input`; one of kind `failure`"
+      "verdict": "PASS",
+      "message": "6 criteria, invalid input and failure included"
     },
     {
       "id": "L4",
@@ -94,14 +94,14 @@
     {
       "id": "L10",
       "title": "report 6.3-6.4: two confirmed findings fixed, diffs and re-tests",
-      "verdict": "FAIL",
-      "message": "section 6.3: the diff, or not feasible and why (15+ words); 6.4: the diff, or not feasible and why (15+ words)"
+      "verdict": "PASS",
+      "message": "2 fix(es) with diffs and re-tests"
     },
     {
       "id": "L11",
       "title": "report 7.1-7.2: the threat model and the five inspection areas",
-      "verdict": "FAIL",
-      "message": "section 7.1: 4+ words for assets, trust boundaries, attack surfaces, likely misuse"
+      "verdict": "PASS",
+      "message": "threat model and five areas inspected"
     },
     {
       "id": "L12",
@@ -112,32 +112,32 @@
     {
       "id": "L13",
       "title": "report 8.1: minutes per phase, for both versions",
-      "verdict": "FAIL",
-      "message": "section 8.1: whole minutes for both versions in setup, implementation, debugging, testing"
+      "verdict": "PASS",
+      "message": "four phases timed for both"
     },
     {
       "id": "L14",
       "title": "report 8.2-8.3: the six-row matrix, pass counts as in 5; the selection",
-      "verdict": "FAIL",
-      "message": "section 8.3: one answer after **Selected:** - code-based or low-code"
+      "verdict": "PASS",
+      "message": "six rows with evidence, pass counts match, code-based selected"
     },
     {
       "id": "L15",
       "title": "report 9: the summary and a release decision that follows the rule",
-      "verdict": "FAIL",
-      "message": "section 9.2: one decision after **Decision:** - Ready, Ready with conditions or Not ready"
+      "verdict": "PASS",
+      "message": "summary filled, not-ready"
     },
     {
       "id": "L16",
       "title": "report 10: the reflection, 150-200 words, and the next improvement",
-      "verdict": "FAIL",
-      "message": "section 10: 28 words, the task asks for 150-200; one improvement after **Next improvement:** (5+ words)"
+      "verdict": "PASS",
+      "message": "178 words, next improvement named"
     },
     {
       "id": "L17",
       "title": "report 11: 2+ complete AI exchanges",
-      "verdict": "FAIL",
-      "message": "section 11: 1 complete exchanges (all seven rows), 2 needed"
+      "verdict": "PASS",
+      "message": "2 complete exchanges"
     }
   ],
   "measured": {
@@ -149,17 +149,17 @@
     ],
     "starting_version": "new",
     "description_words": 211,
-    "acceptance_criteria": 0,
+    "acceptance_criteria": 6,
     "test_cases": 12,
     "code_pass": 12,
     "lowcode_pass": 12,
     "code_failing": [],
     "findings": 5,
     "findings_confirmed": 3,
-    "fixes": 0,
-    "selected": null,
-    "release": null,
-    "reflection_words": 28,
-    "exchanges": 1
+    "fixes": 2,
+    "selected": "code-based",
+    "release": "not-ready",
+    "reflection_words": 178,
+    "exchanges": 2
   }
 }

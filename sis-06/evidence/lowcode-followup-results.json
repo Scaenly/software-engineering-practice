@@ -1,0 +1,125 @@
+{
+  "created_time": "2026-12-06T14:22:56.886Z",
+  "modified_time": "2026-12-06T14:40:32.452Z",
+  "range": "'Stock Check'!B5:H17",
+  "majorDimension": "ROWS",
+  "values": [
+    [
+      "Case",
+      "Stock (0–999)",
+      "Request (1–99)",
+      "Source status",
+      "Valid input",
+      "Status",
+      "Feedback"
+    ],
+    [
+      "T1",
+      10,
+      3,
+      "READY",
+      true,
+      "AVAILABLE",
+      "Enough stock."
+    ],
+    [
+      "T2",
+      0,
+      1,
+      "READY",
+      true,
+      "INSUFFICIENT",
+      "Not enough stock."
+    ],
+    [
+      "T3",
+      999,
+      99,
+      "READY",
+      true,
+      "AVAILABLE",
+      "Enough stock."
+    ],
+    [
+      "T4",
+      10,
+      0,
+      "READY",
+      false,
+      "INVALID",
+      "Enter stock 0-999, request 1-99 and source READY or ERROR."
+    ],
+    [
+      "T5",
+      10,
+      100,
+      "READY",
+      false,
+      "INVALID",
+      "Enter stock 0-999, request 1-99 and source READY or ERROR."
+    ],
+    [
+      "T6",
+      10,
+      2.5,
+      "READY",
+      false,
+      "INVALID",
+      "Enter stock 0-999, request 1-99 and source READY or ERROR."
+    ],
+    [
+      "T7",
+      10,
+      3,
+      "READY",
+      true,
+      "AVAILABLE",
+      "Enough stock."
+    ],
+    [
+      "T8",
+      10,
+      3,
+      "ERROR",
+      true,
+      "ERROR",
+      "Stock source unavailable. Try again."
+    ],
+    [
+      "T9",
+      null,
+      3,
+      "READY",
+      false,
+      "INVALID",
+      "Enter stock 0-999, request 1-99 and source READY or ERROR."
+    ],
+    [
+      "T10",
+      -1,
+      3,
+      "READY",
+      false,
+      "INVALID",
+      "Enter stock 0-999, request 1-99 and source READY or ERROR."
+    ],
+    [
+      "T11",
+      1000,
+      3,
+      "READY",
+      false,
+      "INVALID",
+      "Enter stock 0-999, request 1-99 and source READY or ERROR."
+    ],
+    [
+      "T12",
+      "<script>alert(1)</script>",
+      3,
+      "READY",
+      false,
+      "INVALID",
+      "Enter stock 0-999, request 1-99 and source READY or ERROR."
+    ]
+  ]
+}

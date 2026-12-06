@@ -25,6 +25,5 @@ values match the restored live sheet.
 
 `../evidence/native-export-preview.png` is a rendered preview of the native export,
 not a screenshot of the Google Sheets UI. The browser requested Google login, so the
-required lowcode-*.png UI screenshot remains pending. Formula cells are not protected
-against the owner accidentally overwriting them. Sharing metadata reported owner-only
+required lowcode-*.png UI screenshot remains pending. A warning-only protected range now prompts before edits to F6:H17, but the owner can still override it. The native export may not retain Google-specific warning behaviour; the live protection receipt is in evidence/lowcode-protection.json. Sharing metadata reported owner-only
 access. The workbook was not made public; the repository export is available to the grader.

@@ -6,8 +6,9 @@ const messages = Object.freeze({
 });
 
 export function present(status) {
-  if (!Object.hasOwn(messages, status)) status = 'ERROR';
-  return { status, message: messages[status] };
+  const safeStatus = typeof status === 'string' && Object.hasOwn(messages, status)
+    ? status : 'ERROR';
+  return { status: safeStatus, message: messages[safeStatus] };
 }
 
 export function render(element, result) {

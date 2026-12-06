@@ -19,3 +19,9 @@ Changing a row/input and checking again is a fresh calculation.
 The shared contract and cases are in `../tests/contract.json` and `../tests/cases.json`.
 Both were committed before implementation. All implementation and automated runs were
 prepared by Codex. Student inspection and approval remain required.
+
+Optional browser checks: `python ../tests/browser_checks.py` from this directory.
+They require the Playwright Python package and its installed Chromium browser.
+`CHROMIUM_EXECUTABLE` may select an existing browser executable. In the preparation
+environment the browser executable was unavailable and the official download returned
+HTTP 403, so this suite is NOT RUN. It is not included in the 12/12 module result.

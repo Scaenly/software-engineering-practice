@@ -1,6 +1,6 @@
 # AI Usage Disclosure — SIS #06
 
-**Technical draft prepared by Codex. Student inspection and authorship requirements are pending.**
+**Technical draft prepared by Codex. The student supplied the reflection and authorized the exact identity fields. Independent student checks and genuine UI screenshots are still pending.**
 The original assignment reserves criteria, labels, verdicts, threat model, selection,
 release decision and reflection for the student. Assistant proposals and execution
 must not be represented as the student's independent work.
@@ -33,21 +33,16 @@ labelled as a rendered native export; it is not passed off as a UI screenshot.
 **Systems tested:** only the newly created application and its own spreadsheet.
 No university, classmate or platform infrastructure was scanned.
 
-**Student judgement and reflection:** incomplete. No assistant-authored personal
-reflection, student signature or student approval is fabricated.
+**Student judgement and reflection:** the reflection in report.md §10 is pasted verbatim from the student’s message. Its next-improvement line follows their stated next step. Criteria, threat analysis, provisional selection and provisional release decision are AI-assisted proposals and explicitly labelled as such. Independent student checks and decisions are still pending. No student signature is fabricated.
 
-**AI exchanges:** one actual user/assistant exchange in this task. A second real student
-request for read-only review is pending. Self-review is not fabricated as that exchange.
+**AI exchanges:** two actual exchanges are recorded: the original assignment request and the follow-up request to remove FAIL items, including the student’s reflection and identity replies. The assistant-initiated self-review is not fabricated as a student-authored review request. The latter remains an authorship limitation.
 
-**Timings:** incomplete. Two events do not isolate all eight phase/version intervals.
-No reconstructed minutes or the assignment's suggested durations are claimed as measurements.
-Student time was not measured.
+**Timings:** original build times remain unknown. A separate assistant follow-up revision cycle has measured phase intervals in evidence/followup-timing.json. The report labels the narrower scope and rounding up of sub-minute phases. These are not original build times or student effort. No suggested durations are passed off as measurements.
 
 **Outputs:** logs come from actual runs. Prose distinguishes module, harness, spreadsheet,
 render and browser limitations. No UI evidence, finding or test output is fabricated.
 
-**Identity:** public-draft student name, ID and group remain blank following the earlier
-student preference. The connected GitHub account is Scaenly. No signature is supplied.
+**Identity:** the student explicitly authorized public declaration fields and supplied Yerassyl Arystanbek, 24B030280, group 16:00-17:00 in the follow-up chat. Those exact values are used. This supersedes the earlier blank-field preference. The application itself still contains no real inventory or student records.
 
 **Application data:** fictional quantities and statuses only. No real inventory, student
 records, payment details or credentials are used.
@@ -56,3 +51,5 @@ records, payment details or credentials are used.
 No claim is made that the student has understood or approved it.
 
 Prepared by Codex on 2026-12-06. Student signature: not supplied.
+
+**Follow-up implementation:** named input/submit handlers improve inspectability; status type validation avoids coercing unexpected objects. Their cumulative diffs are actual Git output against the preserved prototype. Native F6:H17 now has a warning-only protected range, which does not prevent owner override or change sharing. The optional real-browser suite could not execute, as recorded in browser-checks-status.txt; no PASS or screenshot is claimed. Playwright is an optional external verification tool, not an application dependency.

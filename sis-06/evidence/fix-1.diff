@@ -1,14 +1,26 @@
 diff --git a/sis-06/code/app.js b/sis-06/code/app.js
-index 968f558..1744687 100644
+index 968f558..233f145 100644
 --- a/sis-06/code/app.js
 +++ b/sis-06/code/app.js
-@@ -3,6 +3,9 @@ import { present, render } from './output.js';
+@@ -3,7 +3,11 @@ import { present, render } from './output.js';
  
  const form = document.querySelector('form');
  const result = document.querySelector('#result');
-+form.addEventListener('input', () => {
+-form.addEventListener('submit', (event) => {
++export function clearStaleResult() {
 +  result.textContent = 'Inputs changed. Check stock again.';
-+});
- form.addEventListener('submit', (event) => {
++}
++
++export function checkForm(event) {
    event.preventDefault();
    const readNumber = (name) => {
+     const value = form.elements[name].value;
+@@ -14,4 +18,7 @@ form.addEventListener('submit', (event) => {
+     requested: readNumber('requested'),
+     source: form.elements.source.value,
+   })));
+-});
++}
++
++form.addEventListener('input', clearStaleResult);
++form.addEventListener('submit', checkForm);

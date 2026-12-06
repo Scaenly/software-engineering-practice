@@ -1,12 +1,15 @@
 diff --git a/sis-06/code/output.js b/sis-06/code/output.js
-index f1d6dee..1e52dc5 100644
+index f1d6dee..6b105fc 100644
 --- a/sis-06/code/output.js
 +++ b/sis-06/code/output.js
-@@ -6,6 +6,7 @@ const messages = Object.freeze({
+@@ -6,7 +6,9 @@ const messages = Object.freeze({
  });
  
  export function present(status) {
-+  if (!Object.hasOwn(messages, status)) status = 'ERROR';
-   return { status, message: messages[status] };
+-  return { status, message: messages[status] };
++  const safeStatus = typeof status === 'string' && Object.hasOwn(messages, status)
++    ? status : 'ERROR';
++  return { status: safeStatus, message: messages[safeStatus] };
  }
  
+ export function render(element, result) {
