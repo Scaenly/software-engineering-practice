@@ -1,8 +1,8 @@
 {
   "ok": false,
   "counts": {
-    "PASS": 19,
-    "FAIL": 7,
+    "PASS": 21,
+    "FAIL": 5,
     "ERROR": 0
   },
   "total": 26,
@@ -59,13 +59,13 @@
       "id": "E1",
       "title": "evidence/: launch screenshots, desktop and mobile",
       "verdict": "FAIL",
-      "message": "no real screenshot evidence/launch-desktop or launch-mobile.png"
+      "message": "no real screenshot evidence/launch-mobile.png"
     },
     {
       "id": "E2",
       "title": "evidence/: one screenshot per language",
-      "verdict": "FAIL",
-      "message": "evidence/lang-<code>.png for three languages (found none)"
+      "verdict": "PASS",
+      "message": "screenshots for en, kk, ru"
     },
     {
       "id": "A1",
@@ -130,8 +130,8 @@
     {
       "id": "L10",
       "title": "report 7.2: 12+ executed tests in the nine categories",
-      "verdict": "FAIL",
-      "message": "section 7.2: no test in: deployed-site"
+      "verdict": "PASS",
+      "message": "17 tests, nine categories, 15 PASS"
     },
     {
       "id": "L11",
@@ -155,7 +155,7 @@
       "id": "L14",
       "title": "report 9.1-9.2: URL over HTTPS, commit, tag, date; checks on the deployed site",
       "verdict": "FAIL",
-      "message": "section 9.1: the public URL; 9.1: the final commit hash; 9.2: PASS or FAIL for every language, every navigation, every asset, every form, mobile"
+      "message": "section 9.1: release tag, launch date"
     },
     {
       "id": "L15",
@@ -165,9 +165,9 @@
     }
   ],
   "measured": {
-    "url": null,
-    "final_commit": null,
-    "release_tag": "Not created; planned name is tsis-01-release after actual release checks.",
+    "url": "https://yerassyl-arystanbek.infinityfreeapp.com/?lang=en",
+    "final_commit": "6e436220830d9b7bb2586ed898bb7a20b5ee3c89",
+    "release_tag": null,
     "site_files": 10,
     "instruction_file": "site/AGENTS.md",
     "languages": [
@@ -179,7 +179,11 @@
       "design/components.mmd",
       "design/language-sequence.mmd"
     ],
-    "language_screenshots": [],
+    "language_screenshots": [
+      "en",
+      "kk",
+      "ru"
+    ],
     "exchanges": 7,
     "functional_requirements": 10,
     "nonfunctional_requirements": 7,
@@ -194,8 +198,8 @@
       "AC-06",
       "AC-07"
     ],
-    "tests": 14,
-    "tests_passed": 14,
+    "tests": 17,
+    "tests_passed": 15,
     "suggestions_accepted": 4,
     "suggestions_corrected": 3,
     "suggestions_rejected": 1,

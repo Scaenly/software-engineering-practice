@@ -6,8 +6,8 @@ Draft disclosure, not a signed student declaration. Actual assistance is disclos
 | --- | --- | --- | --- |
 | ChatGPT Work / Codex, parent assistant | Model not displayed; existing ChatGPT account (Plus per supplied context); not represented as free-plan-only | Requirements/design draft, privacy classification proposal, orchestration, custom QA, repository/PR checkpoint commits, docs/package and defence preparation | report.md, submission.yml, design/, tests/baseline.json and test-plan.json, evidence/, deploy/, START_HERE_RU.md, defence-plan.md, disclosure and transcript compilation; direct project-link correction in site/ |
 | ChatGPT Work / Codex, one authorized additional agent | Model not displayed; exact transcripts retained | Planning, first implementation, three-language text/SVG artwork, custom checks, debugging, refactoring, source-read-only review and review fix | site/, custom source/runtime tests, raw exchange files and real logs/diffs in evidence/ |
-| Chromium via managed local Sites preview | Local QA only; no Sites publication | Browser DOM observations and genuine local screenshots | evidence/local-*.jpg, browser/viewport JSON observations; temporary viewport QA harness excluded from deployment |
-| GitHub connector | Existing repository; no plan purchase | Verify actual project sources, publish stage commits, keep draft PR #18 open | Branch tsis-01, CP1–CP4; never merged |
+| Chromium via managed local Sites preview | Local QA only; no Sites publication | Browser DOM observations and genuine local screenshots | evidence/local-*.jpg, browser/viewport JSON observations; temporary local/hosted viewport QA harnesses excluded from deployment |
+| GitHub connector | Existing repository; no plan purchase | Verify actual project sources, publish stage commits, keep draft PR #18 open | Branch tsis-01, CP1–CP4 and CP5 deployment attempt; never merged |
 
 ## Actual declarations as of 2026-12-07
 
@@ -20,8 +20,8 @@ Draft disclosure, not a signed student declaration. Actual assistance is disclos
 - Requirements/privacy/design/test/review decisions personally written by student: **no** for formal engineering drafts. Approved facts and style are the user's; formal content is AI-assisted and awaits their own evaluation.
 - Reflection: **not generated**; 400–600 words must be student-written after actual verification/launch.
 - Raw agent exchanges: actual exact prompts and complete final responses, not simulated dialogues. Root evaluations are explicitly labelled assistant-written. User's original public-content/style/agent permission is summarized in content-approval.json.
-- Test results: observed source checks, controlled Node-harness checks and local Chromium observations only. No invented public URL, hosted results, external user test, Lighthouse score, defence, tag or student verification.
-- Credentials in project: none entered or saved. No account signup or hosting deployment has yet happened.
+- Test results: observed source checks, controlled Node-harness checks and local Chromium observations only. No invented public URL, hosted results, external user test, Lighthouse score, defence, tag or student verification. Real upload and initial HTTPS/language success are now recorded alongside later fresh-load DNS failure.
+- Credentials in project: none entered or saved. The student completed account/password setup manually. The assistant used the signed-in File Manager to upload public files; no credential values were entered/read by the assistant. No final release is claimed because public availability later failed.
 
 All source, translations and claims must be understood before defence. See defence-plan.md and START_HERE_RU.md. Missing student judgements remain marked pending; this file is not a forged student signature.
 

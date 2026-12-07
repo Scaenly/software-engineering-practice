@@ -47,7 +47,7 @@
       "id": "D7",
       "title": "site: HTTPS URL, final commit, tag, launch date, languages, authentication",
       "verdict": "FAIL",
-      "message": "site.url must be the https:// address; site.final_commit must be a commit hash; site.release_tag is empty; site.launch_date must be YYYY-MM-DD, in November or December 2026"
+      "message": "site.release_tag is empty; site.launch_date must be YYYY-MM-DD, in November or December 2026"
     },
     {
       "id": "D8",
@@ -59,19 +59,19 @@
       "id": "D9",
       "title": "checker numbers match a run made now",
       "verdict": "PASS",
-      "message": "declared 19/7/0, a run now gives 19/7/0"
+      "message": "declared 21/5/0, a run now gives 21/5/0"
     },
     {
       "id": "D10",
       "title": "checker.commit",
       "verdict": "PASS",
-      "message": "checker.commit: d99bdea"
+      "message": "checker.commit: dc86563"
     },
     {
       "id": "D11",
       "title": "known_fails lists exactly what still fails",
       "verdict": "PASS",
-      "message": "known_fails matches the checker: ['E1', 'E2', 'L4', 'L10', 'L11', 'L14', 'L15']"
+      "message": "known_fails matches the checker: ['E1', 'L4', 'L11', 'L14', 'L15']"
     },
     {
       "id": "D12",
@@ -99,17 +99,15 @@
     "tool": "ChatGPT Work / Codex, authorized additional agent",
     "model": "not displayed",
     "project": null,
-    "commit": "d99bdea",
+    "commit": "dc86563",
     "checker": {
-      "pass": 19,
-      "fail": 7,
+      "pass": 21,
+      "fail": 5,
       "error": 0
     },
     "known_fails": [
       "E1",
-      "E2",
       "L4",
-      "L10",
       "L11",
       "L14",
       "L15"
@@ -119,8 +117,8 @@
       "nonfunctional_requirements": "7",
       "user_stories": "6",
       "acceptance_criteria": "7",
-      "tests": "14",
-      "tests_passed": "14",
+      "tests": "17",
+      "tests_passed": "15",
       "exchanges": "7"
     },
     "findings": [

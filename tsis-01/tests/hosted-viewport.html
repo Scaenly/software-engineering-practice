@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Hosted portfolio — CSS viewport QA</title>
+<style>
+body { margin: 0; background: #e8e8e8; color: #171717; font: 16px system-ui; }
+header { background: white; padding: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+h1 { font-size: 16px; margin: 0; }
+select { font: inherit; padding: 8px; }
+main { padding: 20px; display: grid; justify-content: center; }
+iframe { border: 2px solid #555; background: white; height: 900px; max-width: none; }
+</style>
+<header><h1>Real HTTPS portfolio in a 360 CSS-pixel iframe — not a physical-device test</h1>
+<label>CSS viewport <select id="viewport"><option value="360">360 px</option><option value="768">768 px</option><option value="1440">1440 px</option></select></label></header>
+<main><iframe id="viewport-frame" title="Hosted portfolio at selected CSS viewport" width="360" src="https://yerassyl-arystanbek.infinityfreeapp.com/?lang=en"></iframe></main>
+<script>
+const frame=document.querySelector('iframe');
+document.querySelector('select').addEventListener('change',event=>{frame.width=event.target.value;});
+</script>
+</html>

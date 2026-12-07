@@ -10,8 +10,8 @@ assistant:
   tool: "ChatGPT Work / Codex, authorized additional agent"
   model: "not displayed"
 site:
-  url: ""
-  final_commit: ""
+  url: "https://yerassyl-arystanbek.infinityfreeapp.com/?lang=en"
+  final_commit: "697bc266f8620cad590d3822312d297d1a6d07fb"
   release_tag: ""
   launch_date: ""
   languages: [kk, ru, en]
@@ -21,15 +21,15 @@ counts:
   nonfunctional_requirements: 7
   user_stories: 6
   acceptance_criteria: 7
-  tests: 14
-  tests_passed: 14
+  tests: 17
+  tests_passed: 15
   exchanges: 7
 checker:
-  pass: 19
-  fail: 7
+  pass: 21
+  fail: 5
   error: 0
-  commit: "d99bdea"
-  known_fails: [E1, E2, L4, L10, L11, L14, L15]
+  commit: "dc86563"
+  known_fails: [E1, L4, L11, L14, L15]
 review_findings:
   - "site/app.js RV-01: pending translation feedback and deadline corrected; controlled timer regression passed; student review pending"
   - "FR-05 RV-02: verified direct Smart Campus and Stock Check source links added; student review pending"

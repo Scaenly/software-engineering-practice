@@ -4,7 +4,7 @@
 **Group:** 16:00-17:00
 **Date:** 2026-12-07
 
-Technical co-authored draft. Student-approved public facts are distinguished from AI-assisted requirements and decisions. No tests, launch, user feedback, translation review or reflection are fabricated.
+Technical co-authored draft. Student-approved public facts are distinguished from AI-assisted requirements and decisions. No test result, stable release, user feedback, translation review or reflection is fabricated. Initial hosting observations and later DNS failure are both preserved.
 
 ## 1. Setup
 
@@ -15,7 +15,7 @@ Technical co-authored draft. Student-approved public facts are distinguished fro
 | Exact model (with its version, or `not displayed`) | not displayed |
 | Stack (HTML/CSS/JS, PHP, React…, and any CSS framework) | Static semantic HTML, CSS and JavaScript; no framework, database, authentication or runtime third-party service. |
 | Languages of the site (Kazakh, Russian, English; a mother tongue in place of one: say which) | Kazakh (kk), Russian (ru), English (en). |
-| Hosting (InfinityFree, the subdomain) | InfinityFree free subdomain required; account and public URL not yet created. No launch is claimed. |
+| Hosting (InfinityFree, the subdomain) | Free InfinityFree account/subdomain created by the student; eight public files uploaded into htdocs. Initial HTTPS page and language checks succeeded, but fresh loads now show DNS Resolution Error. CP5 release is blocked; see §9. |
 
 ## 2. Task 1 — requirements baseline and Agile plan
 
@@ -89,7 +89,7 @@ The following are AI-assisted proposals aligned with the student’s stated inte
 | Confirm content and baseline; record privacy decisions | All | must | 1 | CP1 draft |
 | Sitemap, wireframes, behavioural and structural diagrams | All | must | 1 | Prepared and committed in CP2 |
 | Semantic prototype, navigation, English fallback and initial-output preservation | FR-01, FR-02, FR-05–08, FR-10 | must | 1 | Implemented in CP3; checked in CP4 |
-| Start free InfinityFree account and HTTPS setup | NFR-05 | must | 1 | Student has no account yet |
+| Start free InfinityFree account and HTTPS setup | NFR-05 | must | 1 | Account created by student; uploaded; stable DNS pending |
 | Complete translation dictionaries and language-form behaviour | FR-03, FR-04, FR-09 | must | 2 | Implemented in CP3; checked in CP4 |
 | Execute tests, debug/refactor and obtain agent review | All | must | 2 | Technical checks executed; student checks pending |
 | Student translation review and real classmate user test | NFR-03, FR-03 | must | 2 | Pending people, not simulated |
@@ -103,7 +103,7 @@ The following are AI-assisted proposals aligned with the student’s stated inte
 | CP2 Design | 2026-12-07 | 0907a0f7dc2557edeba6ef7e3e5e36909da8d635 | Dark sporty style selected by student. | Sitemap, two pre-implementation wireframes, sequence/component sources and explicit architecture trade-offs. |
 | CP3 Prototype | 2026-12-07 | 3f30a107d22ebe180b56c2ea51000067a3196304 | Exact implementation request saved. | First usable output committed unchanged; local prototype, no deployment claim. |
 | CP4 Quality | 2026-12-07 | a94a7ebf3448bf165996902a3a6ce63072d4db8a | Read-only reviewer and genuine checks; student review still pending. | Translations, source/runtime/browser evidence, refactoring and review corrections; human user test outstanding. |
-| CP5 Launch |  |  |  | Not yet completed; do not label unlaunched work as a launch. |
+| CP5 Launch | 2026-12-07 attempt; completion pending | No completed release checkpoint | Student completed account/password setup; user then reported DNS Resolution Error. | Public files uploaded and initial three-language HTTPS checks captured; fresh-load DNS failure prevents completed launch. |
 
 ## 3. Task 2 — content, privacy and ethics
 
@@ -225,7 +225,7 @@ Assistant-performed inspection, not a student-authored audit. Diff evidence: evi
 | Unused code | No framework or package scaffold found. Extracted dictionary and URL helpers rather than adding dependencies. Source checks inspect local links, assets and unsafe APIs. |
 | Placeholder text | No lorem ipsum or fictitious contact form retained. Repetitive defensive copy was shortened; incomplete deployment fields remain honestly pending outside site/. |
 | Fabricated claims | Removed unsupported elaboration on car preferences/marketing motives; retained only approved facts, past training, AI-assisted prototypes and future BMW aspiration. No awards or school invented. |
-| Exposed secrets | No credentials found by heuristic site scan and source inspection. No hosting credentials have been entered. A heuristic scan is not proof against every possible secret. |
+| Exposed secrets | No credentials found by heuristic site scan and source inspection. No hosting credential values were entered or read by the assistant; the student completed account/password setup manually. A heuristic scan is not proof against every possible secret. |
 | Unnecessary packages | None found: no package manifest or third-party runtime dependency in site/. Python/Node custom checks use built-in libraries only. |
 
 ## 6. Task 5 — the three-language experience
@@ -255,7 +255,7 @@ Values are copied from implemented dictionaries, not a human quality certificati
 | How I reviewed the translations (and which tools assisted) | AI generated all three dictionaries; custom checks compare keys and English fallback. Student sentence-by-sentence review is NOT YET DONE. Presence and browser rendering do not prove linguistic correctness. |
 | How the switch keeps the visitor on the same page | URL helper changes only lang with URLSearchParams; the path, unrelated parameters and current hash remain. Browser observations retained #projects across languages; runtime checks cover nested paths and races. |
 | lang attribute per language | document.documentElement.lang becomes kk, ru or en along with title, description and content. |
-| UTF-8 and Kazakh letters checked on the deployed site | UTF-8 parsed locally; local Chromium screenshots show Cyrillic/Kazakh content. Deployed-site character verification NOT RUN because no host/account exists yet. |
+| UTF-8 and Kazakh letters checked on the deployed site | UTF-8 parsed locally; actual hosted kk/ru/en snapshots show Kazakh/Cyrillic text. Student review could not proceed: the user opened the URL and reported DNS Resolution Error. Do not equate technical rendering with language approval. |
 
 ## 7. Task 6 — testing, security and quality
 
@@ -275,7 +275,7 @@ Results describe the exact tested scope. Full keyboard/mobile acceptance and dir
 
 ### 7.2 Executed tests
 
-All executions below were by Codex, not the student. The Node instrumented DOM is a controlled harness, never a real browser. Local Chromium is one engine. NOT RUN rows are deliberately excluded from executed PASS/FAIL counts.
+All executions below were by Codex, not the student. The Node instrumented DOM is a controlled harness, never a real browser. Local Chromium is one engine. All 17 groups are executed: fourteen local groups PASS, two hosted availability/layout attempts FAIL and the initial hosted-language group PASS. Student test verdicts remain pending; grouped results are not the number of individual source/runtime assertions.
 
 | ID | Category | Steps | Expected | Observed | Result | Environment |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -293,8 +293,9 @@ All executions below were by Codex, not the student. The Node instrumented DOM i
 | T-12 | content/privacy | Inspect factual content and scan site/ for private ID/phone/secrets/tracking/storage patterns. | Approved identity/major, no prohibited data found. | Assertions and heuristic scans pass; no hosting account secrets supplied. | PASS | Python source scanner and source inspection |
 | T-13 | content/privacy | Inspect all dictionaries for course-AI, past training and future ownership wording. | Claims match approved public facts. | Qualified wording present; personal translation approval still required. | PASS | Python scanner and assistant text inspection |
 | T-14 | performance | Sum all public local resources including every dictionary. | Under 300000 bytes; no external runtime dependencies. | Below budget; exact current bytes in source-checks.txt and deploy/manifest.json. No Lighthouse score measured. | PASS | Python file-byte measurement |
-| T-15 | deployed-site | Open actual InfinityFree HTTPS URL and inspect paths/assets/forms. | Valid public HTTPS and all features. | No account/public URL exists. | NOT RUN | Awaiting actual deployment |
-| T-16 | deployed-site | Inspect hosted phone layout and Kazakh/Cyrillic text. | Correct hosted layout and encoding. | No public URL exists. | NOT RUN | Awaiting actual deployment |
+| T-15 | deployed-site | Reload the newly deployed real HTTPS page after initial successful checks. | Public portfolio consistently reachable. | Fresh reload displays DNS Resolution Error; user independently reports same error. Initial success snapshots retained. | FAIL | Actual public URL, Chromium; 2026-12-07 |
+| T-16 | deployed-site | Load real hosted page in a 360 CSS-pixel iframe. | Hosted mobile layout appears for inspection. | Frame shows DNS Resolution Error; no mobile portfolio PASS or launch-mobile screenshot is invented. | FAIL | Local QA frame loading actual HTTPS origin; not a physical phone |
+| T-17 | deployed-site / language switching | Initially apply kk, ru and en at hosted #projects using native form. | Translated content/title/description/lang/status and same hash. | Actual hosted snapshots confirmed all three and busy=false; later availability failed, captured separately as T-15. | PASS | Actual HTTPS portfolio in Chromium; initial successful session |
 
 Evidence: source-checks.txt, runtime-checks.txt, initial-browser-checks.json, viewport-checks.json, local-lang-*.jpg, local-mobile-360.jpg. Local screenshots are not launch evidence. Pre-fix review evidence and later regression logs are dated snapshots, not contradictory claims about a single source state.
 
@@ -323,9 +324,9 @@ NOT RUN. No other-person feedback has been supplied. A proposed task is to find 
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | NOT RUN on host | No public URL/account yet. Relative local resources; actual certificate and mixed-content checks required at CP5. |
+| HTTPS | Initially loaded; stable availability FAIL | Browser genuinely loaded actual HTTPS portfolio without a certificate warning; initial observed stylesheet/script/image URLs use HTTPS. Fresh loads now show DNS error; no issuer/expiry audit or complete mixed-content audit claimed. |
 | Input validation | Checked locally | Allowlisted kk/ru/en, complete string dictionaries, safe textContent; hostile URL, malformed JSON and races exercised. |
-| Secret handling | No secrets found in inspected site source | Heuristic scan plus source inspection; account creation not performed; deployment allowlist excludes declaration/reports. |
+| Secret handling | No secrets found in inspected site source | Heuristic scan plus source inspection; student performed account creation; deployment allowlist excludes declaration/reports. |
 | Authentication | none | No private area, database, login, session or submission backend. Social contacts leave the site. Hosting account access must remain private. |
 | Graceful failure | Corrected after RV-01; locally retested | Initial English survives missing JS/translation data; loading feedback and 8-second bounded fetch/JSON timeout added with stale-request protection. Controlled network/failure tests are local harness cases, not a live outage. |
 | Backup of source files | Git history and remote PR | Separate CP1, CP2, unchanged CP3 and CP4 technical commits; release tag only after actual CP5. |
@@ -370,24 +371,30 @@ These are assistant engineering judgements and implemented technical choices, pe
 
 ### 9.1 Launch record
 
+**Deployment attempted on 2026-12-07; stable release NOT READY.** The student created the free account and hosting password through manual browser handoff. Assistant uploaded the verified eight-file archive through the signed-in File Manager's Upload & Unzip into htdocs. Initial real HTTPS and all three language checks succeeded, with screenshots. Fresh loads then failed; the student independently saw the same DNS error.
+
 | | |
 | --- | --- |
-| Public URL | Not deployed; account creation required. Local preview is not a public URL. |
-| Final commit | Not selected; no release built/deployed. CP3 preservation hash is recorded in §5.1. |
-| Release tag | Not created; planned name is tsis-01-release after actual release checks. |
-| Launch date | Not launched. |
-| Hosting limitations | Free InfinityFree direct subdomain required; check supported SSL, file upload paths and actual browser behaviour. No purchase authorized. |
-| Known limitations | Student content/translation/requirement/design/review approval, other-person user test, keyboard/zoom/second-engine checks, HTTPS launch and own reflection remain incomplete. Existing-account AI use cannot be certified as free-plan-only. |
+| Public URL | https://yerassyl-arystanbek.infinityfreeapp.com/?lang=en |
+| Final commit | 697bc266f8620cad590d3822312d297d1a6d07fb — source actually uploaded; release approval pending. |
+| Release tag | |
+| Launch date | |
+| Hosting limitations | Domain panel maps to htdocs and warns that new domains may take up to 72 hours to be accessible everywhere. Actual fresh-load DNS failure is retained; waiting time is not guaranteed. The eight uploaded files match deploy/manifest.json; provider default index2.html and empty instruction file were left untouched. |
+| Known limitations | No stable public availability or successful hosted mobile check; remaining section/asset checks, human translation and engineering-decision review, real other-person user test, own reflection and free-plan-only compliance remain pending. |
+
+The empty release tag/date are intentional: no completed launch or release tag is fabricated. Proposed tag name remains tsis-01-release after stable deployment checks. Official guidance: https://forum.infinityfree.com/t/why-isnt-my-domain-working-yet/49237 (read 2026-12-07). DNS caching is a likely explanation consistent with the panel, not a proved diagnosis of the user's network. No DNS, hosts, router, TLS or browser security settings were changed.
 
 ### 9.2 Checks on the deployed site
 
 | Check | Result | Note |
 | --- | --- | --- |
-| Every language | NOT RUN | Local observations exist; no hosted URL yet. |
-| Every navigation path | NOT RUN | Pending actual public site. |
-| Every asset | NOT RUN | Package contains only allowed local assets; upload not yet performed. |
-| Every form | NOT RUN | Native language form tested locally; must repeat publicly. |
-| Mobile layout | NOT RUN | Local CSS viewport QA is not hosted-device evidence. |
+| Every language | PASS | Initial actual kk/ru/en form, metadata, status and #projects checks succeeded. Screenshot evidence is genuine; does not override later availability failure. |
+| Every navigation path | FAIL | Projects worked with headingTop 184.66 px after settling; every other section click was not completed before DNS failure. |
+| Every asset | FAIL | Initial styled page, working controller, SVG and three JSON URLs observed; comprehensive asset verification incomplete. Direct CSS navigation returned browser ERR_BLOCKED_BY_CLIENT; rendered stylesheet had loaded. No bypass attempted. |
+| Every form | PASS | The site's only form is native language selection; all three hosted choices applied successfully in the initial session. |
+| Mobile layout | FAIL | Actual 360px hosted frame received DNS error; local layout checks remain separate. |
+
+Evidence: deployment-attempt.json, launch-browser-checks.json, launch-desktop.jpg, lang-en.jpg, lang-kk.jpg, lang-ru.jpg and launch-dns-failure.jpg. The desktop/language images represent the initial successful load, not proof of stable current availability. No launch-mobile image exists because that check failed.
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
@@ -395,12 +402,10 @@ Updated from the actual final checker run in evidence/checker.txt. No screenshot
 
 | Check | Why it stays |
 | --- | --- |
-| E1 | No real desktop/mobile launch screenshot before hosting. |
-| E2 | Three-language screenshots exist locally but are not named as hosted release evidence. |
+| E1 | Initial desktop hosted screenshot exists; hosted mobile attempt failed with DNS, so no mobile screenshot PASS. |
 | L4 | CP4 technical snapshot exists; CP5 has no real date/hash because it has not happened. |
-| L10 | Fourteen local test groups executed; deployed-site category remains NOT RUN. |
 | L11 | Another-person user test has not occurred. |
-| L14 | No actual public URL, release commit/tag/date or hosted checks. |
+| L14 | Actual URL/source commit and hosted attempts recorded, but stable release/tag/date are intentionally missing. |
 | L15 | Student-written 400–600-word reflection not supplied. |
 
 ## 10. Reflection
