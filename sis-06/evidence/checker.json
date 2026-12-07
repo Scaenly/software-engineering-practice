@@ -1,8 +1,8 @@
 {
-  "ok": false,
+  "ok": true,
   "counts": {
-    "PASS": 20,
-    "FAIL": 2,
+    "PASS": 22,
+    "FAIL": 0,
     "ERROR": 0
   },
   "total": 22,
@@ -28,14 +28,14 @@
     {
       "id": "E1",
       "title": "evidence/: a real screenshot of the code-based version (code-...)",
-      "verdict": "FAIL",
-      "message": "no evidence/code-....png of the code-based version working"
+      "verdict": "PASS",
+      "message": "evidence/code-demo.png"
     },
     {
       "id": "E2",
       "title": "evidence/: a real screenshot of the low-code version (lowcode-...)",
-      "verdict": "FAIL",
-      "message": "no evidence/lowcode-....png of the low-code version working"
+      "verdict": "PASS",
+      "message": "evidence/lowcode-demo.png"
     },
     {
       "id": "L1",

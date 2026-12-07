@@ -3,9 +3,9 @@
 **Name:** Yerassyl Arystanbek
 **Student ID:** 24B030280
 **Group:** 16:00-17:00
-**Date:** 2026-12-06
+**Date:** 2026-12-07
 
-**TECHNICAL DRAFT — prepared by Codex.** The student supplied the reflection and identity. Independent checks and genuine UI screenshots remain pending. Criteria, threat analysis and provisional decisions are AI-assisted drafts explicitly attributed to Codex. Automated results are identified as assistant-executed. This document must not be submitted as the student’s completed work.
+**TECHNICAL DRAFT — prepared by Codex.** The student supplied the reflection and identity. The student supplied the code demonstration and low-code table screenshots on 2026-12-07. Independent full-suite checks and personal judgement remain pending. Criteria, threat analysis and provisional decisions are AI-assisted drafts explicitly attributed to Codex. Automated results are identified as assistant-executed. This document must not be submitted as the student’s completed work.
 
 ## 1. Setup
 
@@ -18,7 +18,7 @@
 | Low-code platform and plan | Google Sheets; ordinary free-account formulas, no paid features used. Account subscription tier not inspected. |
 | Assistant (tool) | ChatGPT Work / Codex |
 | Exact model (with its version, or `not displayed`) | not displayed |
-| Environment (OS, browser, editor, runtime versions) | Linux; cloud Chrome could not reach local app, Sheets browser required login; Codex file editor; Node.js v24.22.3; Python 3.12.16. Student VS Code run is pending. |
+| Environment (OS, browser, editor, runtime versions) | Linux; cloud Chrome could not reach local app, Sheets browser required login; Codex file editor; Node.js v24.22.3; Python 3.12.16. Student VS Code/local-server demonstration is evidenced by the screenshots supplied on 2026-12-07; student runtime/browser versions were not supplied. |
 
 GitHub empty-source commit: `bc107475f306acaab656082fded99314a5b5f690`. GitHub pre-implementation test-specification commit: `1a0ead7c1c031e66ff36852b10acb43d1b032778`. These preserve the original local sequence. Local preparation hashes remain in diagnostic provenance below. All GitHub commits are created through the connected account, with AI authorship disclosed.
 
@@ -92,7 +92,9 @@ Open http://127.0.0.1:8766/ locally. No npm install is needed.
 
 ### 3.3 Demonstration
 
-The required evidence/code-....png screenshot is pending. The application source and real Node output are provided; no browser screenshot is fabricated. The remote cloud browser could not connect to the local static server. `evidence/code-tests.txt` is the exact final module-test output, not a screenshot or a student run.
+The student supplied [evidence/code-demo.png](evidence/code-demo.png) on 2026-12-07. It shows stock=10, requested=3, source=READY and the actual AVAILABLE: Enough stock. result. [evidence/lowcode-demo.png](evidence/lowcode-demo.png) also shows VS Code with the local server requests. These demonstrate a manual normal-case run; they do not establish that the student repeated every shared case or verified all findings.
+
+The images are copied byte-for-byte from the supplied attachments. Provenance, dimensions and SHA-256 values are in evidence/screenshots.json. The assistant's optional automated browser suite still could not run in its environment. evidence/code-tests.txt remains assistant-executed module output. The reflection in §10 is retained verbatim from 2026-12-06 and describes the student's state before this later demonstration.
 
 ### 3.4 AI prompts, edits and my own decisions
 
@@ -136,12 +138,12 @@ All rows below describe Codex's actions. They are not claimed as the student's o
 | --- | --- |
 | Formula cells can be edited by the owner. | Keep a versioned XLSX export and inspect formulas; protection against accidental edits is a next step for student consideration. |
 | Live workbook is private. | Include its native XLSX export and actual result reads in the repository. |
-| Browser sign-in was required for the Google Sheets interface. | Verify formulas and results through the connected account; render the native export for a supplementary preview. A genuine UI screenshot remains pending. |
+| Browser sign-in was required for the Google Sheets interface. | Verify formulas and results through the connected account; render the native export for a supplementary preview. The student supplied evidence/lowcode-demo.png on 2026-12-07, showing a saved table capture in VS Code; its right side is cropped. |
 | Spreadsheet formulas are less convenient to diff than JavaScript. | Store the live formula strings as JSON alongside the export. |
 
 ### 4.4 Incomplete, mocked or simulated
 
-The stock input and source enum are fictional fixtures. There is no warehouse integration, real outage, reservation or persistence. The status and message are calculated by actual Google Sheets formulas; outputs were not typed in as expected results. `evidence/native-export-preview.png` is a supplementary render of the exported workbook, NOT a Google Sheets UI screenshot. Required evidence/lowcode-....png remains pending. The student has not independently repeated these runs.
+The stock input and source enum are fictional fixtures. There is no warehouse integration, real outage, reservation or persistence. The status and message are calculated by actual Google Sheets formulas; outputs were not typed in as expected results. `evidence/native-export-preview.png` is a supplementary render of the exported workbook, NOT a Google Sheets UI screenshot. The student supplied [evidence/lowcode-demo.png](evidence/lowcode-demo.png) on 2026-12-07. This is a screenshot of VS Code displaying the saved table capture, with T1–T12 inputs, validation values and visible statuses. The right-hand Feedback column is outside the captured view. The image is preserved as supplied and is not represented as an uncropped live Google Sheets interface or as proof of an independent full-suite execution.
 
 ## 5. Task 4 — common test suite
 
@@ -380,14 +382,14 @@ This is Codex's provisional engineering recommendation, not the student's final 
 | --- | --- |
 | Confirmed defects | Codex reproduced stale UI feedback, incomplete unknown-status presentation and missing app-event coverage. Student labels are pending. |
 | Fixes | Input edits clear the old result; presenter checks own properties; a regression harness covers these behaviours. Two separate fix commits and diffs are included. |
-| Remaining limitations | Missing genuine UI screenshots and independent student checks. The student supplied reflection/identity; technical judgement drafts are attributed to Codex. Original build timings are unknown; a separate follow-up cycle was measured. Two actual user/AI exchanges are disclosed. |
+| Remaining limitations | The supplied screenshots show a manual code normal-case demonstration and a low-code table capture. Independent full-suite student checks remain pending; the low-code Feedback column is cropped from the screenshot. The student supplied reflection/identity; technical judgement drafts are attributed to Codex. Original build timings are unknown; a separate follow-up cycle was measured. Two actual user/AI exchanges are disclosed. |
 | Residual security risks | No authentication or server-side authority for a real inventory system; spreadsheet formulas can be overwritten by their owner; development runtimes are outside the zero-package claim. No real inventory service was tested. |
 
 ### 9.2 Release decision
 
 **Decision:** Not ready
 
-This is Codex's conservative provisional release recommendation. The selected code passes the twelve shared module cases and the instrumented regression checks, but a genuine browser demonstration is still missing and the student has not repeated the checks or confirmed the findings. A code-based release should wait for the real UI screenshots and student inspection. No production inventory use, deployment or real reservations are proposed.
+This is Codex's conservative provisional release recommendation. The selected code passes the twelve shared module cases and the instrumented regression checks, and the student has now supplied a manual normal-case screenshot. However, the full independent student suite and confirmation of the findings remain unverified. This provisional decision is retained pending that inspection; a clean structural checker does not replace it. No production inventory use, deployment or real reservations are proposed.
 
 ## 10. Reflection
 
@@ -432,9 +434,10 @@ This is the second actual user/assistant exchange: the user requested removal of
 
 ### 11.3 Checks I am keeping as FAIL or ERROR
 
-Actual checker: 20 PASS, 2 FAIL, 0 ERROR. Only the genuine UI screenshots remain absent from the structural checks. Passing a shape check does not certify independent student authorship; AI-assisted criteria, threat analysis and provisional decisions are explicitly attributed above.
+Actual checker after adding the two student-supplied images: 22 PASS, 0 FAIL, 0 ERROR. The original checker and validator are unchanged. A structural PASS does not certify independent student authorship or execution of every test. The screenshot scope limitations are stated in §3.3 and §4.4.
 
 | Check | Why it stays |
 | --- | --- |
-| E1 | No genuine code UI screenshot. Local browser launch failed because the browser executable is absent; the official download returned HTTP 403. |
-| E2 | No genuine low-code UI screenshot. The cloud browser requires Google sign-in. The native export preview is not passed off as a screenshot. |
+| none | No checker FAIL or ERROR is retained. |
+
+Evidence update, 2026-12-07: the student sent the two screenshots with «вот добавил». Codex inspected them, copied them without editing, documented their limited scope, and reran the supplied checks. No full student test run, changed reflection, newly measured build time or new student release approval is inferred from these images.

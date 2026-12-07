@@ -25,5 +25,5 @@ values match the restored live sheet.
 
 `../evidence/native-export-preview.png` is a rendered preview of the native export,
 not a screenshot of the Google Sheets UI. The browser requested Google login, so the
-required lowcode-*.png UI screenshot remains pending. A warning-only protected range now prompts before edits to F6:H17, but the owner can still override it. The native export may not retain Google-specific warning behaviour; the live protection receipt is in evidence/lowcode-protection.json. Sharing metadata reported owner-only
+student later supplied ../evidence/lowcode-demo.png on 2026-12-07: a VS Code screenshot displaying the saved table capture. It shows inputs, validation and visible statuses, with the right-hand Feedback column outside the view. It is preserved unchanged and does not prove a new independent full-suite execution. A warning-only protected range now prompts before edits to F6:H17, but the owner can still override it. The native export may not retain Google-specific warning behaviour; the live protection receipt is in evidence/lowcode-protection.json. Sharing metadata reported owner-only
 access. The workbook was not made public; the repository export is available to the grader.

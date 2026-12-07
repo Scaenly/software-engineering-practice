@@ -1,6 +1,6 @@
 # AI Usage Disclosure — SIS #06
 
-**Technical draft prepared by Codex. The student supplied the reflection and authorized the exact identity fields. Independent student checks and genuine UI screenshots are still pending.**
+**Technical draft prepared by Codex. The student supplied the reflection and authorized the exact identity fields. The student supplied screenshots on 2026-12-07; independent full-suite student checks are still pending.**
 The original assignment reserves criteria, labels, verdicts, threat model, selection,
 release decision and reflection for the student. Assistant proposals and execution
 must not be represented as the student's independent work.
@@ -26,8 +26,7 @@ Codex drafted them; student approval is pending.
 
 **Simulated results counted as PASS:** no. Common cases execute actual JS functions and
 actual native Google Sheets formulas. ERROR is an explicit local input, not a real service
-outage. The DOM regression is an instrumented harness, not a browser run. Full browser
-checks and genuine UI screenshots remain pending. The supplementary PNG is explicitly
+outage. The DOM regression is an instrumented harness, not a browser run. The assistant’s full automated browser checks remain NOT RUN. The student later supplied a code normal-case demonstration and a screenshot showing the saved low-code table capture in VS Code. The supplementary PNG is explicitly
 labelled as a rendered native export; it is not passed off as a UI screenshot.
 
 **Systems tested:** only the newly created application and its own spreadsheet.
@@ -52,4 +51,6 @@ No claim is made that the student has understood or approved it.
 
 Prepared by Codex on 2026-12-06. Student signature: not supplied.
 
-**Follow-up implementation:** named input/submit handlers improve inspectability; status type validation avoids coercing unexpected objects. Their cumulative diffs are actual Git output against the preserved prototype. Native F6:H17 now has a warning-only protected range, which does not prevent owner override or change sharing. The optional real-browser suite could not execute, as recorded in browser-checks-status.txt; no PASS or screenshot is claimed. Playwright is an optional external verification tool, not an application dependency.
+**Follow-up implementation:** named input/submit handlers improve inspectability; status type validation avoids coercing unexpected objects. Their cumulative diffs are actual Git output against the preserved prototype. Native F6:H17 now has a warning-only protected range, which does not prevent owner override or change sharing. The optional real-browser suite could not execute, as recorded in browser-checks-status.txt; no automated-browser PASS or assistant-captured screenshot is claimed. The later images were supplied by the student. Playwright is an optional external verification tool, not an application dependency.
+
+**Student screenshot update, 2026-12-07:** both images were inspected and copied byte-for-byte as evidence/code-demo.png and evidence/lowcode-demo.png. The first supports a manual stock=10, request=3, READY demonstration. The second is a VS Code screenshot displaying a low-code table capture with its Feedback column cropped off. It is not claimed as an uncropped live builder interface or independent execution of all twelve cases. Image provenance is in evidence/screenshots.json. The student's original reflection remains unchanged and predates this demonstration.

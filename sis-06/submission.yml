@@ -25,11 +25,11 @@ decision:
   selected: code-based
   release: not-ready
 checker:
-  pass: 20
-  fail: 2
+  pass: 22
+  fail: 0
   error: 0
-  commit: d482025
-  known_fails: [E1, E2]
+  commit: f24547a
+  known_fails: []
 review_findings:
   - "finding 1: code/app.js retained AVAILABLE after a request edit; Codex reproduced and fixed it; student check pending"
   - "finding 2: code/output.js returned no safe message for unknown statuses; Codex fixed it; student check pending"

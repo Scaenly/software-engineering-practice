@@ -1,0 +1,22 @@
+[
+  {
+    "file": "code-demo.png",
+    "original_upload": "image(20261207-114327).png",
+    "supplied": "2026-12-07",
+    "width": 1223,
+    "height": 1038,
+    "sha256": "18b89cab254fed7abf7e176a9519a32e5079bffa9d4b99e50c72e57c43a20748",
+    "description": "Student-supplied application screenshot: stock=10, requested=3, READY; AVAILABLE: Enough stock. This supports the manual normal-case demonstration only.",
+    "edited": false
+  },
+  {
+    "file": "lowcode-demo.png",
+    "original_upload": "image(20261207-114625).png",
+    "supplied": "2026-12-07",
+    "width": 1701,
+    "height": 776,
+    "sha256": "eafe2578a5209371946affa6c20d9dec732cce751c16934706608cd744e645b8",
+    "description": "Student-supplied VS Code screenshot showing the saved low-code table capture: T1-T12 inputs, validation booleans and visible statuses. The right side is cropped, so the Feedback column is not visible. Also shows the local static-server requests in the terminal. This is not a new independent full-suite run log.",
+    "edited": false
+  }
+]
