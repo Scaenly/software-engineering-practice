@@ -1,0 +1,41 @@
+{
+  "scope": "Measured assistant follow-up revision cycle, not original build time or student effort. Minutes rounded up; seconds and timestamps retained.",
+  "phases": {
+    "code-based": {
+      "Setup": {
+        "start": 1796567943.3118992,
+        "end": 1796567943.3195992
+      },
+      "Implementation": {
+        "start": 1796567943.3195996,
+        "end": 1796567943.84772
+      },
+      "Debugging": {
+        "start": 1796567943.8477204,
+        "end": 1796567943.952291
+      },
+      "Testing": {
+        "start": 1796567943.9523115,
+        "end": 1796568017.0055394
+      }
+    },
+    "low-code": {
+      "Setup": {
+        "start": 1796568017.0055404,
+        "end": 1796568027.7247453
+      },
+      "Implementation": {
+        "start": 1796568027.724746,
+        "end": 1796568042.8880415
+      },
+      "Debugging": {
+        "start": 1796568042.8880422,
+        "end": 1796568082.841211
+      },
+      "Testing": {
+        "start": 1796568082.8412118,
+        "end": 1796568083.718896
+      }
+    }
+  }
+}

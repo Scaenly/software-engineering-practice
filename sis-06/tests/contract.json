@@ -1,0 +1,20 @@
+{
+  "name": "Fictional Stock Check",
+  "inputs": {
+    "stock": "number, whole value 0..999",
+    "requested": "number, whole value 1..99",
+    "source": "exact string READY or ERROR"
+  },
+  "outputs": {
+    "AVAILABLE": "Enough stock.",
+    "INSUFFICIENT": "Not enough stock.",
+    "INVALID": "Enter stock 0-999, request 1-99 and source READY or ERROR.",
+    "ERROR": "Stock source unavailable. Try again."
+  },
+  "rules": [
+    "Reject missing, nonnumeric, boolean, nonfinite, fractional or out-of-range numeric fields. Reject an unrecognized source.",
+    "Validate first. Valid source ERROR returns ERROR. Otherwise stock >= requested returns AVAILABLE; otherwise INSUFFICIENT.",
+    "Checking does not reserve or reduce stock. Repeating identical inputs returns identical results."
+  ],
+  "author": "Codex technical draft; student criteria and approval pending"
+}

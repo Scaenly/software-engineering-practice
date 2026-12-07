@@ -1,0 +1,5 @@
+NOT RUN: the optional browser_checks.py suite could not launch a real browser in this environment.
+The installed Playwright package has no Chromium executable. /usr/bin/chromium is a launcher whose /usr/lib/chromium/chromium target is absent.
+An official Playwright browser install was attempted; the download endpoint returned HTTP 403 and no browser was installed.
+No browser PASS results or UI screenshots are claimed from this attempt.
+The real Node module tests, instrumented DOM harness and native Google Sheets calculations are recorded separately.

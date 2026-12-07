@@ -1,0 +1,44 @@
+schema: 1
+assignment: "sis-06"
+student:
+  name: Yerassyl Arystanbek
+  student_id: 24B030280
+  group: "16:00-17:00"
+  github: Scaenly
+assistant:
+  tool: ChatGPT Work / Codex
+  model: not displayed
+app:
+  name: Fictional Stock Check
+  language: javascript
+  lowcode_platform: Google Sheets
+  starting_version: new
+counts:
+  test_cases: 12
+  code_pass: 12
+  lowcode_pass: 12
+  findings: 5
+  findings_confirmed: 3
+  fixes: 2
+  exchanges: 2
+decision:
+  selected: code-based
+  release: not-ready
+checker:
+  pass: 22
+  fail: 0
+  error: 0
+  commit: 180010f
+  known_fails: []
+review_findings:
+  - "finding 1: code/app.js retained AVAILABLE after a request edit; Codex reproduced and fixed it; student check pending"
+  - "finding 2: code/output.js returned no safe message for unknown statuses; Codex fixed it; student check pending"
+  - "finding 3: code/output.js uses textContent, so an innerHTML-based finding is unsupported by the inspected source"
+honesty:
+  tests_written_first: yes
+  review_was_read_only: yes
+  simulated_never_passed: yes
+  only_own_systems_tested: yes
+  runs_unedited: yes
+  no_secrets_or_personal_data: yes
+  ai_usage_disclosed: yes

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "T1",
+    "observed": {
+      "status": "AVAILABLE",
+      "message": "Enough stock."
+    },
+    "executions": 1
+  },
+  {
+    "id": "T2",
+    "observed": {
+      "status": "INSUFFICIENT",
+      "message": "Not enough stock."
+    },
+    "executions": 1
+  },
+  {
+    "id": "T3",
+    "observed": {
+      "status": "AVAILABLE",
+      "message": "Enough stock."
+    },
+    "executions": 1
+  },
+  {
+    "id": "T4",
+    "observed": {
+      "status": "INVALID",
+      "message": "Enter stock 0-999, request 1-99 and source READY or ERROR."
+    },
+    "executions": 1
+  },
+  {
+    "id": "T5",
+    "observed": {
+      "status": "INVALID",
+      "message": "Enter stock 0-999, request 1-99 and source READY or ERROR."
+    },
+    "executions": 1
+  },
+  {
+    "id": "T6",
+    "observed": {
+      "status": "INVALID",
+      "message": "Enter stock 0-999, request 1-99 and source READY or ERROR."
+    },
+    "executions": 1
+  },
+  {
+    "id": "T7",
+    "observed": {
+      "status": "AVAILABLE",
+      "message": "Enough stock."
+    },
+    "executions": 2
+  },
+  {
+    "id": "T8",
+    "observed": {
+      "status": "ERROR",
+      "message": "Stock source unavailable. Try again."
+    },
+    "executions": 1
+  },
+  {
+    "id": "T9",
+    "observed": {
+      "status": "INVALID",
+      "message": "Enter stock 0-999, request 1-99 and source READY or ERROR."
+    },
+    "executions": 1
+  },
+  {
+    "id": "T10",
+    "observed": {
+      "status": "INVALID",
+      "message": "Enter stock 0-999, request 1-99 and source READY or ERROR."
+    },
+    "executions": 1
+  },
+  {
+    "id": "T11",
+    "observed": {
+      "status": "INVALID",
+      "message": "Enter stock 0-999, request 1-99 and source READY or ERROR."
+    },
+    "executions": 1
+  },
+  {
+    "id": "T12",
+    "observed": {
+      "status": "INVALID",
+      "message": "Enter stock 0-999, request 1-99 and source READY or ERROR."
+    },
+    "executions": 1
+  }
+]
