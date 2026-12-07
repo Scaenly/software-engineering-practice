@@ -99,8 +99,8 @@ The following are AI-assisted proposals aligned with the student’s stated inte
 
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements | 2026-12-07 | Recorded in Git history after this snapshot | Student confirmed content, style and agent participation. | Requirements and content/privacy baseline, original handout and unchanged checkers. |
-| CP2 Design |  |  |  | Not yet completed. |
+| CP1 Requirements | 2026-12-07 | 98a0dfa74b69d80ff8a857a0d2bba2948cb90500 | Student confirmed content, style and agent participation. | Requirements and content/privacy baseline, original handout and unchanged checkers. |
+| CP2 Design | 2026-12-07 | Recorded in Git history after this snapshot | Dark sporty style selected by student. | Sitemap, two pre-implementation wireframes, sequence/component sources and explicit architecture trade-offs. |
 | CP3 Prototype |  |  |  | Not yet completed. |
 | CP4 Quality |  |  |  | Not yet completed. |
 | CP5 Launch |  |  |  | Not yet completed; do not label unlaunched work as a launch. |
@@ -156,50 +156,47 @@ Approved public links are https://github.com/Scaenly, https://t.me/scaenly and h
 
 ### 4.1 Sitemap and wireframes
 
-```text
-(paste here)
-```
+See design/sitemap.md. The six sections are #home, #education, #projects, #beyond, #direction and #contact. The three ?lang= language states retain the same anchors.
 
 | Wireframe | File in `design/` |
 | --- | --- |
-| Desktop | |
-| Mobile | |
+| Desktop | design/wireframe-desktop.svg |
+| Mobile | design/wireframe-mobile.svg |
 
 ### 4.2 Diagrams
 
 | Diagram | Kind | File in `design/` |
 | --- | --- | --- |
-| Behaviour | use-case or sequence | |
-| Structure | component or class | |
+| Behaviour | sequence | design/language-sequence.mmd |
+| Structure | component | design/components.mmd |
 
 ### 4.3 Architecture
 
+AI-assisted architecture proposal, recorded before implementation.
+
 | | |
 | --- | --- |
-| Page or component structure | |
-| Navigation | |
-| Language switching | |
-| Storage | |
+| Page or component structure | One semantic index.html with six sections, one local stylesheet, one language controller and separate translation dictionaries. Original SVG art is decorative. |
+| Navigation | Stable hash links and a mobile menu; skip link to the main content; external contact links visibly labelled. |
+| Language switching | Native select and submit form; validate an allowlist, update text/metadata/html lang, replace only the lang query and preserve the active section hash. English HTML is the no-JS/data-failure fallback. |
+| Storage | URL query state only; no cookies, localStorage, sessionStorage, database, analytics or contact-message storage. |
 
 ### 4.4 Design decisions
 
-At least two.
+These are AI-assisted design trade-offs for the student's own review, not claims of unaided student judgement.
 
 | # | Decision | Alternative considered | Trade-off |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
+| 1 | One anchored semantic page with a compact language form. | Multiple independently translated pages. | Easier to retain a section on switching and explain in defence; less suitable for a large future portfolio. |
+| 2 | Separate dictionaries and safe textContent updates with English initial HTML. | Duplicated HTML pages or an external translation service. | No paid service or user-data transfer; initial English fallback needs consistency checks against its dictionary. |
+| 3 | Original geometric SVG, dark background and restrained lime accents. | Club/BMW logos or stock photographs. | Distinct personal visual direction without copyright/endorsement risk; it conveys interests without a portrait or car ownership claim. |
+| 4 | Public profile links and no contact backend. | Collecting visitor messages or adding a decorative login. | Fewer security/privacy risks and free-hosting dependencies; messages happen on external platforms with their own policies. |
 
 ### 4.5 Reused components
 
-A template, a CSS framework, an icon set, a font, a library. Write `none` in the first cell if there
-is none.
-
 | Component | Where it is used | Licence |
 | --- | --- | --- |
-| | | |
-
----
+| none | No copied template, CSS framework, icon set, hosted font or third-party runtime library is planned. System fonts and original project artwork/code only. | No third-party runtime licence dependency; disclose AI assistance and review any later addition. |
 
 ## 5. Task 4 — vibe-coded implementation
 

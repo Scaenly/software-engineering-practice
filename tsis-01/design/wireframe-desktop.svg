@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<text x="24" y="35" font-family="Arial" font-size="18" fill="#111">Desktop wireframe — before implementation</text>
+<rect x="25" y="55" width="1150" height="65" fill="white" stroke="#777"/>
+<text x="37" y="82" font-family="Arial" font-size="15" fill="#111">Name / Six section links / Language form</text>
+<rect x="25" y="145" width="690" height="220" fill="white" stroke="#777"/>
+<text x="37" y="172" font-family="Arial" font-size="15" fill="#111">Home: large name and introduction</text>
+<rect x="740" y="145" width="435" height="220" fill="white" stroke="#777"/>
+<text x="752" y="172" font-family="Arial" font-size="15" fill="#111">Original geometric pitch / car artwork</text>
+<rect x="25" y="390" width="360" height="130" fill="white" stroke="#777"/>
+<text x="37" y="417" font-family="Arial" font-size="15" fill="#111">Education and learning</text>
+<rect x="410" y="390" width="765" height="130" fill="white" stroke="#777"/>
+<text x="422" y="417" font-family="Arial" font-size="15" fill="#111">Projects: two course prototypes</text>
+<rect x="25" y="545" width="690" height="150" fill="white" stroke="#777"/>
+<text x="37" y="572" font-family="Arial" font-size="15" fill="#111">Beyond IT: football, cars, marketing</text>
+<rect x="740" y="545" width="435" height="150" fill="white" stroke="#777"/>
+<text x="752" y="572" font-family="Arial" font-size="15" fill="#111">Direction: BMW M3 as aspiration</text>
+<rect x="25" y="720" width="1150" height="130" fill="white" stroke="#777"/>
+<text x="37" y="747" font-family="Arial" font-size="15" fill="#111">Approved public contacts / Privacy / Back to top</text>
+</svg>
