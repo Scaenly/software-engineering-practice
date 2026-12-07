@@ -1,0 +1,71 @@
+{
+  "status": "Local candidate verified; remote force-with-lease rewrite awaits user approval",
+  "rewritten_checkpoint_commits": 3,
+  "first_three_checkpoints_preserved": true,
+  "source_files_unchanged": [
+    {
+      "path": "site/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged": true
+    },
+    {
+      "path": "site/AGENTS.md",
+      "sha256": "83d5fb7951e91d4b3c62f535ce0b2e74e018010d05299cd6025a69ab92867349",
+      "unchanged": true
+    },
+    {
+      "path": "site/README.md",
+      "sha256": "41e3a192c47aa002f180ebe37cea43f2680b40fd9f2421e5cfe361017e5f7108",
+      "unchanged": true
+    },
+    {
+      "path": "site/app.js",
+      "sha256": "ef29c579b24938a98102c7a7f7a9a9a627c2c22e7679cbf2cc90bfee245a12ee",
+      "unchanged": true
+    },
+    {
+      "path": "site/assets/favicon.svg",
+      "sha256": "f35ef971110766510d99108d6bc416a7064bb4ed3fe38dd2c85cd69e1e34c120",
+      "unchanged": true
+    },
+    {
+      "path": "site/assets/pitch-drive.svg",
+      "sha256": "56132c5bc2bc2ddbbdb0a02ecd0fac3251b0151d2ffafa4df06645f406c426e5",
+      "unchanged": true
+    },
+    {
+      "path": "site/index.html",
+      "sha256": "5464aa4db808fe35b7088121b8260705106384656250b6889e8c70c043f274ab",
+      "unchanged": true
+    },
+    {
+      "path": "site/lang/en.json",
+      "sha256": "2e17749d6a0fab323aa7e625dd55c80f4c1b9c7fe2ecb3fce5c1e3b4502310f6",
+      "unchanged": true
+    },
+    {
+      "path": "site/lang/kk.json",
+      "sha256": "b03ea05a564d79b058400f0f5ade56f481849803c5837916b52850ea0ccd2ac7",
+      "unchanged": true
+    },
+    {
+      "path": "site/lang/ru.json",
+      "sha256": "3a89f85fa44634031dcd20a91ad5c8524b0ac0273f356dbeb847940b6a81ed8c",
+      "unchanged": true
+    },
+    {
+      "path": "site/styles.css",
+      "sha256": "6bab61c91bfb5e1bf461f146072f2b6bc98cd210d5e2fab999d1e3e55f3f0504",
+      "unchanged": true
+    }
+  ],
+  "raw_AI_transcripts": "unchanged",
+  "historical_validator_outputs": "Student identifier explicitly redacted; current validator rerun with blank public field",
+  "current_validator": {
+    "PASS": 12,
+    "FAIL": 2,
+    "ERROR": 0
+  },
+  "privacy_boundary": "Do not publish student identifier; deliberate D3 FAIL in public declaration",
+  "remaining_exposure": "Earlier public commit objects may remain accessible through GitHub caches even after a branch rewrite; complete erasure cannot be guaranteed by force-pushing."
+}

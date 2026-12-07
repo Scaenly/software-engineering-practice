@@ -140,7 +140,7 @@ Approved biography text and original artwork are implemented in all dictionaries
 
 | Risk | What could go wrong on my site | What I did about it |
 | --- | --- | --- |
-| Oversharing | Publishing an identifier, phone, address, grades or private documents. | Approved content allowlist; scan site/ and final URL; keep declaration outside site/. |
+| Oversharing | Publishing an identifier, phone, address, grades or private documents. | Approved content allowlist; scan site/ and final URL; withhold the identifier from the public declaration as well as site/. |
 | Copyright | Using club/BMW logos, stock photos or another person’s image without permission. | Use original abstract vector artwork and system fonts; no third-party logos or photos. |
 | False claims | Implying professional playing, current BMW ownership, clients, revenue or production deployments. | Past-tense training, future-goal wording and explicit AI-assisted coursework labels. |
 | Bias in generated text | Overstated English copy or misleading Kazakh/Russian translations. | Plain factual wording in all languages; require the student’s language review before launch. |
@@ -398,7 +398,7 @@ Evidence: deployment-attempt.json, launch-browser-checks.json, launch-desktop.jp
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
-Updated from the actual final checker run in evidence/checker.txt. No screenshot renaming, invented URL, fake tester or AI-written personal reflection is used to turn these green. See submission.yml known_fails.
+Updated from the actual final checker run in evidence/checker.txt. Student identifier is intentionally withheld from the public declaration, so declaration validator D3 remains FAIL; this follows the public-privacy boundary. An earlier public checkpoint contained it outside site/, prompting automatic push rejection. A sanitized local history candidate removes it; applying that rewrite remotely requires student approval. Historical validator outputs are explicitly privacy-redacted, current outputs are rerun; AI transcripts remain exact. No screenshot renaming, invented URL, fake tester or AI-written personal reflection is used to turn these green. See submission.yml known_fails.
 
 | Check | Why it stays |
 | --- | --- |
