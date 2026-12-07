@@ -6,10 +6,10 @@ FAIL   D3   student.student_id                                                  
 PASS   D4   student.github                                                              student.github: Scaenly
 PASS   D5   assistant.tool                                                              assistant.tool: ChatGPT Work / Codex, authorized additional agent
 PASS   D6   assistant.model is an exact model name or not displayed                     assistant.model: not displayed
-FAIL   D7   site: HTTPS URL, final commit, tag, launch date, languages, authentication  site.release_tag is empty; site.launch_date must be YYYY-MM-DD, in November or December 2026
+FAIL   D7   site: HTTPS URL, final commit, tag, launch date, languages, authentication  site.release_tag is empty
 PASS   D8   checker numbers add up                                                      pass + fail + error = 26
 PASS   D9   checker numbers match a run made now                                        declared 21/5/0, a run now gives 21/5/0
-PASS   D10  checker.commit                                                              checker.commit: f4e4bb52dcfc456c954c1bad02ef45ad0d619096
+PASS   D10  checker.commit                                                              checker.commit: c8d4c8e656e540812a9e7c1804143267d6300ef8
 PASS   D11  known_fails lists exactly what still fails                                  known_fails matches the checker: ['E1', 'L4', 'L11', 'L14', 'L15']
 PASS   D12  counts match report.md and ai-evidence.md                                   counts filled and match
 PASS   D13  review_findings: three, each naming what it is about                        4 review findings

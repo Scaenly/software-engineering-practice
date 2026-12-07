@@ -47,7 +47,7 @@
       "id": "D7",
       "title": "site: HTTPS URL, final commit, tag, launch date, languages, authentication",
       "verdict": "FAIL",
-      "message": "site.release_tag is empty; site.launch_date must be YYYY-MM-DD, in November or December 2026"
+      "message": "site.release_tag is empty"
     },
     {
       "id": "D8",
@@ -65,7 +65,7 @@
       "id": "D10",
       "title": "checker.commit",
       "verdict": "PASS",
-      "message": "checker.commit: f4e4bb52dcfc456c954c1bad02ef45ad0d619096"
+      "message": "checker.commit: c8d4c8e656e540812a9e7c1804143267d6300ef8"
     },
     {
       "id": "D11",
@@ -99,7 +99,7 @@
     "tool": "ChatGPT Work / Codex, authorized additional agent",
     "model": "not displayed",
     "project": null,
-    "commit": "f4e4bb52dcfc456c954c1bad02ef45ad0d619096",
+    "commit": "c8d4c8e656e540812a9e7c1804143267d6300ef8",
     "checker": {
       "pass": 21,
       "fail": 5,
@@ -117,8 +117,8 @@
       "nonfunctional_requirements": "7",
       "user_stories": "6",
       "acceptance_criteria": "7",
-      "tests": "17",
-      "tests_passed": "15",
+      "tests": "19",
+      "tests_passed": "16",
       "exchanges": "7"
     },
     "findings": [

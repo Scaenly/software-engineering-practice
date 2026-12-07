@@ -10,12 +10,12 @@ Technical co-authored draft. Student-approved public facts are distinguished fro
 
 |  |  |
 | --- | --- |
-| Vibe-coding platform and plan (`free` and its name) | VS Code (free editor) and ChatGPT Work / Codex in the existing account. No purchase is authorized. The account is an existing Plus account; do not mislabel it as a free AI plan. A free-token-only course requirement needs student/teacher confirmation or a documented free VS Code AI workflow before final submission. |
+| Vibe-coding platform and plan (`free` and its name) | VS Code (free editor) and ChatGPT Work / Codex in the existing account. No purchase is authorized. No new subscription or credits were purchased for this task. Free-token-only compliance has not been certified and requires student verification; no free-plan-only claim is made. |
 | Assistant (tool) | ChatGPT Work / Codex; one additional AI agent explicitly authorized by the student; actual exchanges retained. |
 | Exact model (with its version, or `not displayed`) | not displayed |
 | Stack (HTML/CSS/JS, PHP, React…, and any CSS framework) | Static semantic HTML, CSS and JavaScript; no framework, database, authentication or runtime third-party service. |
 | Languages of the site (Kazakh, Russian, English; a mother tongue in place of one: say which) | Kazakh (kk), Russian (ru), English (en). |
-| Hosting (InfinityFree, the subdomain) | Free InfinityFree account/subdomain created by the student; eight public files uploaded into htdocs. Initial HTTPS page and language checks succeeded, but fresh loads now show DNS Resolution Error. CP5 release is blocked; see §9. |
+| Hosting (InfinityFree, the subdomain) | Free InfinityFree hosting; original subdomain remained unavailable. Additional yerassyl-portfolio.rf.gd in the same account now serves the unchanged eight-file site over HTTPS; fresh reloads and three languages passed, and student independently confirmed it opens. Full CP5 quality/reflection still pending; see §9. |
 
 ## 2. Task 1 — requirements baseline and Agile plan
 
@@ -89,7 +89,7 @@ The following are AI-assisted proposals aligned with the student’s stated inte
 | Confirm content and baseline; record privacy decisions | All | must | 1 | CP1 draft |
 | Sitemap, wireframes, behavioural and structural diagrams | All | must | 1 | Prepared and committed in CP2 |
 | Semantic prototype, navigation, English fallback and initial-output preservation | FR-01, FR-02, FR-05–08, FR-10 | must | 1 | Implemented in CP3; checked in CP4 |
-| Start free InfinityFree account and HTTPS setup | NFR-05 | must | 1 | Account created by student; uploaded; stable DNS pending |
+| Start free InfinityFree account and HTTPS setup | NFR-05 | must | 1 | Account created by student; working alternate domain independently confirmed; full quality review pending |
 | Complete translation dictionaries and language-form behaviour | FR-03, FR-04, FR-09 | must | 2 | Implemented in CP3; checked in CP4 |
 | Execute tests, debug/refactor and obtain agent review | All | must | 2 | Technical checks executed; student checks pending |
 | Student translation review and real classmate user test | NFR-03, FR-03 | must | 2 | Pending people, not simulated |
@@ -255,7 +255,7 @@ Values are copied from implemented dictionaries, not a human quality certificati
 | How I reviewed the translations (and which tools assisted) | AI generated all three dictionaries; custom checks compare keys and English fallback. Student sentence-by-sentence review is NOT YET DONE. Presence and browser rendering do not prove linguistic correctness. |
 | How the switch keeps the visitor on the same page | URL helper changes only lang with URLSearchParams; the path, unrelated parameters and current hash remain. Browser observations retained #projects across languages; runtime checks cover nested paths and races. |
 | lang attribute per language | document.documentElement.lang becomes kk, ru or en along with title, description and content. |
-| UTF-8 and Kazakh letters checked on the deployed site | UTF-8 parsed locally; actual hosted kk/ru/en snapshots show Kazakh/Cyrillic text. Student review could not proceed: the user opened the URL and reported DNS Resolution Error. Do not equate technical rendering with language approval. |
+| UTF-8 and Kazakh letters checked on the deployed site | UTF-8 parsed locally; actual hosted kk/ru/en snapshots show Kazakh/Cyrillic text. Student review was initially blocked by DNS. The student later confirmed that the replacement URL opens, but has not yet confirmed sentence-by-sentence translation review. Do not equate technical rendering with language approval. |
 
 ## 7. Task 6 — testing, security and quality
 
@@ -275,7 +275,7 @@ Results describe the exact tested scope. Full keyboard/mobile acceptance and dir
 
 ### 7.2 Executed tests
 
-All executions below were by Codex, not the student. The Node instrumented DOM is a controlled harness, never a real browser. Local Chromium is one engine. All 17 groups are executed: fourteen local groups PASS, two hosted availability/layout attempts FAIL and the initial hosted-language group PASS. Student test verdicts remain pending; grouped results are not the number of individual source/runtime assertions.
+All executions below were by Codex, not the student. The Node instrumented DOM is a controlled harness, never a real browser. Local Chromium is one engine. All 19 groups are executed: sixteen PASS and three FAIL. The original-domain failures stay as historical observations; recovery has separate tests T-18/T-19. Student test verdicts remain pending; grouped results are not the number of individual source/runtime assertions.
 
 | ID | Category | Steps | Expected | Observed | Result | Environment |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -296,6 +296,9 @@ All executions below were by Codex, not the student. The Node instrumented DOM i
 | T-15 | deployed-site | Reload the newly deployed real HTTPS page after initial successful checks. | Public portfolio consistently reachable. | Fresh reload displays DNS Resolution Error; user independently reports same error. Initial success snapshots retained. | FAIL | Actual public URL, Chromium; 2026-12-07 |
 | T-16 | deployed-site | Load real hosted page in a 360 CSS-pixel iframe. | Hosted mobile layout appears for inspection. | Frame shows DNS Resolution Error; no mobile portfolio PASS or launch-mobile screenshot is invented. | FAIL | Local QA frame loading actual HTTPS origin; not a physical phone |
 | T-17 | deployed-site / language switching | Initially apply kk, ru and en at hosted #projects using native form. | Translated content/title/description/lang/status and same hash. | Actual hosted snapshots confirmed all three and busy=false; later availability failed, captured separately as T-15. | PASS | Actual HTTPS portfolio in Chromium; initial successful session |
+
+| T-18 | deployed-site / language switching | Load new .rf.gd HTTPS root; reload; apply kk/ru/en and reload Russian. | Portfolio opens and language state is retained. | Actual browser checks passed; student independently confirmed the new URL opens. | PASS | Real replacement HTTPS origin, Chromium; recovery-browser-checks.json |
+| T-19 | deployed-site / responsive layout | Load replacement site inside 360px cross-origin iframe. | Hosted mobile layout available for inspection. | Hosting provider shows Cookies are not enabled; no mobile layout verdict or screenshot PASS claimed. Browser privacy settings unchanged. | FAIL | Real hosted origin in local CSS-viewport QA frame; limitation, not a proved mobile app defect |
 
 Evidence: source-checks.txt, runtime-checks.txt, initial-browser-checks.json, viewport-checks.json, local-lang-*.jpg, local-mobile-360.jpg. Local screenshots are not launch evidence. Pre-fix review evidence and later regression logs are dated snapshots, not contradictory claims about a single source state.
 
@@ -318,13 +321,13 @@ These two lines summarize the actual results in Exchange 3, not a fabricated con
 
 ### 7.4 Manual user test
 
-NOT RUN. The student explicitly confirmed on 2026-12-07 that no other-person test has been conducted because the site does not open. No other-person feedback has been supplied. A proposed task is to find a prototype, change to Kazakh while staying in Projects, then locate Telegram. Record only the actual tester role, steps, observation and any correction after a real session. There is deliberately no completed tester row to satisfy the checker artificially.
+NOT RUN. The student explicitly confirmed on 2026-12-07 that no other-person test had been conducted because the original site did not open. The replacement URL now opens for the student; no peer-test feedback has yet been supplied. No other-person feedback has been supplied. A proposed task is to find a prototype, change to Kazakh while staying in Projects, then locate Telegram. Record only the actual tester role, steps, observation and any correction after a real session. There is deliberately no completed tester row to satisfy the checker artificially.
 
 ### 7.5 Security and dependability
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | Initially loaded; stable availability FAIL | Browser genuinely loaded actual HTTPS portfolio without a certificate warning; initial observed stylesheet/script/image URLs use HTTPS. Fresh loads now show DNS error; no issuer/expiry audit or complete mixed-content audit claimed. |
+| HTTPS | Replacement origin working in observed checks | Real replacement HTTPS page and fresh reloads worked without a certificate warning; student independently confirmed it opens. Original domain still fails. No issuer/expiry audit or uptime guarantee claimed. |
 | Input validation | Checked locally | Allowlisted kk/ru/en, complete string dictionaries, safe textContent; hostile URL, malformed JSON and races exercised. |
 | Secret handling | No secrets found in inspected site source | Heuristic scan plus source inspection; student performed account creation; deployment allowlist excludes declaration/reports. |
 | Authentication | none | No private area, database, login, session or submission backend. Social contacts leave the site. Hosting account access must remain private. |
@@ -371,30 +374,30 @@ These are assistant engineering judgements and implemented technical choices, pe
 
 ### 9.1 Launch record
 
-**Deployment attempted on 2026-12-07; stable release NOT READY.** The student created the free account and hosting password through manual browser handoff. Assistant uploaded the verified eight-file archive through the signed-in File Manager's Upload & Unzip into htdocs. Initial real HTTPS and all three language checks succeeded, with screenshots. Fresh loads then failed; the student independently saw the same DNS error.
+**Public deployment now opens; assignment completion remains conditional.** On 2026-12-07 the initial domain first loaded, then repeatedly displayed the provider DNS Resolution Error. Both hosting panels showed the original domain registered and its files present. One alternate free subdomain was created in the same InfinityFree account. The same eight public files were uploaded into its supported htdocs folder. The public URL uses the domain root, without /htdocs/ in the link. Fresh HTTPS reloads, three language changes and a Russian reload passed; the student independently confirmed “Да, сайт открылся”. The original hostname was retained.
 
 | | |
 | --- | --- |
-| Public URL | https://yerassyl-arystanbek.infinityfreeapp.com/?lang=en |
-| Final commit | 697bc266f8620cad590d3822312d297d1a6d07fb — source actually uploaded; release approval pending. |
+| Public URL | https://yerassyl-portfolio.rf.gd/?lang=en |
+| Final commit | 697bc266f8620cad590d3822312d297d1a6d07fb — public source bytes are identical to the uploaded manifest; later commits document recovery. |
 | Release tag | |
-| Launch date | |
-| Hosting limitations | Domain panel maps to htdocs and warns that new domains may take up to 72 hours to be accessible everywhere. Actual fresh-load DNS failure is retained; waiting time is not guaranteed. The eight uploaded files match deploy/manifest.json; provider default index2.html and empty instruction file were left untouched. |
-| Known limitations | No stable public availability or successful hosted mobile check; remaining section/asset checks, human translation and engineering-decision review, real other-person user test, own reflection and free-plan-only compliance remain pending. |
+| Launch date | 2026-12-07 — observed public deployment, not completed student reflection/quality approval. |
+| Hosting limitations | Original hostname remains unavailable. Extra free domain is working in current fresh-load checks and for the student; this is not a long-term uptime guarantee. Provider cookie protection blocks third-party iframe mobile QA. Uploads outside htdocs were refused; the supported htdocs upload path was used. No DNS, hosts, router or browser privacy protections changed. |
+| Known limitations | Peer test, student translation/engineering-decision review, full keyboard/second-engine checks, hosted mobile evidence, release tag and own reflection remain pending. Existing AI-account free-plan-only compliance is not certified. |
 
-The empty release tag/date are intentional: no completed launch or release tag is fabricated. Proposed tag name remains tsis-01-release after stable deployment checks. Official guidance: https://forum.infinityfree.com/t/why-isnt-my-domain-working-yet/49237 (read 2026-12-07). DNS caching is a likely explanation consistent with the panel, not a proved diagnosis of the user's network. No DNS, hosts, router, TLS or browser security settings were changed.
+Planned release tag remains tsis-01-release after remaining quality checks. Main availability problem has been resolved with a working replacement hostname; the exact cause of the original hostname failure has not been proved. Original attempts and failures are preserved alongside recovery evidence, never overwritten as PASS.
 
 ### 9.2 Checks on the deployed site
 
 | Check | Result | Note |
 | --- | --- | --- |
-| Every language | PASS | Initial actual kk/ru/en form, metadata, status and #projects checks succeeded. Screenshot evidence is genuine; does not override later availability failure. |
-| Every navigation path | FAIL | Projects worked with headingTop 184.66 px after settling; every other section click was not completed before DNS failure. |
-| Every asset | FAIL | Initial styled page, working controller, SVG and three JSON URLs observed; comprehensive asset verification incomplete. Direct CSS navigation returned browser ERR_BLOCKED_BY_CLIENT; rendered stylesheet had loaded. No bypass attempted. |
-| Every form | PASS | The site's only form is native language selection; all three hosted choices applied successfully in the initial session. |
-| Mobile layout | FAIL | Actual 360px hosted frame received DNS error; local layout checks remain separate. |
+| Every language | PASS | Actual replacement kk/ru/en form, status, metadata and #projects retention passed; Russian fresh reload completed correctly. |
+| Every navigation path | FAIL | Projects observed and all anchors source-checked; every other section click/heading clearance still needs a complete manual run. |
+| Every asset | FAIL | Unchanged eight-file package uploaded; rendered CSS, controller, SVG and fetched kk/ru dictionaries work. Exhaustive independent resource verification remains incomplete. |
+| Every form | PASS | Only form is language selection; all three choices applied successfully on the replacement site. |
+| Mobile layout | FAIL | Cross-origin hosted 360px iframe hit provider cookie protection. Local 360/768/1440 checks remain separate; no physical-device or hosted-mobile PASS invented. |
 
-Evidence: deployment-attempt.json, launch-browser-checks.json, launch-desktop.jpg, lang-en.jpg, lang-kk.jpg, lang-ru.jpg and launch-dns-failure.jpg. The desktop/language images represent the initial successful load, not proof of stable current availability. No launch-mobile image exists because that check failed.
+Evidence: hosting-recovery.json, recovery-browser-checks.json, launch-desktop-recovery.jpg and lang-*-recovery.jpg. Initial site evidence remains in deployment-attempt.json and launch-browser-checks.json; original desktop/language screenshots do not prove the old domain is currently reachable.
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
@@ -402,10 +405,10 @@ Updated from the actual final checker run in evidence/checker.txt. Student ident
 
 | Check | Why it stays |
 | --- | --- |
-| E1 | Initial desktop hosted screenshot exists; hosted mobile attempt failed with DNS, so no mobile screenshot PASS. |
+| E1 | Hosted desktop screenshots exist; mobile hosted verification is blocked by provider iframe cookie protection, so no mobile screenshot PASS. |
 | L4 | CP4 technical snapshot exists; CP5 has no real date/hash because it has not happened. |
 | L11 | Another-person user test has not occurred. |
-| L14 | Actual URL/source commit and hosted attempts recorded, but stable release/tag/date are intentionally missing. |
+| L14 | Working replacement URL, source commit and launch date recorded; release tag intentionally absent until remaining quality work. |
 | L15 | Student-written 400–600-word reflection not supplied. |
 
 ## 10. Reflection

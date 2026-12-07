@@ -1,7 +1,9 @@
 {
   "date": "2026-12-07",
-  "personal_translation_review": "Not completed; student reports DNS Resolution Error",
-  "other_person_test": "NOT RUN; student explicitly says not conducted because site does not launch",
+  "personal_translation_review": "Pending; only successful opening was confirmed",
+  "other_person_test": "NOT RUN; original DNS prevented it; no peer feedback supplied after recovery",
   "privacy_cleanup_permission": "Explicitly approved by student",
-  "no_fabricated_results": true
+  "no_fabricated_results": true,
+  "replacement_public_url": "https://yerassyl-portfolio.rf.gd/?lang=en",
+  "independent_open": "PASS: student explicitly confirmed Да, сайт открылся"
 }

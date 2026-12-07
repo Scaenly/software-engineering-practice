@@ -131,7 +131,7 @@
       "id": "L10",
       "title": "report 7.2: 12+ executed tests in the nine categories",
       "verdict": "PASS",
-      "message": "17 tests, nine categories, 15 PASS"
+      "message": "19 tests, nine categories, 16 PASS"
     },
     {
       "id": "L11",
@@ -155,7 +155,7 @@
       "id": "L14",
       "title": "report 9.1-9.2: URL over HTTPS, commit, tag, date; checks on the deployed site",
       "verdict": "FAIL",
-      "message": "section 9.1: release tag, launch date"
+      "message": "section 9.1: release tag"
     },
     {
       "id": "L15",
@@ -165,7 +165,7 @@
     }
   ],
   "measured": {
-    "url": "https://yerassyl-arystanbek.infinityfreeapp.com/?lang=en",
+    "url": "https://yerassyl-portfolio.rf.gd/?lang=en",
     "final_commit": "697bc266f8620cad590d3822312d297d1a6d07fb",
     "release_tag": null,
     "site_files": 10,
@@ -198,8 +198,8 @@
       "AC-06",
       "AC-07"
     ],
-    "tests": 17,
-    "tests_passed": 15,
+    "tests": 19,
+    "tests_passed": 16,
     "suggestions_accepted": 4,
     "suggestions_corrected": 3,
     "suggestions_rejected": 1,

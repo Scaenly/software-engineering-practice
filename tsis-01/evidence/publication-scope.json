@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-07",
+  "authorization": "Student explicitly authorized a separate AI agent and exact requests/responses saved in the public coursework repository.",
+  "original_question": "В задании нужны 6 настоящих диалогов с ИИ по этапам и отдельный обзор кода. Разрешаешь подключить отдельного ИИ-агента для этих этапов и сохранить его точные запросы и ответы в репозитории?",
+  "student_answer": "Да, подключить и сохранить историю",
+  "published_scope": [
+    "Approved public portfolio facts and handles from content-approval.json",
+    "Seven actual coursework agent exchanges covering the required six phases",
+    "Observed website tests and their limitations",
+    "Technical deployment and privacy-cleanup receipts"
+  ],
+  "excluded": [
+    "Private account billing or subscription details",
+    "Credentials, session data, hosting account credentials",
+    "Student identifier, phone, home address, grades, identity documents",
+    "Unrelated private conversations or browsing history"
+  ],
+  "actual_change": "Only course-related recovery evidence, approved public URL and narrow disclosure are being updated; existing authorized raw AI exchanges stay unchanged."
+}

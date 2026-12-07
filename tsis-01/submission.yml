@@ -10,10 +10,10 @@ assistant:
   tool: "ChatGPT Work / Codex, authorized additional agent"
   model: "not displayed"
 site:
-  url: "https://yerassyl-arystanbek.infinityfreeapp.com/?lang=en"
+  url: "https://yerassyl-portfolio.rf.gd/?lang=en"
   final_commit: "697bc266f8620cad590d3822312d297d1a6d07fb"
   release_tag: ""
-  launch_date: ""
+  launch_date: "2026-12-07"
   languages: [kk, ru, en]
   authentication: "none"
 counts:
@@ -21,14 +21,14 @@ counts:
   nonfunctional_requirements: 7
   user_stories: 6
   acceptance_criteria: 7
-  tests: 17
-  tests_passed: 15
+  tests: 19
+  tests_passed: 16
   exchanges: 7
 checker:
   pass: 21
   fail: 5
   error: 0
-  commit: "f4e4bb52dcfc456c954c1bad02ef45ad0d619096"
+  commit: "c8d4c8e656e540812a9e7c1804143267d6300ef8"
   known_fails: [E1, L4, L11, L14, L15]
 review_findings:
   - "site/app.js RV-01: pending translation feedback and deadline corrected; controlled timer regression passed; student review pending"

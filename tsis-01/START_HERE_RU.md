@@ -1,7 +1,7 @@
 # TSIS 01 в VS Code
 
 Проект находится в ветке `tsis-01`. PR: https://github.com/Scaenly/software-engineering-practice/pull/18.
-Не смешивай его с веткой `sis-06`. Файлы уже загружены на InfinityFree, но стабильная доступность пока не подтверждена из-за DNS Resolution Error.
+Не смешивай его с веткой `sis-06`. Рабочий публичный адрес: https://yerassyl-portfolio.rf.gd/?lang=en. Студент подтвердил, что он открывается. Исходный домен с DNS-ошибкой сохранён; в ссылке нового сайта не добавляй /htdocs/.
 
 ## Открыть на своём компьютере
 
