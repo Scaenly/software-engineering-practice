@@ -102,7 +102,7 @@ The following are AI-assisted proposals aligned with the student’s stated inte
 | CP1 Requirements | 2026-12-07 | 98a0dfa74b69d80ff8a857a0d2bba2948cb90500 | Student confirmed content, style and agent participation. | Requirements and content/privacy baseline, original handout and unchanged checkers. |
 | CP2 Design | 2026-12-07 | 0907a0f7dc2557edeba6ef7e3e5e36909da8d635 | Dark sporty style selected by student. | Sitemap, two pre-implementation wireframes, sequence/component sources and explicit architecture trade-offs. |
 | CP3 Prototype | 2026-12-07 | 3f30a107d22ebe180b56c2ea51000067a3196304 | Exact implementation request saved. | First usable output committed unchanged; local prototype, no deployment claim. |
-| CP4 Quality | 2026-12-07 | Pending technical checkpoint commit | Read-only reviewer and genuine checks; student review still pending. | Translations, source/runtime/browser evidence, refactoring and review corrections; human user test outstanding. |
+| CP4 Quality | 2026-12-07 | a94a7ebf3448bf165996902a3a6ce63072d4db8a | Read-only reviewer and genuine checks; student review still pending. | Translations, source/runtime/browser evidence, refactoring and review corrections; human user test outstanding. |
 | CP5 Launch |  |  |  | Not yet completed; do not label unlaunched work as a launch. |
 
 ## 3. Task 2 — content, privacy and ethics
