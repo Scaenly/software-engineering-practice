@@ -1,0 +1,33 @@
+{
+  "name": "Yerassyl Arystanbek",
+  "education": "Information Systems student at KBTU",
+  "public_interests": [
+    "IT",
+    "football",
+    "cars",
+    "business and marketing"
+  ],
+  "football": "Previously trained at FC Kairat Academy and FC Mustang; no current professional-player status is claimed.",
+  "aspiration": "A personal goal is to own a 2023 BMW M3; not a claim of current ownership.",
+  "projects": [
+    "Smart Campus: AI-assisted university room-booking prototype",
+    "Fictional Stock Check: AI-assisted stock-validation coursework in JavaScript and Google Sheets"
+  ],
+  "contacts": {
+    "github": "https://github.com/Scaenly",
+    "telegram": "https://t.me/scaenly",
+    "instagram": "https://www.instagram.com/scaev.n/"
+  },
+  "omitted": [
+    "Student identifier",
+    "phone number",
+    "home address",
+    "grades",
+    "identity and certificate files",
+    "unnamed high school",
+    "unconfirmed achievements",
+    "other people and photographs"
+  ],
+  "approved_by_user": "2026-12-07 chat reply; public details supplied by student; unknown items excluded",
+  "style": "Dark sporty IT + football, with original vector art and no third-party logos or photos"
+}

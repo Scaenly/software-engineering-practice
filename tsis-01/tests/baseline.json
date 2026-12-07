@@ -1,0 +1,159 @@
+{
+  "functional_requirements": [
+    [
+      "FR-01",
+      "Display the approved name, university and Information Systems major."
+    ],
+    [
+      "FR-02",
+      "Provide navigation to Home, Education, Projects, Beyond IT, Direction and Contact using stable anchors."
+    ],
+    [
+      "FR-03",
+      "Present essential content, navigation, controls, feedback and metadata in kk, ru and en."
+    ],
+    [
+      "FR-04",
+      "Switch languages while retaining the current section hash and updating the URL and html lang."
+    ],
+    [
+      "FR-05",
+      "Identify Smart Campus and Stock Check as AI-assisted course prototypes, with truthful descriptions and repository evidence."
+    ],
+    [
+      "FR-06",
+      "Present cars, football, previous FC Kairat Academy and FC Mustang training, business/marketing activity, and a 2023 BMW M3 as a future personal aspiration."
+    ],
+    [
+      "FR-07",
+      "Provide clearly labelled links to the three approved public contact profiles."
+    ],
+    [
+      "FR-08",
+      "Display an accurate privacy statement and omit private identifiers, phone, address, grades, documents and other people."
+    ],
+    [
+      "FR-09",
+      "Provide a keyboard-operable language-selection form with translated feedback and allowlisted language values."
+    ],
+    [
+      "FR-10",
+      "Keep useful English content and contact links available when JavaScript is unavailable."
+    ]
+  ],
+  "nonfunctional_requirements": [
+    [
+      "NFR-01",
+      "responsiveness",
+      "At 360, 768 and 1440 CSS pixels, content has no horizontal overflow and controls remain usable."
+    ],
+    [
+      "NFR-02",
+      "usability",
+      "Every section is reachable through one navigation activation; interactive targets are at least 44 by 44 CSS pixels."
+    ],
+    [
+      "NFR-03",
+      "accessibility",
+      "Provide semantic landmarks, logical headings, skip link, labelled form controls, visible focus and WCAG AA text contrast. Respect reduced-motion preference."
+    ],
+    [
+      "NFR-04",
+      "privacy",
+      "Publish only approved facts and public handles; use no trackers, cookies, persistent browser storage or private documents."
+    ],
+    [
+      "NFR-05",
+      "security",
+      "The released InfinityFree URL uses HTTPS without mixed content; no secrets; language values allowlisted; translated text uses textContent, never executable HTML."
+    ],
+    [
+      "NFR-06",
+      "performance",
+      "First-load local resources total less than 300 KB uncompressed; no third-party runtime dependencies; mobile Lighthouse 90 is a target until actually measured."
+    ],
+    [
+      "NFR-07",
+      "maintainability",
+      "Keep layout, CSS, controller and translations separate; all three languages have identical keys; document scope, commands and acceptance criteria."
+    ]
+  ],
+  "stories": [
+    [
+      "US-01",
+      "As a visitor I want to understand Yerassyl’s background so I can assess its relevance."
+    ],
+    [
+      "US-02",
+      "As a visitor I want direct section navigation so I can find relevant information."
+    ],
+    [
+      "US-03",
+      "As a multilingual visitor I want a complete language experience while keeping my location."
+    ],
+    [
+      "US-04",
+      "As a reviewer I want honest descriptions so I can distinguish prototypes, past experience and future ambitions."
+    ],
+    [
+      "US-05",
+      "As a potential collaborator I want public contacts and an accurate privacy statement."
+    ],
+    [
+      "US-06",
+      "As a mobile or keyboard visitor I want accessible controls and dependable fallback behaviour."
+    ]
+  ],
+  "acceptance_criteria": [
+    [
+      "AC-01",
+      "US-01",
+      "The page is loaded",
+      "I read Home and Education",
+      "The approved name, KBTU and Information Systems appear without invented qualifications."
+    ],
+    [
+      "AC-02",
+      "US-02",
+      "Any section is open",
+      "I activate a navigation link",
+      "Its labelled section becomes visible and its heading is not obscured."
+    ],
+    [
+      "AC-03",
+      "US-03",
+      "The Projects section is open in one language",
+      "I apply another supported language",
+      "Essential content and metadata change, html lang and URL match, and #projects is retained."
+    ],
+    [
+      "AC-04",
+      "US-04",
+      "Projects, Beyond IT and Direction are available",
+      "I read these sections",
+      "Both projects identify AI assistance, football training is historical, and BMW M3 2023 is clearly a future aspiration."
+    ],
+    [
+      "AC-05",
+      "US-05",
+      "Contact is available",
+      "I inspect each contact link and the privacy text",
+      "Links use the approved destinations and data handling is described accurately."
+    ],
+    [
+      "AC-06",
+      "US-06",
+      "The viewport is 360 pixels wide",
+      "I navigate and apply a language by keyboard",
+      "Controls are visible, focus is apparent, and no horizontal overflow occurs."
+    ],
+    [
+      "AC-07",
+      "US-06",
+      "The URL language is unsupported or JavaScript is unavailable",
+      "I load the page",
+      "Readable English content and approved contact links remain available without unsafe HTML execution."
+    ]
+  ],
+  "status": "AI-assisted CP1 proposal; formal student review pending; written before code"
+}
