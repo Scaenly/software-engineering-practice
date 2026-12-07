@@ -21,8 +21,8 @@ counts:
   nonfunctional_requirements: 7
   user_stories: 6
   acceptance_criteria: 7
-  tests: 19
-  tests_passed: 16
+  tests: 20
+  tests_passed: 17
   exchanges: 7
 checker:
   pass: 21

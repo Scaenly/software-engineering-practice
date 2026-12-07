@@ -494,6 +494,7 @@ img {
 }
 .interest-stack {
   display:grid;
+  align-content:start;
   gap:1.5rem
 }
 .interest-stack article {
@@ -735,4 +736,47 @@ img {
     animation:none!important;
     transition:none!important
   }
+}
+
+/* Personal photographs: intrinsic dimensions reserve space; lower photos load lazily. */
+.portrait-frame { margin:0; }
+.portrait-frame img {
+  display:block;
+  aspect-ratio:3/4;
+  width:100%;
+  height:auto;
+  object-fit:cover;
+  border-radius:1.5rem;
+  border:1px solid var(--line);
+}
+.football-card.photo-card { padding:0; }
+.training-photo { margin:0; }
+.training-photo-window { aspect-ratio:1; overflow:hidden; position:relative; }
+.training-photo-window img {
+  position:absolute;
+  width:100%;
+  height:auto;
+  max-width:none;
+  top:0;
+  left:0;
+  transform:translateY(-26.85%);
+}
+.training-photo figcaption {
+  padding:.65rem 2rem;
+  font-size:.75rem;
+  color:var(--accent);
+  border-bottom:1px solid var(--line);
+}
+.football-body { padding:2rem; }
+.football-body p { color:var(--muted); }
+.car-photo { margin:1.5rem 0; }
+.car-photo img { display:block; width:100%; height:auto; border-radius:.75rem; }
+.car-photo figcaption { margin-top:.7rem; font-size:.78rem; }
+.photo-credit { display:block; font-size:.67rem; line-height:1.5; overflow-wrap:anywhere; margin-top:.35rem; }
+.photo-credit a { display:inline-flex; align-items:center; min-height:44px; }
+@media(max-width:600px) {
+  .hero-art.portrait-frame { max-width:390px; }
+  .hero-art.portrait-frame img { max-height:none; object-fit:cover; }
+  .football-body { padding:1.5rem; }
+  .training-photo figcaption { padding-inline:1.5rem; }
 }

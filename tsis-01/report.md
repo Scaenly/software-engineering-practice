@@ -120,7 +120,7 @@ Approved biography text and original artwork are implemented in all dictionaries
 | Cars, football, FC Kairat Academy and FC Mustang past training | present; review pending | present; review pending | present; review pending | Student’s 2026-12-07 message | Approved public autobiographical facts; no club logos, endorsement or current professional status. |
 | Business/marketing interest and BMW M3 2023 aspiration | present; review pending | present; review pending | present; review pending | Student’s 2026-12-07 message | Approved; aspiration is not current car ownership or business success. |
 | Telegram, Instagram and GitHub profiles | present; review pending | present; review pending | present; review pending | Student-provided public handles | Student explicitly asked to publish these profiles. |
-| Original geometric pitch/car illustration | n/a | n/a | n/a | New artwork for this project | No copied photo, logo or other person. |
+| Portrait, football and BMW reference photographs (later scope update) | captions/alt present; review pending | captions/alt present; review pending | captions/alt present; review pending | User uploads with publication permission; CC0 Commons replacement authorized by user | Exact permission, source, author and licence in evidence/photo-permissions.json and site/PHOTO_CREDITS.md. Car is illustrative, not ownership/model-year evidence. |
 | High-school name, grades, certificate/ID documents, unconfirmed awards | n/a | n/a | n/a | Not provided or not approved | Omitted; no invention and no document publication. |
 
 ### 3.2 Personal details
@@ -133,7 +133,7 @@ Approved biography text and original artwork are implemented in all dictionaries
 | Telegram @scaenly and Instagram @scaev.n | public | Explicitly requested public contacts. |
 | GitHub Scaenly | public | Project/contact evidence; no private credentials. |
 | Student identifier, phone, home address, grades and documents | omitted | Forbidden by the assignment and unnecessary for a public portfolio. |
-| High school, unconfirmed awards, other people/photos | omitted | No approved exact information or permissions were supplied. |
+| High school, unconfirmed awards, unapproved other people/photos | omitted | Unknown facts excluded. Other players appear only in the football photo for which the student explicitly confirmed permission. |
 | Authentication-protected private content | omitted | No authentication or private area is needed. |
 
 ### 3.3 Privacy and ethical risks
@@ -141,7 +141,7 @@ Approved biography text and original artwork are implemented in all dictionaries
 | Risk | What could go wrong on my site | What I did about it |
 | --- | --- | --- |
 | Oversharing | Publishing an identifier, phone, address, grades or private documents. | Approved content allowlist; scan site/ and final URL; withhold the identifier from the public declaration as well as site/. |
-| Copyright | Using club/BMW logos, stock photos or another person’s image without permission. | Use original abstract vector artwork and system fonts; no third-party logos or photos. |
+| Copyright | Using club/BMW logos, stock photos or another person’s image without permission. | Use approved personal photographs, system fonts and a visibly credited CC0 BMW reference; exclude the unknown-source Internet car upload. |
 | False claims | Implying professional playing, current BMW ownership, clients, revenue or production deployments. | Past-tense training, future-goal wording and explicit AI-assisted coursework labels. |
 | Bias in generated text | Overstated English copy or misleading Kazakh/Russian translations. | Plain factual wording in all languages; require the student’s language review before launch. |
 | Account security | Exposing InfinityFree or profile credentials in Git or screenshots. | No credentials in files or tools output; use secure/manual authentication; show no account panel secrets in evidence. |
@@ -195,14 +195,14 @@ These are AI-assisted design trade-offs for the student's own review, not claims
 | --- | --- | --- | --- |
 | 1 | One anchored semantic page with a compact language form. | Multiple independently translated pages. | Easier to retain a section on switching and explain in defence; less suitable for a large future portfolio. |
 | 2 | Separate dictionaries and safe textContent updates with English initial HTML. | Duplicated HTML pages or an external translation service. | No paid service or user-data transfer; initial English fallback needs consistency checks against its dictionary. |
-| 3 | Original geometric SVG, dark background and restrained lime accents. | Club/BMW logos or stock photographs. | Distinct personal visual direction without copyright/endorsement risk; it conveys interests without a portrait or car ownership claim. |
+| 3 | Original geometric SVG, dark background and restrained lime accents. | Club/BMW logos or stock photographs. | Distinct personal visual direction without copyright/endorsement risk; it conveyed interests in the first prototype. The student later explicitly requested personal photographs; their integration is documented below without a car ownership claim. |
 | 4 | Public profile links and no contact backend. | Collecting visitor messages or adding a decorative login. | Fewer security/privacy risks and free-hosting dependencies; messages happen on external platforms with their own policies. |
 
 ### 4.5 Reused components
 
 | Component | Where it is used | Licence |
 | --- | --- | --- |
-| none | No copied template, CSS framework, icon set, hosted font or third-party runtime library is planned. System fonts and original project artwork/code only. | No third-party runtime licence dependency; disclose AI assistance and review any later addition. |
+| BMW M3 G80 photograph | Tokumeigakarinoaoshima, Wikimedia Commons; CC0 1.0. Exact source/license in site/PHOTO_CREDITS.md. User portrait/football uploads have explicit publication approval. | Credit remains visible beside the photo; fictional ownership/model-year claims excluded. No template/framework/hosted-font/runtime library added. |
 
 ## 5. Task 4 — vibe-coded implementation
 
@@ -275,7 +275,7 @@ Results describe the exact tested scope. Full keyboard/mobile acceptance and dir
 
 ### 7.2 Executed tests
 
-All executions below were by Codex, not the student. The Node instrumented DOM is a controlled harness, never a real browser. Local Chromium is one engine. All 19 groups are executed: sixteen PASS and three FAIL. The original-domain failures stay as historical observations; recovery has separate tests T-18/T-19. Student test verdicts remain pending; grouped results are not the number of individual source/runtime assertions.
+All executions below were by Codex, not the student. The Node instrumented DOM is a controlled harness, never a real browser. Local Chromium is one engine. All 20 groups are executed: seventeen PASS and three FAIL. The original-domain failures stay as historical observations; recovery has separate tests T-18/T-19. Student test verdicts remain pending; grouped results are not the number of individual source/runtime assertions.
 
 | ID | Category | Steps | Expected | Observed | Result | Environment |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -292,7 +292,7 @@ All executions below were by Codex, not the student. The Node instrumented DOM i
 | T-11 | error handling | Parse initial HTML before executing JavaScript. | Useful English biography, projects and approved contacts exist. | English and destinations present. This is not a browser JS-disabled interaction test. | PASS | Python HTML parser |
 | T-12 | content/privacy | Inspect factual content and scan site/ for private ID/phone/secrets/tracking/storage patterns. | Approved identity/major, no prohibited data found. | Assertions and heuristic scans pass; no hosting account secrets supplied. | PASS | Python source scanner and source inspection |
 | T-13 | content/privacy | Inspect all dictionaries for course-AI, past training and future ownership wording. | Claims match approved public facts. | Qualified wording present; personal translation approval still required. | PASS | Python scanner and assistant text inspection |
-| T-14 | performance | Sum all public local resources including every dictionary. | Under 300000 bytes; no external runtime dependencies. | Below budget; exact current bytes in source-checks.txt and deploy/manifest.json. No Lighthouse score measured. | PASS | Python file-byte measurement |
+| T-14 | performance | Sum all public local resources including every dictionary. | Under 300000 bytes; no external runtime dependencies. | Below budget; exact current bytes in photo-source-checks.txt and deploy/manifest.json. No Lighthouse score measured. | PASS | Python file-byte measurement |
 | T-15 | deployed-site | Reload the newly deployed real HTTPS page after initial successful checks. | Public portfolio consistently reachable. | Fresh reload displays DNS Resolution Error; user independently reports same error. Initial success snapshots retained. | FAIL | Actual public URL, Chromium; 2026-12-07 |
 | T-16 | deployed-site | Load real hosted page in a 360 CSS-pixel iframe. | Hosted mobile layout appears for inspection. | Frame shows DNS Resolution Error; no mobile portfolio PASS or launch-mobile screenshot is invented. | FAIL | Local QA frame loading actual HTTPS origin; not a physical phone |
 | T-17 | deployed-site / language switching | Initially apply kk, ru and en at hosted #projects using native form. | Translated content/title/description/lang/status and same hash. | Actual hosted snapshots confirmed all three and busy=false; later availability failed, captured separately as T-15. | PASS | Actual HTTPS portfolio in Chromium; initial successful session |
@@ -300,7 +300,11 @@ All executions below were by Codex, not the student. The Node instrumented DOM i
 | T-18 | deployed-site / language switching | Load new .rf.gd HTTPS root; reload; apply kk/ru/en and reload Russian. | Portfolio opens and language state is retained. | Actual browser checks passed; student independently confirmed the new URL opens. | PASS | Real replacement HTTPS origin, Chromium; recovery-browser-checks.json |
 | T-19 | deployed-site / responsive layout | Load replacement site inside 360px cross-origin iframe. | Hosted mobile layout available for inspection. | Hosting provider shows Cookies are not enabled; no mobile layout verdict or screenshot PASS claimed. Browser privacy settings unchanged. | FAIL | Real hosted origin in local CSS-viewport QA frame; limitation, not a proved mobile app defect |
 
+| T-20 | photographs / language switching / responsive layout | Load the photo update on real HTTPS; apply kk/ru/en at #beyond; inspect local 360px iframe. | Three photos load, alternative text follows locale, layout has no horizontal overflow. | All three images loaded in each language, translated alt text and busy=false confirmed; no desktop overflow; local 360 width/client/scroll 360/345/345. | PASS | Actual HTTPS Chromium plus separately labelled local iframe; photo-browser-checks.json and photos-*-live.jpg |
+
 Evidence: source-checks.txt, runtime-checks.txt, initial-browser-checks.json, viewport-checks.json, local-lang-*.jpg, local-mobile-360.jpg. Local screenshots are not launch evidence. Pre-fix review evidence and later regression logs are dated snapshots, not contradictory claims about a single source state.
+
+Photo update: the student requested portrait/football/car images after deployment. The unknown-source car upload was excluded and replaced with an authorized CC0 photograph. Images use intrinsic dimensions, a high-priority hero, lazy lower images and translated alternatives. All original pixel dimensions are retained in encoded assets; CSS frames the football screenshot without its black bars. Actual updated checks: **28 source + 28 controlled runtime assertions PASS**, saved in photo-source-checks.txt and photo-runtime-checks.txt. Their scope does not imply human language review or physical-device testing. The complete deployment bundle remains below 300000 bytes.
 
 ### 7.3 Automated checks
 
@@ -374,12 +378,12 @@ These are assistant engineering judgements and implemented technical choices, pe
 
 ### 9.1 Launch record
 
-**Public deployment now opens; assignment completion remains conditional.** On 2026-12-07 the initial domain first loaded, then repeatedly displayed the provider DNS Resolution Error. Both hosting panels showed the original domain registered and its files present. One alternate free subdomain was created in the same InfinityFree account. The same eight public files were uploaded into its supported htdocs folder. The public URL uses the domain root, without /htdocs/ in the link. Fresh HTTPS reloads, three language changes and a Russian reload passed; the student independently confirmed “Да, сайт открылся”. The original hostname was retained.
+**Public deployment now opens; assignment completion remains conditional.** On 2026-12-07 the initial domain first loaded, then repeatedly displayed the provider DNS Resolution Error. Both hosting panels showed the original domain registered and its files present. One alternate free subdomain was created in the same InfinityFree account. The initial eight public files were uploaded into its supported htdocs folder. A subsequent user-requested photo release deployed eleven public files (290792 bytes uncompressed). An expired File Manager session first refused upload; the dashboard single sign-on restored the session and the complete archive then uploaded successfully. Stale browser resource caching was observed and corrected with dated CSS/controller/dictionary asset query versions. All three photos now load and their alternatives switch in kk/ru/en. The public URL uses the domain root, without /htdocs/ in the link. Fresh HTTPS reloads, three language changes and a Russian reload passed; the student independently confirmed “Да, сайт открылся”. The original hostname was retained.
 
 | | |
 | --- | --- |
 | Public URL | https://yerassyl-portfolio.rf.gd/?lang=en |
-| Final commit | 697bc266f8620cad590d3822312d297d1a6d07fb — public source bytes are identical to the uploaded manifest; later commits document recovery. |
+| Final commit | 697bc266f8620cad590d3822312d297d1a6d07fb — previous deployment source; superseded by the photo-update source commit recorded below after publication. |
 | Release tag | |
 | Launch date | 2026-12-07 — observed public deployment, not completed student reflection/quality approval. |
 | Hosting limitations | Original hostname remains unavailable. Extra free domain is working in current fresh-load checks and for the student; this is not a long-term uptime guarantee. Provider cookie protection blocks third-party iframe mobile QA. Uploads outside htdocs were refused; the supported htdocs upload path was used. No DNS, hosts, router or browser privacy protections changed. |
@@ -393,9 +397,11 @@ Planned release tag remains tsis-01-release after remaining quality checks. Main
 | --- | --- | --- |
 | Every language | PASS | Actual replacement kk/ru/en form, status, metadata and #projects retention passed; Russian fresh reload completed correctly. |
 | Every navigation path | FAIL | Projects observed and all anchors source-checked; every other section click/heading clearance still needs a complete manual run. |
-| Every asset | FAIL | Unchanged eight-file package uploaded; rendered CSS, controller, SVG and fetched kk/ru dictionaries work. Exhaustive independent resource verification remains incomplete. |
+| Every asset | FAIL | Eleven-file photo package uploaded; actual three-image decoding and kk/ru/en translated alternatives confirmed. Exhaustive independent verification of every deployed resource byte remains incomplete. |
 | Every form | PASS | Only form is language selection; all three choices applied successfully on the replacement site. |
 | Mobile layout | FAIL | Cross-origin hosted 360px iframe hit provider cookie protection. Local 360/768/1440 checks remain separate; no physical-device or hosted-mobile PASS invented. |
+
+Photo update evidence: photo-browser-checks.json, photo-source-checks.txt, photo-runtime-checks.txt, photos-hero-live.jpg, photos-interests-live.jpg and photos-local-mobile.jpg. The latter is explicitly a local iframe screenshot, not hosted-mobile evidence.
 
 Evidence: hosting-recovery.json, recovery-browser-checks.json, launch-desktop-recovery.jpg and lang-*-recovery.jpg. Initial site evidence remains in deployment-attempt.json and launch-browser-checks.json; original desktop/language screenshots do not prove the old domain is currently reachable.
 

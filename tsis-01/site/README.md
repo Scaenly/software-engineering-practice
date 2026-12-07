@@ -28,7 +28,7 @@ Source: [InfinityFree Admin, “Changes to SSL for free subdomains”](https://f
 
 ## Licensing and provenance
 
-No copied template, framework, icon set, third-party photo, club/car logo, hosted font or runtime library is used. System fonts are provided by the visitor's device. The illustration is original geometric pitch/car-line art created for this project, not a rendering of owned property. Code, translations and artwork are AI-assisted project output and require student review. No third-party asset licence is required for these original assets. Brand and club names appear only in truthful biographical context; no endorsement is claimed. This snapshot does not grant an additional public reuse licence.
+No copied template, framework, icon set, hosted font or runtime library is used. User-approved portrait/football photos and a CC0 BMW reference photo are documented in PHOTO_CREDITS.md; their inclusion was explicitly requested after the initial prototype. System fonts are provided by the visitor's device. The illustration is original geometric pitch/car-line art created for this project, not a rendering of owned property. Code, translations and original vector artwork are AI-assisted project output and require student review. Personal photos are user-supplied, and the car photo is a credited CC0 work; these photos are not AI-generated. The BMW photograph is a third-party CC0 work; see the exact source, author and licence in PHOTO_CREDITS.md and its visible caption. Brand and club names appear only in truthful biographical context; no endorsement is claimed. This snapshot does not grant an additional public reuse licence.
 
 ## Known limitations
 

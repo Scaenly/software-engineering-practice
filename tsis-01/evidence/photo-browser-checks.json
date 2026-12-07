@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-07",
+  "executor": "Codex, Chromium",
+  "live": [
+    {
+      "alt": [
+        {
+          "loaded": true,
+          "text": "Ерасыл Арыстанбек кешкі Эйфель мұнарасының жанында"
+        },
+        {
+          "loaded": true,
+          "text": "Ерасыл жасыл манишкамен футбол жаттығуында"
+        },
+        {
+          "loaded": true,
+          "text": "Қара BMW M3 G80, алдынан көрініс"
+        }
+      ],
+      "busy": "false",
+      "lang": "kk",
+      "overflow": false,
+      "url": "https://yerassyl-portfolio.rf.gd/?lang=kk#beyond"
+    },
+    {
+      "alt": [
+        {
+          "loaded": true,
+          "text": "Ерасыл Арыстанбек на фоне Эйфелевой башни вечером"
+        },
+        {
+          "loaded": true,
+          "text": "Ерасыл в зелёной манишке на футбольной тренировке"
+        },
+        {
+          "loaded": true,
+          "text": "Чёрный BMW M3 G80, вид спереди"
+        }
+      ],
+      "busy": "false",
+      "lang": "ru",
+      "overflow": false,
+      "url": "https://yerassyl-portfolio.rf.gd/?lang=ru#beyond"
+    },
+    {
+      "alt": [
+        {
+          "loaded": true,
+          "text": "Yerassyl Arystanbek beside the Eiffel Tower at night"
+        },
+        {
+          "loaded": true,
+          "text": "Yerassyl in a green bib during football training"
+        },
+        {
+          "loaded": true,
+          "text": "A black BMW M3 G80 viewed from the front"
+        }
+      ],
+      "busy": "false",
+      "lang": "en",
+      "overflow": false,
+      "url": "https://yerassyl-portfolio.rf.gd/?lang=en#beyond"
+    }
+  ],
+  "local360": {
+    "width": 360,
+    "clientWidth": 345,
+    "scrollWidth": 345,
+    "overflow": false,
+    "lang": "en",
+    "heading": "Yerassyl Arystanbek"
+  },
+  "limits": "Local 360px iframe is not hosted-mobile or physical-device evidence; human translation approval pending."
+}

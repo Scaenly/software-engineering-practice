@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-07",
+  "portrait": {
+    "source": "user upload",
+    "publication": "User explicitly requested own portrait at the top of the public website"
+  },
+  "football": {
+    "source": "user upload",
+    "subject": "User confirmed he is the central player in green bib and shorts 5",
+    "permission": "User explicitly confirmed permission from photographer and other players for public publication"
+  },
+  "car": {
+    "original_upload": "Not published: source/permission not established",
+    "replacement": "User explicitly chose a photo with an open licence",
+    "source_url": "https://commons.wikimedia.org/wiki/File:The_frontview_of_BMW_M3_Competition_M_xDrive_(G80).jpg",
+    "photographer": "Tokumeigakarinoaoshima",
+    "licence": "CC0 1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "observed_source_date": "10 June 2025",
+    "caption_scope": "Example of the G80 model, not claimed to be owned or to establish the pictured vehicle model year"
+  },
+  "processing": "WebP asset encoding at original pixel dimensions with ffmpeg, metadata omitted; framing/black-bar removal through CSS only; no generated or retouched faces",
+  "input_metadata": "No EXIF/GPS tags found in user portrait or football uploads",
+  "asset_sha256": {
+    "bmw-m3-g80.webp": "3a2eccf679d60e2ba24a8029cb8ef5a622976b612beb3c7c1f90d6c8136e3059",
+    "yerassyl-portrait.webp": "e502c089e9dadf4e1329f47d17e7c545c179de4a55e51076b2e8b872a7599a4f",
+    "football-training.webp": "d97266d7d4687a9fdc6b6bf6791039d7d06615e861046105e317fcf1c459220a"
+  }
+}

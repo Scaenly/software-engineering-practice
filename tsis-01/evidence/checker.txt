@@ -1,7 +1,7 @@
 TSIS #01 - vibe-coded personal website
 
 PASS   W1   site/: an entry page and a README                                                     site/index.html, site/README.md
-PASS   W2   site/ is clean: no .env, node_modules, nested .git or keys; under 25 MB               clean, 0.1 MB
+PASS   W2   site/ is clean: no .env, node_modules, nested .git or keys; under 25 MB               clean, 0.3 MB
 PASS   W3   no student ID or phone number in site/ or in the public URL                           no student ID or phone number found
 PASS   W4   site/: AGENTS.md or an equivalent: scope, commands, conventions, acceptance criteria  site/AGENTS.md covers scope, commands, conventions, acceptance criteria
 PASS   W5   site/: English and two more languages declared                                        languages: en, kk, ru
@@ -20,7 +20,7 @@ PASS   L6   report 4: sitemap, wireframes, diagrams, architecture, 2+ decisions,
 PASS   L7   report 5: the first output's commit, the initial prompt, the clean-up                 first output 3f30a107d22ebe180b56c2ea51000067a3196304, prompt, clean-up
 PASS   L8   report 6: 8+ elements in every language; review and encoding                          11 elements in three languages, review and encoding
 PASS   L9   report 7.1: every acceptance criterion traced to a test and a result                  7 criteria traced
-PASS   L10  report 7.2: 12+ executed tests in the nine categories                                 19 tests, nine categories, 16 PASS
+PASS   L10  report 7.2: 12+ executed tests in the nine categories                                 20 tests, nine categories, 17 PASS
 FAIL   L11  report 7.3-7.4: automated checks with output; a test with another person              section 7.4: a test with another person: what they tried, found, and what you corrected
 PASS   L12  report 7.5: HTTPS, validation, secrets, authentication, failure, backup               six areas reviewed
 PASS   L13  report 8: context, the review prompt, 3 accepted / 1 corrected / 1 rejected           context, review prompt, 4 / 3 / 1

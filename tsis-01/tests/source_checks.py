@@ -71,13 +71,15 @@ def assets():
         if attr and n['attrs'].get(attr):
             ref=n['attrs'][attr]
             require(not urlsplit(ref).scheme and not ref.startswith('//'), f'External runtime asset {ref}')
-            require((SITE/ref).is_file(), f'Missing {ref}')
-            resources.append(ref)
+            require((SITE/urlsplit(ref).path).is_file(), f'Missing {ref}')
+            resources.append(urlsplit(ref).path)
     return resources
 check('HTML runtime assets exist locally', assets)
 allowed={'https://github.com/Scaenly','https://t.me/scaenly','https://www.instagram.com/scaev.n/',
          'https://github.com/Scaenly/software-engineering-practice/tree/week-08/week-08/app',
-         'https://github.com/Scaenly/software-engineering-practice/tree/sis-06/sis-06/code'}
+         'https://github.com/Scaenly/software-engineering-practice/tree/sis-06/sis-06/code',
+         'https://commons.wikimedia.org/wiki/File:The_frontview_of_BMW_M3_Competition_M_xDrive_(G80).jpg',
+         'https://creativecommons.org/publicdomain/zero/1.0/'}
 check('Exact external destinations only', lambda:require({h for h in anchors if not h.startswith('#')}==allowed, 'Unexpected or missing external link'))
 check('All dictionaries have identical nonempty string keys', lambda:require(all(set(d)==set(en) and all(isinstance(v,str) and v.strip() for v in d.values()) for d in dictionaries.values()), 'Dictionary mismatch'))
 check('Initial English text equals dictionary', lambda:require(all(n['text']==en[n['attrs']['data-i18n']] for n in nodes if 'data-i18n' in n['attrs']), 'Initial copy differs'))
@@ -85,7 +87,7 @@ check('Initial English metadata and aria labels match', lambda:require(all(n['te
 check('English language, UTF-8 and key biography in initial HTML', lambda:require(any(n['tag']=='html' and n['attrs'].get('lang')=='en' for n in nodes) and any(n['attrs'].get('charset')=='utf-8' for n in nodes) and all(t in html for t in ['Yerassyl Arystanbek','KBTU','Information Systems']), 'Initial content absent'))
 check('Landmarks, one h1 and skip target', lambda:require(sum(n['tag']=='h1' for n in nodes)==1 and all(any(n['tag']==tag for n in nodes) for tag in ['header','nav','main','footer']) and '#main' in anchors, 'Structure missing'))
 check('Labelled native language form and three options', lambda:require(any(n['tag']=='label' and n['attrs'].get('for')=='language' for n in nodes) and any(n['tag']=='form' and n['attrs'].get('id')=='language-form' for n in nodes) and {n['attrs'].get('value') for n in nodes if n['tag']=='option'}=={'kk','ru','en'}, 'Form mismatch'))
-check('Decorative raster-free art has empty alt and dimensions', lambda:require(all(n['attrs'].get('alt')=='' and 'width' in n['attrs'] and 'height' in n['attrs'] for n in nodes if n['tag']=='img'), 'Image accessibility attributes absent'))
+check('Meaningful photos have translated nonempty alt and intrinsic dimensions', lambda:require(all(n['attrs'].get('alt') and 'width' in n['attrs'] and 'height' in n['attrs'] and 'data-i18n-alt' in n['attrs'] for n in nodes if n['tag']=='img') and all(n['attrs']['alt']==en[n['attrs']['data-i18n-alt']] for n in nodes if n['tag']=='img'), 'Image accessibility attributes absent'))
 check('Original SVG assets parse', lambda:[ET.parse(f) for f in (SITE/'assets').glob('*.svg')])
 js=(SITE/'app.js').read_text()
 css=(SITE/'styles.css').read_text()
@@ -94,6 +96,7 @@ check('No executable HTML sink, storage or tracking APIs', lambda:require(not re
 def privacy():
     for f in SITE.rglob('*'):
         if not f.is_file(): continue
+        if f.suffix.lower() in {'.webp','.png','.jpg','.jpeg'}: continue
         text=f.read_text()
         require(not re.search(r'\b\d{10,}\b|-----BEGIN .*PRIVATE KEY-----|(?:AKIA|ghp_)[A-Za-z0-9]{16,}',text), f'Potential sensitive pattern in {f.name}')
     require(not any(f.name=='.env' or f.name=='node_modules' for f in SITE.rglob('*')), 'Forbidden file')
@@ -102,6 +105,8 @@ check('Three-language factual qualification phrases exist', lambda:require(all(a
 check('Initial form is not busy; loading messages exist in all dictionaries', lambda:require(any(n['tag']=='form' and n['attrs'].get('id')=='language-form' and n['attrs'].get('aria-busy')=='false' for n in nodes) and all(isinstance(d.get('loading'),str) and d['loading'].strip() for d in dictionaries.values()), 'Busy/loading contract missing'))
 check('HTML and CSS source avoid giant markup/rule lines', lambda:require(max(map(len,html.splitlines()))<600 and max(map(len,css.splitlines()))<200, 'Source formatting exceeded bounds'))
 check('Focus and reduced-motion rules present (source-only)', lambda:require(':focus-visible' in css and '@media(prefers-reduced-motion:reduce)' in css, 'CSS rules missing'))
+check('Below-fold photographs are lazy; portrait has high fetch priority', lambda:require(all(n['attrs'].get('loading')=='lazy' for n in nodes if n['tag']=='img' and 'portrait' not in n['attrs'].get('src','')) and any(n['tag']=='img' and n['attrs'].get('fetchpriority')=='high' for n in nodes), 'Photo loading strategy absent'))
+check('All photo descriptions translated in every dictionary', lambda:require(all(all(d.get(n['attrs']['data-i18n-alt']) for d in dictionaries.values()) for n in nodes if n['tag']=='img'), 'Photo translation absent'))
 resources=assets()+['index.html','lang/kk.json','lang/ru.json','lang/en.json']
 size=sum((SITE/f).stat().st_size for f in set(resources))
 check(f'Conservative local resource sum including all dictionaries: {size} bytes < 300000', lambda:require(size<300000,'Resource budget exceeded'))

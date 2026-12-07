@@ -26,8 +26,9 @@
     "identity and certificate files",
     "unnamed high school",
     "unconfirmed achievements",
-    "other people and photographs"
+    "Other people or photographs without publication permission"
   ],
   "approved_by_user": "2026-12-07 chat reply; public details supplied by student; unknown items excluded",
-  "style": "Dark sporty IT + football, with original vector art and no third-party logos or photos"
+  "style": "Dark sporty IT + football; later user-requested portrait, permission-confirmed football photo and credited CC0 BMW reference",
+  "photo_permission_record": "photo-permissions.json"
 }

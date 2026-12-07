@@ -14,7 +14,7 @@ function node(raw) {
   const classes = new Set((raw.attrs.class || '').split(' '));
   const listeners = {};
   return {
-    attrs:{...raw.attrs}, dataset:{i18n:raw.attrs['data-i18n'],i18nAria:raw.attrs['data-i18n-aria']},
+    attrs:{...raw.attrs}, dataset:{i18n:raw.attrs['data-i18n'],i18nAria:raw.attrs['data-i18n-aria'],i18nAlt:raw.attrs['data-i18n-alt']},
     textContent:raw.text, value:raw.attrs.id==='language'?'en':'', hidden:'hidden' in raw.attrs,
     content:raw.attrs.content, lang:raw.attrs.lang, focused:false,
     set innerHTML(value){throw Error('Unsafe HTML sink used');},
@@ -30,6 +30,7 @@ async function setup(url='https://example.test/portfolio/?ref=course#projects', 
   const byId=id=>pairs.find(x=>x.raw.attrs.id===id)?.node;
   const textNodes=pairs.filter(x=>'data-i18n' in x.raw.attrs).map(x=>x.node);
   const ariaNodes=pairs.filter(x=>'data-i18n-aria' in x.raw.attrs).map(x=>x.node);
+  const altNodes=pairs.filter(x=>'data-i18n-alt' in x.raw.attrs).map(x=>x.node);
   const windowListeners={}, documentListeners={}, requests=[];
   let timerId=0;
   const timers=new Map();
@@ -47,13 +48,13 @@ async function setup(url='https://example.test/portfolio/?ref=course#projects', 
   const htmlNode=pairs.find(x=>x.raw.tag==='html').node;
   const description=pairs.find(x=>x.raw.tag==='meta'&&x.raw.attrs.name==='description').node;
   const document={title:pairs.find(x=>x.raw.tag==='title').raw.text,documentElement:htmlNode,
-    querySelectorAll(selector){if(selector==='[data-i18n]')return textNodes;if(selector==='[data-i18n-aria]')return ariaNodes;throw Error('Unknown selector '+selector)},
+    querySelectorAll(selector){if(selector==='[data-i18n]')return textNodes;if(selector==='[data-i18n-aria]')return ariaNodes;if(selector==='[data-i18n-alt]')return altNodes;throw Error('Unknown selector '+selector)},
     querySelector(selector){if(selector.startsWith('#'))return byId(selector.slice(1));if(selector==='.menu-toggle')return pairs.find(x=>x.raw.attrs.class==='menu-toggle').node;if(selector==='meta[name="description"]')return description;throw Error('Unknown selector '+selector)},
     addEventListener(type,fn){documentListeners[type]=fn}};
-  const fetch=async resource=>{requests.push(resource);if(fetchOverride)return fetchOverride(resource);const lang=resource.match(/lang\/(kk|ru|en)\.json$/)?.[1];assert.ok(lang,'Only allowlisted local fetch');return {ok:true,json:async()=>structuredClone(dictionaries[lang])}};
+  const fetch=async resource=>{requests.push(resource);if(fetchOverride)return fetchOverride(resource);const lang=resource.split('?')[0].match(/lang\/(kk|ru|en)\.json$/)?.[1];assert.ok(lang,'Only allowlisted local fetch');return {ok:true,json:async()=>structuredClone(dictionaries[lang])}};
   vm.runInNewContext(source,{document,window,fetch,URL,Map,Set,Error,console,setTimeout:setTimeoutControlled,clearTimeout:clearTimeoutControlled},{filename:'actual-site-app.js'});
   await tick();
-  return {document,window,htmlNode,description,byId,textNodes,ariaNodes,requests,windowListeners,documentListeners,timers,clearedTimers,
+  return {document,window,htmlNode,description,byId,textNodes,ariaNodes,altNodes,requests,windowListeners,documentListeners,timers,clearedTimers,
     async fireTimer(id) {
       const timer=timers.get(id);
       assert.ok(timer,'Timer must be pending');
@@ -67,6 +68,7 @@ async function setup(url='https://example.test/portfolio/?ref=course#projects', 
       assert.equal(htmlNode.lang,lang);assert.equal(document.title,dictionaries[lang].metaTitle);assert.equal(description.content,dictionaries[lang].metaDescription);
       for(const n of textNodes)assert.equal(n.textContent,dictionaries[lang][n.dataset.i18n==='ready'?message:n.dataset.i18n]);
       for(const n of ariaNodes)assert.equal(n.attrs['aria-label'],dictionaries[lang][n.dataset.i18nAria]);
+      for(const n of altNodes)assert.equal(n.attrs.alt,dictionaries[lang][n.dataset.i18nAlt]);
       const state=new URL(window.location.href);assert.equal(state.searchParams.get('lang'),lang);assert.equal(state.pathname,'/portfolio/');assert.equal(state.hash,'#projects');assert.equal(state.searchParams.get('ref'),'course');assert.equal(byId('language').value,lang);assert.equal(byId('language-form').attrs['aria-busy'],'false');assert.equal(byId('language').attrs.disabled,undefined);
     }
   };

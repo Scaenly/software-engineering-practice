@@ -7,8 +7,8 @@
     <meta name="theme-color" content="#101310">
     <title>Yerassyl Arystanbek — Systems, football &amp; what comes next</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css">
-    <script src="app.js" defer></script>
+    <link rel="stylesheet" href="styles.css?v=photos-20261207">
+    <script src="app.js?v=photos-20261207" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -51,9 +51,9 @@
             <a class="text-link" href="#contact" data-i18n="getInTouch">Find me online</a>
           </div>
         </div>
-        <figure class="hero-art">
-          <img src="assets/pitch-drive.svg" alt="" width="600" height="640">
-          <figcaption data-i18n="artCaption">Systems. Movement. Direction.</figcaption>
+        <figure class="hero-art portrait-frame">
+          <img src="assets/photos/yerassyl-portrait.webp" alt="Yerassyl Arystanbek beside the Eiffel Tower at night" data-i18n-alt="portraitAlt" width="960" height="1280" fetchpriority="high" decoding="async">
+          <figcaption data-i18n="artCaption">A little more than coursework.</figcaption>
         </figure>
       </section>
       <section id="education" class="section wrap education-grid" aria-labelledby="education-title">
@@ -124,8 +124,14 @@
           <h2 id="beyond-title" data-i18n="beyondTitle">Different interests. One direction.</h2>
         </div>
         <div class="interests-grid">
-          <article class="football-card">
-            <div class="pitch-mark" aria-hidden="true"></div>
+          <article class="football-card photo-card">
+            <figure class="training-photo">
+              <div class="training-photo-window">
+                <img src="assets/photos/football-training.webp" alt="Yerassyl in a green bib during football training" data-i18n-alt="footballAlt" width="946" height="2048" loading="lazy" decoding="async">
+              </div>
+              <figcaption data-i18n="footballCaption">On the training ground.</figcaption>
+            </figure>
+            <div class="football-body">
             <h3 data-i18n="footballTitle">Football</h3>
             <p data-i18n="footballText">I previously trained at FC Kairat Academy and FC Mustang.</p>
             <div class="training-trail" aria-hidden="true">
@@ -133,11 +139,19 @@
               <span>FC Mustang</span>
             </div>
             <p class="small" data-i18n="footballNote">Football is one of my interests.</p>
+            </div>
           </article>
           <div class="interest-stack">
             <article>
               <h3 data-i18n="carsTitle">Cars</h3>
               <p data-i18n="carsText">Cars are one of my interests.</p>
+          <figure class="car-photo">
+            <img src="assets/photos/bmw-m3-g80.webp" alt="A black BMW M3 G80 viewed from the front" data-i18n-alt="carAlt" width="960" height="720" loading="lazy" decoding="async">
+            <figcaption>
+              <span data-i18n="carCaption">BMW M3 G80 — a reference for my goal.</span>
+              <span class="photo-credit"><span data-i18n="photoCredit">Photo:</span> <a href="https://commons.wikimedia.org/wiki/File:The_frontview_of_BMW_M3_Competition_M_xDrive_(G80).jpg" rel="noopener noreferrer">Tokumeigakarinoaoshima / Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener noreferrer">CC0 1.0</a></span>
+            </figcaption>
+          </figure>
             </article>
             <article>
               <h3 data-i18n="businessTitle">Business &amp; marketing</h3>
@@ -155,7 +169,7 @@
         <article class="goal-card">
           <p class="eyebrow" data-i18n="goalLabel">A personal aspiration</p>
           <h3 data-i18n="goalTitle">2023 BMW M3</h3>
-          <div class="road-line" aria-hidden="true"></div>
+
           <p data-i18n="goalText">Owning a 2023 BMW M3 is a future personal goal.</p>
         </article>
       </section>
@@ -179,7 +193,7 @@
     <footer class="wrap site-footer">
       <div>
         <p data-i18n="footer">Yerassyl Arystanbek · Personal learning portfolio</p>
-        <p class="small" data-i18n="sourceNote">Original artwork. AI-assisted website and course prototypes.</p>
+        <p class="small" data-i18n="sourceNote">Personal photographs. AI-assisted website and course prototypes.</p>
       </div>
       <a class="text-link" href="#home" data-i18n="backTop">Back to top</a>
     </footer>

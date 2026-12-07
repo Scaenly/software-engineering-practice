@@ -22,7 +22,7 @@
   "heroText": "An Information Systems student at KBTU, with interests in IT, football, cars and business. This is a look at my coursework, interests and what I want to build towards.",
   "viewProjects": "Explore the prototypes",
   "getInTouch": "Find me online",
-  "artCaption": "Systems. Movement. Direction.",
+  "artCaption": "A little more than coursework.",
   "educationEyebrow": "THE FOUNDATION",
   "educationTitle": "Learning through coursework.",
   "educationPlace": "KBTU",
@@ -60,8 +60,14 @@
   "privacyText": "The portfolio code collects no messages, uses no analytics and stores no persistent language preference. The selected language lives in the URL. Hosting and external profile services may process data under their own policies.",
   "backTop": "Back to top",
   "footer": "Yerassyl Arystanbek · Personal learning portfolio",
-  "sourceNote": "Original artwork. AI-assisted website and course prototypes.",
+  "sourceNote": "Personal photographs. AI-assisted website and course prototypes.",
   "loading": "Loading the selected language…",
   "smartSource": "Smart Campus source",
-  "stockSource": "Stock Check source"
+  "stockSource": "Stock Check source",
+  "portraitAlt": "Yerassyl Arystanbek beside the Eiffel Tower at night",
+  "footballAlt": "Yerassyl in a green bib during football training",
+  "carAlt": "A black BMW M3 G80 viewed from the front",
+  "footballCaption": "On the training ground.",
+  "carCaption": "BMW M3 G80 — a reference for my goal.",
+  "photoCredit": "Photo:"
 }

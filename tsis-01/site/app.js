@@ -4,6 +4,7 @@
   const supported = new Set(['kk', 'ru', 'en']);
   const textNodes = [...document.querySelectorAll('[data-i18n]')];
   const ariaNodes = [...document.querySelectorAll('[data-i18n-aria]')];
+  const altNodes = [...document.querySelectorAll('[data-i18n-alt]')];
   const form = document.querySelector('#language-form');
   const select = document.querySelector('#language');
   const status = document.querySelector('#language-status');
@@ -12,6 +13,7 @@
   const nav = document.querySelector('#main-nav');
   const english = Object.fromEntries(textNodes.map(node => [node.dataset.i18n, node.textContent]));
   ariaNodes.forEach(node => { english[node.dataset.i18nAria] = node.getAttribute('aria-label'); });
+  altNodes.forEach(node => { english[node.dataset.i18nAlt] = node.getAttribute('alt'); });
   Object.assign(english, {
     metaTitle: document.title,
     metaDescription: description.content,
@@ -59,6 +61,7 @@
   function render(dictionary, language, message) {
     textNodes.forEach(node => { node.textContent = dictionary[node.dataset.i18n]; });
     ariaNodes.forEach(node => { node.setAttribute('aria-label', dictionary[node.dataset.i18nAria]); });
+    altNodes.forEach(node => { node.setAttribute('alt', dictionary[node.dataset.i18nAlt]); });
     document.title = dictionary.metaTitle;
     description.content = dictionary.metaDescription;
     document.documentElement.lang = language;
@@ -75,7 +78,7 @@
     try {
       const dictionary = await Promise.race([
         (async () => {
-          const response = await fetch(`lang/${language}.json`);
+          const response = await fetch(`lang/${language}.json?v=photos-20261207`);
           if (!response.ok) throw new Error('Translation response unavailable');
           return response.json();
         })(),

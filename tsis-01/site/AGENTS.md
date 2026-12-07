@@ -8,7 +8,7 @@ From this directory: `python -m http.server 8000`. Open `http://localhost:8000/`
 
 # Conventions
 
-Semantic English HTML must remain useful without JavaScript. Keep style, controller and dictionaries separate. Match translation keys in all three JSON files. Insert translations using textContent, not innerHTML. Allowlist kk, ru and en. Keep English fallback, translated metadata, native labelled form, clear status messages, current path/hash and visible keyboard focus. Keep local assets and system fonts; no third-party runtime dependency, persistent storage, trackers, backend or fake contact submission. Respect reduced motion. Use original visual assets with documented provenance. Do not change assignment evidence or Git state unless specifically authorized.
+Semantic English HTML must remain useful without JavaScript. Keep style, controller and dictionaries separate. Match translation keys in all three JSON files. Insert translations using textContent, not innerHTML. Allowlist kk, ru and en. Keep English fallback, translated metadata, native labelled form, clear status messages, current path/hash and visible keyboard focus. Keep local assets and system fonts; no third-party runtime dependency, persistent storage, trackers, backend or fake contact submission. Respect reduced motion. Use original visual assets or user-approved/licensed photographs with documented provenance. The user has approved portrait and football-photo publication (including permission from the other players); the car photo is CC0, credited in PHOTO_CREDITS.md. Keep translated meaningful alt text and preserve the 300 KB resource budget. Do not change assignment evidence or Git state unless specifically authorized.
 
 # Acceptance criteria
 

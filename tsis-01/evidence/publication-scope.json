@@ -7,7 +7,8 @@
     "Approved public portfolio facts and handles from content-approval.json",
     "Seven actual coursework agent exchanges covering the required six phases",
     "Observed website tests and their limitations",
-    "Technical deployment and privacy-cleanup receipts"
+    "Technical deployment and privacy-cleanup receipts",
+    "User-requested portrait and permission-confirmed football photo; user-authorized open-licence BMW replacement with credit"
   ],
   "excluded": [
     "Private account billing or subscription details",
@@ -15,5 +16,5 @@
     "Student identifier, phone, home address, grades, identity documents",
     "Unrelated private conversations or browsing history"
   ],
-  "actual_change": "Only course-related recovery evidence, approved public URL and narrow disclosure are being updated; existing authorized raw AI exchanges stay unchanged."
+  "actual_change": "Add the three authorized photo assets, translated alternatives, visible car attribution and observed technical verification. Authorized raw academic AI exchanges remain unchanged."
 }
