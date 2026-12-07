@@ -383,7 +383,7 @@ These are assistant engineering judgements and implemented technical choices, pe
 | | |
 | --- | --- |
 | Public URL | https://yerassyl-portfolio.rf.gd/?lang=en |
-| Final commit | 697bc266f8620cad590d3822312d297d1a6d07fb — previous deployment source; superseded by the photo-update source commit recorded below after publication. |
+| Final commit | 75869ce8fad527c47760020b522eeab81bab1cf0 — photo-update source and public package manifest, observed deployed through the signed-in File Manager. Later documentation-only commits record this reference. |
 | Release tag | |
 | Launch date | 2026-12-07 — observed public deployment, not completed student reflection/quality approval. |
 | Hosting limitations | Original hostname remains unavailable. Extra free domain is working in current fresh-load checks and for the student; this is not a long-term uptime guarantee. Provider cookie protection blocks third-party iframe mobile QA. Uploads outside htdocs were refused; the supported htdocs upload path was used. No DNS, hosts, router or browser privacy protections changed. |
