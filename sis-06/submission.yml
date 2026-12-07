@@ -28,7 +28,7 @@ checker:
   pass: 22
   fail: 0
   error: 0
-  commit: f24547a
+  commit: 180010f
   known_fails: []
 review_findings:
   - "finding 1: code/app.js retained AVAILABLE after a request edit; Codex reproduced and fixed it; student check pending"
