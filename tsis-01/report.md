@@ -318,7 +318,7 @@ These two lines summarize the actual results in Exchange 3, not a fabricated con
 
 ### 7.4 Manual user test
 
-NOT RUN. No other-person feedback has been supplied. A proposed task is to find a prototype, change to Kazakh while staying in Projects, then locate Telegram. Record only the actual tester role, steps, observation and any correction after a real session. There is deliberately no completed tester row to satisfy the checker artificially.
+NOT RUN. The student explicitly confirmed on 2026-12-07 that no other-person test has been conducted because the site does not open. No other-person feedback has been supplied. A proposed task is to find a prototype, change to Kazakh while staying in Projects, then locate Telegram. Record only the actual tester role, steps, observation and any correction after a real session. There is deliberately no completed tester row to satisfy the checker artificially.
 
 ### 7.5 Security and dependability
 
@@ -398,7 +398,7 @@ Evidence: deployment-attempt.json, launch-browser-checks.json, launch-desktop.jp
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
-Updated from the actual final checker run in evidence/checker.txt. Student identifier is intentionally withheld from the public declaration, so declaration validator D3 remains FAIL; this follows the public-privacy boundary. An earlier public checkpoint contained it outside site/, prompting automatic push rejection. A sanitized local history candidate removes it; applying that rewrite remotely requires student approval. Historical validator outputs are explicitly privacy-redacted, current outputs are rerun; AI transcripts remain exact. No screenshot renaming, invented URL, fake tester or AI-written personal reflection is used to turn these green. See submission.yml known_fails.
+Updated from the actual final checker run in evidence/checker.txt. Student identifier is intentionally withheld from the public declaration, so declaration validator D3 remains FAIL; this follows the public-privacy boundary. An earlier public checkpoint contained it outside site/, prompting automatic push rejection. The student approved the cleanup on 2026-12-07. The remote branch history was replaced using an expected-head lease and fetched back for verification; no identifier was found in its seven checkpoint trees. CP1–CP3, all site files and raw AI transcripts remain unchanged. Older GitHub cached objects may remain accessible; a branch rewrite does not guarantee complete erasure. Historical validator outputs are explicitly privacy-redacted, current outputs are rerun; AI transcripts remain exact. No screenshot renaming, invented URL, fake tester or AI-written personal reflection is used to turn these green. See submission.yml known_fails.
 
 | Check | Why it stays |
 | --- | --- |

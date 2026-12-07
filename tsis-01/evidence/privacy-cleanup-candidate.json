@@ -1,5 +1,5 @@
 {
-  "status": "Local candidate verified; remote force-with-lease rewrite awaits user approval",
+  "status": "Applied to remote branch with explicit student approval and expected-head lease; fetched history verified",
   "rewritten_checkpoint_commits": 3,
   "first_three_checkpoints_preserved": true,
   "source_files_unchanged": [
@@ -67,5 +67,14 @@
     "ERROR": 0
   },
   "privacy_boundary": "Do not publish student identifier; deliberate D3 FAIL in public declaration",
-  "remaining_exposure": "Earlier public commit objects may remain accessible through GitHub caches even after a branch rewrite; complete erasure cannot be guaranteed by force-pushing."
+  "remaining_exposure": "Earlier public commit objects may remain accessible through GitHub caches even after a branch rewrite; complete erasure cannot be guaranteed by force-pushing.",
+  "verified_remote_head": "f4e4bb52dcfc456c954c1bad02ef45ad0d619096",
+  "verification": {
+    "checkpoint_trees_checked": 7,
+    "distinct_blobs_checked": 114,
+    "private_identifier_found": false,
+    "website_and_raw_AI_transcripts_unchanged": true,
+    "PR_open_and_unmerged": true
+  },
+  "authorization": "Student answered: Да, очистить историю ветки."
 }
