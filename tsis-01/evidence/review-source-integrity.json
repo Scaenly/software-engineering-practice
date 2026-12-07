@@ -1,0 +1,31 @@
+{
+  "before": {
+    "README.md": "18eeb29276509480a27c16e713471976861ad8d90a63f12b175bab3554833f73",
+    ".gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "AGENTS.md": "83d5fb7951e91d4b3c62f535ce0b2e74e018010d05299cd6025a69ab92867349",
+    "index.html": "c224b5d2a5c51e7706322338bd06ffcb8eae2f2fbb4d175f0de6c044c59a425e",
+    "app.js": "25ec2a2cc3b488931521be7d3a8758e4060c1191aba49cf2d012bbf01b7ce496",
+    "styles.css": "1377a63767c0c414453982dbc010d83d82e9328e97c27ffc83c006ca74bda390",
+    "lang/en.json": "631a678276231693c0e7fbfe1d4c50ee5e97f5bab1608710d1f89141705c5541",
+    "lang/ru.json": "7e13338a309e40c41f4a61fe7e2f575649fde0cbaec2e31033743f2007aa29e5",
+    "lang/kk.json": "fef9f2adf07f0320f85a119e8033705ad0d4e6355f32e5c647ec49c8b72f4da4",
+    "assets/pitch-drive.svg": "56132c5bc2bc2ddbbdb0a02ecd0fac3251b0151d2ffafa4df06645f406c426e5",
+    "assets/favicon.svg": "f35ef971110766510d99108d6bc416a7064bb4ed3fe38dd2c85cd69e1e34c120"
+  },
+  "after": {
+    "README.md": "18eeb29276509480a27c16e713471976861ad8d90a63f12b175bab3554833f73",
+    ".gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "AGENTS.md": "83d5fb7951e91d4b3c62f535ce0b2e74e018010d05299cd6025a69ab92867349",
+    "index.html": "c224b5d2a5c51e7706322338bd06ffcb8eae2f2fbb4d175f0de6c044c59a425e",
+    "app.js": "25ec2a2cc3b488931521be7d3a8758e4060c1191aba49cf2d012bbf01b7ce496",
+    "styles.css": "1377a63767c0c414453982dbc010d83d82e9328e97c27ffc83c006ca74bda390",
+    "lang/en.json": "631a678276231693c0e7fbfe1d4c50ee5e97f5bab1608710d1f89141705c5541",
+    "lang/ru.json": "7e13338a309e40c41f4a61fe7e2f575649fde0cbaec2e31033743f2007aa29e5",
+    "lang/kk.json": "fef9f2adf07f0320f85a119e8033705ad0d4e6355f32e5c647ec49c8b72f4da4",
+    "assets/pitch-drive.svg": "56132c5bc2bc2ddbbdb0a02ecd0fac3251b0151d2ffafa4df06645f406c426e5",
+    "assets/favicon.svg": "f35ef971110766510d99108d6bc416a7064bb4ed3fe38dd2c85cd69e1e34c120"
+  },
+  "unchanged": true,
+  "file_count": 11,
+  "scope": "SHA-256 receipts for all files under site/ before and after read-only review, 2026-12-07."
+}

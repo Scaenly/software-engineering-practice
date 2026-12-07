@@ -15,6 +15,7 @@
   Object.assign(english, {
     metaTitle: document.title,
     metaDescription: description.content,
+    loading: 'Loading the selected language…',
     applied: 'English applied. Your section has been preserved.',
     unsupported: 'Unsupported language. English is shown. Choose Kazakh, Russian or English.',
     unavailable: 'The translation could not be loaded. English and contact links remain available.'
@@ -22,6 +23,8 @@
   const keys = Object.keys(english);
   const dictionaries = new Map([['en', english]]);
   let request = 0;
+  // One 8-second deadline covers both the HTTP response and JSON decoding.
+  const translationTimeoutMs = 8000;
 
   function setMenu(open) {
     nav.classList.toggle('is-open', open);
@@ -41,6 +44,18 @@
     }
   });
 
+  function isCompleteDictionary(dictionary) {
+    return Boolean(dictionary && typeof dictionary === 'object'
+      && keys.every(key => typeof dictionary[key] === 'string'));
+  }
+
+  function urlWithLanguage(language) {
+    // Keep the deployment path, other query parameters and current section hash.
+    const url = new URL(window.location.href);
+    url.searchParams.set('lang', language);
+    return url;
+  }
+
   function render(dictionary, language, message) {
     textNodes.forEach(node => { node.textContent = dictionary[node.dataset.i18n]; });
     ariaNodes.forEach(node => { node.setAttribute('aria-label', dictionary[node.dataset.i18nAria]); });
@@ -49,27 +64,45 @@
     document.documentElement.lang = language;
     select.value = language;
     status.textContent = dictionary[message];
-    // URL state only: keep the deployment path, other query parameters and section hash.
-    const url = new URL(window.location.href);
-    url.searchParams.set('lang', language);
-    window.history.replaceState(null, '', url);
+    window.history.replaceState(null, '', urlWithLanguage(language));
+  }
+
+  async function loadDictionary(language) {
+    let timeout;
+    const deadline = new Promise((resolve, reject) => {
+      timeout = setTimeout(() => reject(new Error('Translation timed out')), translationTimeoutMs);
+    });
+    try {
+      const dictionary = await Promise.race([
+        (async () => {
+          const response = await fetch(`lang/${language}.json`);
+          if (!response.ok) throw new Error('Translation response unavailable');
+          return response.json();
+        })(),
+        deadline
+      ]);
+      if (!isCompleteDictionary(dictionary)) throw new Error('Incomplete translation');
+      return dictionary;
+    } finally {
+      // Also clear the deadline after rejection, invalid JSON or a stale request.
+      clearTimeout(timeout);
+    }
   }
 
   async function applyLanguage(language, announce = true) {
     const currentRequest = ++request;
     if (!supported.has(language)) {
       render(english, 'en', 'unsupported');
+      form.setAttribute('aria-busy', 'false');
       return;
     }
     try {
       let dictionary = dictionaries.get(language);
       if (!dictionary) {
-        const response = await fetch(`lang/${language}.json`);
-        if (!response.ok) throw new Error('Translation response unavailable');
-        dictionary = await response.json();
-        if (!dictionary || typeof dictionary !== 'object' || keys.some(key => typeof dictionary[key] !== 'string')) {
-          throw new Error('Incomplete translation');
-        }
+        const displayedDictionary = dictionaries.get(document.documentElement.lang) || english;
+        status.textContent = displayedDictionary.loading;
+        form.setAttribute('aria-busy', 'true');
+        dictionary = await loadDictionary(language);
         dictionaries.set(language, dictionary);
       }
       if (currentRequest !== request) return;
@@ -77,6 +110,8 @@
     } catch {
       if (currentRequest !== request) return;
       render(english, 'en', 'unavailable');
+    } finally {
+      if (currentRequest === request) form.setAttribute('aria-busy', 'false');
     }
   }
 

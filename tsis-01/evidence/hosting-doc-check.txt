@@ -1,0 +1,11 @@
+Focused hosting documentation check; executed 2026-12-07.
+PASS: Outdated request-certificate instruction removed
+PASS: Automatic system-wide SSL documented
+PASS: Unsupported custom free-subdomain certificates documented
+PASS: Direct non-www host and excluded sub-subdomains documented
+PASS: HTTPS forcing distinguished from certificate availability
+PASS: Actual HTTPS/certificate verification retained
+PASS: Official source and review date included
+PASS: All other site files unchanged
+SUMMARY: 8 PASS, 0 FAIL
+Scope: checks documentation wording and byte hashes only; no account creation, upload, SSL handshake, redirect or public deployment check.

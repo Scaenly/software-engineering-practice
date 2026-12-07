@@ -1,0 +1,29 @@
+[
+  {
+    "case": "RU switch",
+    "description": "Ерасыл Арыстанбек, студент КБТУ по направлению «Информационные системы». Учебные прототипы с помощью ИИ, футбол, автомобили и планы.",
+    "lang": "ru",
+    "overflow": false,
+    "status": "Русский язык применён. Текущий раздел сохранён.",
+    "title": "Ерасыл Арыстанбек — ИТ, футбол и планы на будущее",
+    "url": "http://127.0.0.1:4173/?lang=ru#projects"
+  },
+  {
+    "case": "EN switch",
+    "lang": "en",
+    "status": "English applied. Your section has been preserved.",
+    "title": "Yerassyl Arystanbek — Systems, football & what comes next",
+    "url": "http://127.0.0.1:4173/?lang=en#projects"
+  },
+  {
+    "case": "unsupported language fallback",
+    "contacts": [
+      "https://github.com/Scaenly",
+      "https://t.me/scaenly",
+      "https://www.instagram.com/scaev.n/"
+    ],
+    "lang": "en",
+    "status": "Unsupported language. English is shown. Choose Kazakh, Russian or English.",
+    "url": "http://127.0.0.1:4173/?lang=en#projects"
+  }
+]

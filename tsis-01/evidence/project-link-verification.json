@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-07",
+  "method": "GitHub connector fetched actual files and verified app directory; no external social-account availability claim",
+  "verified": [
+    {
+      "project": "Smart Campus",
+      "fetched_file": "week-08/app/src/App.tsx",
+      "ref": "week-08",
+      "evidence": "Fetched source contains Smart Campus; package.json also retrieved",
+      "url": "https://github.com/Scaenly/software-engineering-practice/tree/week-08/week-08/app"
+    },
+    {
+      "project": "Stock Check",
+      "fetched_file": "sis-06/code/README.md",
+      "ref": "sis-06",
+      "blob": "2d1cf877759b4ed09c1f53c37e156823063dda21",
+      "url": "https://github.com/Scaenly/software-engineering-practice/tree/sis-06/sis-06/code"
+    }
+  ]
+}

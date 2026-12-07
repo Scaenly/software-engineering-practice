@@ -1,0 +1,17 @@
+[
+  {
+    "path": "README.md",
+    "matches_supplied_zip": true,
+    "sha256": "fa54e36966be521eae645f224cf83160630d3e60315e044ce9fa62e5835cd54f"
+  },
+  {
+    "path": "tests/check_tsis.py",
+    "matches_supplied_zip": true,
+    "sha256": "2746d6060549400d6ba71dea0269e224d4ef8c54984fdfaeca9234d8d97a2f03"
+  },
+  {
+    "path": "tests/validate_submission.py",
+    "matches_supplied_zip": true,
+    "sha256": "f61f23e6b73f71282fa5142d5f71f4dae4108065e87ecdc5917a662c3442ec01"
+  }
+]

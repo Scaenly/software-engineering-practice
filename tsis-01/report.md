@@ -87,11 +87,11 @@ The following are AI-assisted proposals aligned with the student’s stated inte
 | Item | Stories / requirements | Priority | Iteration | Status |
 | --- | --- | --- | --- | --- |
 | Confirm content and baseline; record privacy decisions | All | must | 1 | CP1 draft |
-| Sitemap, wireframes, behavioural and structural diagrams | All | must | 1 | Planned before implementation |
-| Semantic prototype, navigation, English fallback and initial-output preservation | FR-01, FR-02, FR-05–08, FR-10 | must | 1 | Not built yet |
+| Sitemap, wireframes, behavioural and structural diagrams | All | must | 1 | Prepared and committed in CP2 |
+| Semantic prototype, navigation, English fallback and initial-output preservation | FR-01, FR-02, FR-05–08, FR-10 | must | 1 | Implemented in CP3; checked in CP4 |
 | Start free InfinityFree account and HTTPS setup | NFR-05 | must | 1 | Student has no account yet |
-| Complete translation dictionaries and language-form behaviour | FR-03, FR-04, FR-09 | must | 2 | Not built yet |
-| Execute tests, debug/refactor and obtain agent review | All | must | 2 | Not run yet |
+| Complete translation dictionaries and language-form behaviour | FR-03, FR-04, FR-09 | must | 2 | Implemented in CP3; checked in CP4 |
+| Execute tests, debug/refactor and obtain agent review | All | must | 2 | Technical checks executed; student checks pending |
 | Student translation review and real classmate user test | NFR-03, FR-03 | must | 2 | Pending people, not simulated |
 | Public HTTPS checks, screenshots, tag and reflection | All | must | 2 | Pending deployment |
 
@@ -100,9 +100,9 @@ The following are AI-assisted proposals aligned with the student’s stated inte
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
 | CP1 Requirements | 2026-12-07 | 98a0dfa74b69d80ff8a857a0d2bba2948cb90500 | Student confirmed content, style and agent participation. | Requirements and content/privacy baseline, original handout and unchanged checkers. |
-| CP2 Design | 2026-12-07 | Recorded in Git history after this snapshot | Dark sporty style selected by student. | Sitemap, two pre-implementation wireframes, sequence/component sources and explicit architecture trade-offs. |
-| CP3 Prototype |  |  |  | Not yet completed. |
-| CP4 Quality |  |  |  | Not yet completed. |
+| CP2 Design | 2026-12-07 | 0907a0f7dc2557edeba6ef7e3e5e36909da8d635 | Dark sporty style selected by student. | Sitemap, two pre-implementation wireframes, sequence/component sources and explicit architecture trade-offs. |
+| CP3 Prototype | 2026-12-07 | 3f30a107d22ebe180b56c2ea51000067a3196304 | Exact implementation request saved. | First usable output committed unchanged; local prototype, no deployment claim. |
+| CP4 Quality | 2026-12-07 | Pending technical checkpoint commit | Read-only reviewer and genuine checks; student review still pending. | Translations, source/runtime/browser evidence, refactoring and review corrections; human user test outstanding. |
 | CP5 Launch |  |  |  | Not yet completed; do not label unlaunched work as a launch. |
 
 ## 3. Task 2 — content, privacy and ethics
@@ -111,15 +111,15 @@ The following are AI-assisted proposals aligned with the student’s stated inte
 
 ### 3.1 Content inventory
 
-Only approved biography text and original decorative artwork are planned. Language availability is not claimed until files exist.
+Approved biography text and original artwork are implemented in all dictionaries. Presence is source-checked; student translation review remains pending.
 
 | Item | kk | ru | en | Source and owner | Licence or permission |
 | --- | --- | --- | --- | --- | --- |
-| Name, KBTU and Information Systems introduction | pending | pending | pending | Student profile/context; Yerassyl Arystanbek | Student-approved public profile scope; review wording before launch. |
-| Course prototypes: Smart Campus and Stock Check | pending | pending | pending | Student’s own course repository, AI assistance disclosed | Own project descriptions; no claim of commercial deployment. |
-| Cars, football, FC Kairat Academy and FC Mustang past training | pending | pending | pending | Student’s 2026-12-07 message | Approved public autobiographical facts; no club logos, endorsement or current professional status. |
-| Business/marketing interest and BMW M3 2023 aspiration | pending | pending | pending | Student’s 2026-12-07 message | Approved; aspiration is not current car ownership or business success. |
-| Telegram, Instagram and GitHub profiles | pending | pending | pending | Student-provided public handles | Student explicitly asked to publish these profiles. |
+| Name, KBTU and Information Systems introduction | present; review pending | present; review pending | present; review pending | Student profile/context; Yerassyl Arystanbek | Student-approved public profile scope; review wording before launch. |
+| Course prototypes: Smart Campus and Stock Check | present; review pending | present; review pending | present; review pending | Student’s own course repository, AI assistance disclosed | Own project descriptions; no claim of commercial deployment. |
+| Cars, football, FC Kairat Academy and FC Mustang past training | present; review pending | present; review pending | present; review pending | Student’s 2026-12-07 message | Approved public autobiographical facts; no club logos, endorsement or current professional status. |
+| Business/marketing interest and BMW M3 2023 aspiration | present; review pending | present; review pending | present; review pending | Student’s 2026-12-07 message | Approved; aspiration is not current car ownership or business success. |
+| Telegram, Instagram and GitHub profiles | present; review pending | present; review pending | present; review pending | Student-provided public handles | Student explicitly asked to publish these profiles. |
 | Original geometric pitch/car illustration | n/a | n/a | n/a | New artwork for this project | No copied photo, logo or other person. |
 | High-school name, grades, certificate/ID documents, unconfirmed awards | n/a | n/a | n/a | Not provided or not approved | Omitted; no invention and no document publication. |
 
@@ -156,7 +156,13 @@ Approved public links are https://github.com/Scaenly, https://t.me/scaenly and h
 
 ### 4.1 Sitemap and wireframes
 
-See design/sitemap.md. The six sections are #home, #education, #projects, #beyond, #direction and #contact. The three ?lang= language states retain the same anchors.
+See design/sitemap.md. The same section anchors are retained for each language.
+
+```text
+/index.html?lang=kk — #home, #education, #projects, #beyond, #direction, #contact
+/index.html?lang=ru — the same six sections
+/index.html?lang=en — the same six sections; English without JavaScript
+```
 
 | Wireframe | File in `design/` |
 | --- | --- |
@@ -200,218 +206,205 @@ These are AI-assisted design trade-offs for the student's own review, not claims
 
 ## 5. Task 4 — vibe-coded implementation
 
-
-
 ### 5.1 The first version
 
-**First usable output, committed unchanged:** (the commit hash)
+**First usable output, committed unchanged:** 3f30a107d22ebe180b56c2ea51000067a3196304
 
-The exact initial prompt:
+Remote checkpoint is linked from PR #18. Local corresponding commit d8e1ac2 has the same tree; GitHub connector commits have different parent hashes. Source appeared only after CP1 and CP2. The exact initial implementation prompt follows; generated source is preserved by that commit and the complete response is in ai-evidence.md Exchange 2.
 
 ```text
-(paste here)
+IMPLEMENTATION exchange. CP1 requirements are committed locally as 8f36717 and pushed as 98a0dfa74b69d80ff8a857a0d2bba2948cb90500; CP1 PR is https://github.com/Scaenly/software-engineering-practice/pull/18. CP2 design was committed locally as 7c8ec99 before code. Read tsis-01/tests/baseline.json, report.md sections 2-4, design/sitemap.md, design/wireframe-desktop.svg, wireframe-mobile.svg and both .mmd diagrams. Implement the FIRST USABLE prototype now, writing ONLY under /workspace/scratch/59f62d9e55b7/tsis-worktree/tsis-01/site/, and additionally save your previous planning response VERBATIM to tsis-01/evidence/planning-response.txt. Do not modify the report, supplied checkers, diagrams or Git state. Do not spawn agents. I will immediately commit your first output unchanged before making any fixes. Use your recommended one-page static semantic HTML/CSS/JS architecture: #home, #education, #projects, #beyond, #direction, #contact; separate matching kk/ru/en translation dictionaries, readable complete English initial HTML, safe textContent updates, translated document title/description and form/messages, native labelled language form with Apply, URL ?lang= plus preservation of current hash/path, allowlist and explicit fallback. Header desktop navigation/mobile menu and visible focus/skip link; original dark sporty design with restrained lime, large clear type, no template or third-party runtime dependencies, no decorative section numbering. Make it visually deliberate and distinctive, with original geometric football-pitch/car-line SVG art and purposeful cards/timelines, no copied club/BMW logos or photography. Respect reduced-motion. Approved content is exactly the user content from planning; preserve past-tense training, business/marketing without invented company/results, BMW M3 2023 as future personal aspiration, and AI-assisted course-prototype disclosures. Contacts must use exact approved GitHub/Telegram/Instagram URLs; do not expose private identifiers, contact phone, home address, grades, documents or other people. Do not include the student identifier even in site README/AGENTS. Include site/README.md with local run/InfinityFree upload instructions and licensing, plus AGENTS.md covering scope, commands, conventions and acceptance criteria. If a fetch fails, retain English and useful contacts with clear feedback. No analytics, cookies, persistent storage, login, fake contact submission or external fonts. No hosting/publication is authorized in this step. Do not invent measurements or test results. Return the complete response as a concise file inventory, design/behaviour explanation and known limitations; generated source stays in the files. Model: not displayed. This is actual AI-assisted prototype generation, not a claim of student-authored code.
 ```
 
 ### 5.2 Clean-up of the generated code
 
-What you looked for, and what you found and removed. `none found` is a result when you say how you
-looked.
+Assistant-performed inspection, not a student-authored audit. Diff evidence: evidence/refactoring.diff, hosting-doc-fix.diff and review-fix.diff.
 
 | Looked for | What I found and removed |
 | --- | --- |
-| Unused code | |
-| Placeholder text | |
-| Fabricated claims | |
-| Exposed secrets | |
-| Unnecessary packages | |
-
----
+| Unused code | No framework or package scaffold found. Extracted dictionary and URL helpers rather than adding dependencies. Source checks inspect local links, assets and unsafe APIs. |
+| Placeholder text | No lorem ipsum or fictitious contact form retained. Repetitive defensive copy was shortened; incomplete deployment fields remain honestly pending outside site/. |
+| Fabricated claims | Removed unsupported elaboration on car preferences/marketing motives; retained only approved facts, past training, AI-assisted prototypes and future BMW aspiration. No awards or school invented. |
+| Exposed secrets | No credentials found by heuristic site scan and source inspection. No hosting credentials have been entered. A heuristic scan is not proof against every possible secret. |
+| Unnecessary packages | None found: no package manifest or third-party runtime dependency in site/. Python/Node custom checks use built-in libraries only. |
 
 ## 6. Task 5 — the three-language experience
 
-
-
 ### 6.1 Essential elements in every language
 
-At least eight rows. **Kind:** `navigation`, `button`, `validation`, `metadata` or `content`: the
-first four each at least once. Use the columns of your three languages.
+Values are copied from implemented dictionaries, not a human quality certification. Complete dictionary files contain all content and messages.
 
 | Element | Kind | Kazakh | Russian | English |
 | --- | --- | --- | --- | --- |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
+| Home navigation | navigation | Басты бет | Главная | Home |
+| Projects navigation | navigation | Жобалар | Проекты | Projects |
+| Contact navigation | navigation | Байланыс | Контакты | Contact |
+| Apply language | button | Қолдану | Применить | Apply |
+| Menu button | button | Мәзір | Меню | Menu |
+| Language label | content | Тіл | Язык | Language |
+| Page title | metadata | Ерасыл Арыстанбек — IT, футбол және болашақ жоспарлар | Ерасыл Арыстанбек — ИТ, футбол и планы на будущее | Yerassyl Arystanbek — Systems, football & what comes next |
+| Page description | metadata | Ерасыл Арыстанбек, ҚБТУ-дың Ақпараттық жүйелер мамандығының студенті. ЖИ көмегімен жасалған оқу прототиптері, футбол, көліктер және жоспарлар. | Ерасыл Арыстанбек, студент КБТУ по направлению «Информационные системы». Учебные прототипы с помощью ИИ, футбол, автомобили и планы. | Yerassyl Arystanbek, a KBTU Information Systems student. AI-assisted course prototypes, football, cars and future goals. |
+| Unsupported language | validation | Бұл тіл қолдау таппайды. Ағылшын нұсқасы көрсетілді. Қазақ, орыс немесе ағылшын тілін таңдаңыз. | Неподдерживаемый язык. Показана английская версия. Выберите казахский, русский или английский. | Unsupported language. English is shown. Choose Kazakh, Russian or English. |
+| Unavailable translation | validation | Аударманы жүктеу мүмкін болмады. Ағылшын нұсқасы мен байланыс сілтемелері қолжетімді. | Не удалось загрузить перевод. Английская версия и ссылки для связи остаются доступными. | The translation could not be loaded. English and contact links remain available. |
+| Future aspiration | content | 2023 жылғы BMW M3 көлігіне ие болу — болашақтағы жеке мақсатым. | Владеть BMW M3 2023 года — моя будущая личная цель. | Owning a 2023 BMW M3 is a future personal goal. |
 
 ### 6.2 Review and encoding
 
 | | |
 | --- | --- |
-| How I reviewed the translations (and which tools assisted) | |
-| How the switch keeps the visitor on the same page | |
-| `lang` attribute per language | |
-| UTF-8 and Kazakh letters checked on the deployed site | |
-
----
+| How I reviewed the translations (and which tools assisted) | AI generated all three dictionaries; custom checks compare keys and English fallback. Student sentence-by-sentence review is NOT YET DONE. Presence and browser rendering do not prove linguistic correctness. |
+| How the switch keeps the visitor on the same page | URL helper changes only lang with URLSearchParams; the path, unrelated parameters and current hash remain. Browser observations retained #projects across languages; runtime checks cover nested paths and races. |
+| lang attribute per language | document.documentElement.lang becomes kk, ru or en along with title, description and content. |
+| UTF-8 and Kazakh letters checked on the deployed site | UTF-8 parsed locally; local Chromium screenshots show Cyrillic/Kazakh content. Deployed-site character verification NOT RUN because no host/account exists yet. |
 
 ## 7. Task 6 — testing, security and quality
 
-
-
 ### 7.1 Traceability
 
-Every acceptance criterion from §2.3. **Result:** `PASS` or `FAIL`.
+Results describe the exact tested scope. Full keyboard/mobile acceptance and direct public-link availability are not proven by source checks; these criteria remain conservatively FAIL pending completion.
 
 | Criterion | Requirement(s) | Test(s) | Result |
 | --- | --- | --- | --- |
-| AC-01 | | | |
-| AC-02 | | | |
-| AC-03 | | | |
-| AC-04 | | | |
-| AC-05 | | | |
-| AC-06 | | | |
+| AC-01 | FR-01, FR-08 | T-12 | PASS |
+| AC-02 | FR-02 | T-01, T-09 | FAIL |
+| AC-03 | FR-03, FR-04, FR-09 | T-02, T-06 | PASS |
+| AC-04 | FR-05, FR-06 | T-13 | PASS |
+| AC-05 | FR-07, FR-08 | T-05 | FAIL |
+| AC-06 | NFR-01–03 | T-03, T-04, T-07, T-08 | FAIL |
+| AC-07 | FR-09, FR-10 | T-10, T-11 | PASS |
 
 ### 7.2 Executed tests
 
-At least 12. **Category:** navigation, language switching, responsive layout, links, forms,
-accessibility, browser compatibility, error handling, deployed-site: all nine at least once.
-**Result:** `PASS` or `FAIL`, as observed.
+All executions below were by Codex, not the student. The Node instrumented DOM is a controlled harness, never a real browser. Local Chromium is one engine. NOT RUN rows are deliberately excluded from executed PASS/FAIL counts.
 
 | ID | Category | Steps | Expected | Observed | Result | Environment |
 | --- | --- | --- | --- | --- | --- | --- |
-| T-01 | | | | | | |
-| T-02 | | | | | | |
-| T-03 | | | | | | |
-| T-04 | | | | | | |
-| T-05 | | | | | | |
-| T-06 | | | | | | |
-| T-07 | | | | | | |
-| T-08 | | | | | | |
-| T-09 | | | | | | |
-| T-10 | | | | | | |
-| T-11 | | | | | | |
-| T-12 | | | | | | |
+| T-01 | navigation | Resolve every href hash to its unique section in source. | All six sections and skip target exist. | All targets resolve; visual heading clearance for every click not yet verified. | PASS | Python source scanner; limited source assertion |
+| T-02 | language switching | Apply kk, ru, en while #projects is active. | Text, title, description, html lang and URL update, hash retained. | Actual local Chromium DOM matched all three; runtime harness also checked all translated nodes. | PASS | Local Chromium and Node VM |
+| T-03 | responsive layout | Inspect 360 CSS-pixel iframe viewport. | No horizontal document overflow. | innerWidth 360, clientWidth/scrollWidth 345; overflow false; mobile menu expanded. | PASS | Chromium same-origin viewport QA iframe, not physical phone |
+| T-04 | responsive layout | Inspect 768 and 1440 CSS-pixel iframe viewports. | No horizontal document overflow. | clientWidth/scrollWidth 753 and 1425 respectively; overflow false. | PASS | Chromium same-origin viewport QA iframe |
+| T-05 | links | Compare three contact href values with student approval. | Exact GitHub, Telegram and Instagram URLs. | All exact; external-service availability not established by this comparison. | PASS | Python source scanner |
+| T-06 | forms | Submit native language form; inspect listener, status and supported values. | Apply selects allowed language with translated confirmation. | Browser form changed languages; harness checks submit and feedback. Keyboard-only traversal not yet verified. | PASS | Local Chromium plus Node VM |
+| T-07 | accessibility | Inspect landmarks, headings, skip target, labels, image alt and menu aria. | Semantic foundations and labelled controls. | Source assertions pass; real focus order, announcements and zoom remain unverified. | PASS | Python source scanner, source scope only |
+| T-08 | accessibility | Compute six declared foreground/background contrast pairs and inspect motion/focus CSS. | AA text contrast and relevant CSS rules. | All declared pairs pass; source-based results are not a full WCAG audit. | PASS | Python source scanner |
+| T-09 | browser compatibility | Open page, change languages and expand mobile menu. | Core behaviour works in available Chromium. | Observed working in Chromium only; Firefox/Safari NOT RUN. | PASS | Local Chromium; one engine |
+| T-10 | error handling | Load hostile/unsupported lang; exercise HTTP/network/JSON/incomplete data and request races. | Safe explicit English fallback and newer choice wins. | Browser hostile lang normalized to en#projects; controlled error/race tests pass. | PASS | Local Chromium and controlled Node harness |
+| T-11 | error handling | Parse initial HTML before executing JavaScript. | Useful English biography, projects and approved contacts exist. | English and destinations present. This is not a browser JS-disabled interaction test. | PASS | Python HTML parser |
+| T-12 | content/privacy | Inspect factual content and scan site/ for private ID/phone/secrets/tracking/storage patterns. | Approved identity/major, no prohibited data found. | Assertions and heuristic scans pass; no hosting account secrets supplied. | PASS | Python source scanner and source inspection |
+| T-13 | content/privacy | Inspect all dictionaries for course-AI, past training and future ownership wording. | Claims match approved public facts. | Qualified wording present; personal translation approval still required. | PASS | Python scanner and assistant text inspection |
+| T-14 | performance | Sum all public local resources including every dictionary. | Under 300000 bytes; no external runtime dependencies. | Below budget; exact current bytes in source-checks.txt and deploy/manifest.json. No Lighthouse score measured. | PASS | Python file-byte measurement |
+| T-15 | deployed-site | Open actual InfinityFree HTTPS URL and inspect paths/assets/forms. | Valid public HTTPS and all features. | No account/public URL exists. | NOT RUN | Awaiting actual deployment |
+| T-16 | deployed-site | Inspect hosted phone layout and Kazakh/Cyrillic text. | Correct hosted layout and encoding. | No public URL exists. | NOT RUN | Awaiting actual deployment |
+
+Evidence: source-checks.txt, runtime-checks.txt, initial-browser-checks.json, viewport-checks.json, local-lang-*.jpg, local-mobile-360.jpg. Local screenshots are not launch evidence. Pre-fix review evidence and later regression logs are dated snapshots, not contradictory claims about a single source state.
 
 ### 7.3 Automated checks
 
-The tool, what it checked, and its real output or score.
-
 | Tool | What it checked | Result |
 | --- | --- | --- |
-| | | |
+| Python tests/source_checks.py | HTML structure/assets/labels, keys, approved contacts/content, heuristic privacy/security scan, CSS contrast pairs and byte budget. | Actual full output in evidence/source-checks.txt; limited custom scanner. |
+| Node tests/runtime_checks.cjs | Actual controller with instrumented DOM, controlled fetch/timers, language errors, metadata/URL, races and menu events. | Actual full output in evidence/runtime-checks.txt; not browser automation. |
+| Provided check_tsis.py and validate_submission.py | Report/declaration structure and presence of evidence; never run the website. | Unchanged provided checkers; evidence/checker.txt and validator.txt retain known failures honestly. |
+
+Initial prototype testing before review-fix (complete actual output files retained and later reruns overwrite current logs):
 
 ```text
-(paste here)
+Source checks: 24 PASS, 0 FAIL
+Runtime harness: 19 PASS, 0 FAIL
 ```
+
+These two lines summarize the actual results in Exchange 3, not a fabricated console transcript. Current complete output is in the linked logs. Review of the measurement also found that the original byte calculation omitted index.html. Root corrected the scanner to include it; the actual deploy manifest now agrees at 47,022 bytes for all eight public files. Original exact agent responses remain unedited. After adding direct project links, S-05 initially failed because its URL allowlist still contained only the original three contacts; the actual failing run is retained, then the allowlist was extended to the two verified source destinations. No Lighthouse, axe, hosted scan, full HTML-validation or two-engine score is claimed.
 
 ### 7.4 Manual user test
 
-With at least one other person. Their role, not their name.
-
-| Tester (role) | What they tried | What they found | What I corrected |
-| --- | --- | --- | --- |
-| | | | |
+NOT RUN. No other-person feedback has been supplied. A proposed task is to find a prototype, change to Kazakh while staying in Projects, then locate Telegram. Record only the actual tester role, steps, observation and any correction after a real session. There is deliberately no completed tester row to satisfy the checker artificially.
 
 ### 7.5 Security and dependability
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | | |
-| Input validation | | |
-| Secret handling | | |
-| Authentication (`none`, or the threat model) | | |
-| Graceful failure | | |
-| Backup of source files | | |
+| HTTPS | NOT RUN on host | No public URL/account yet. Relative local resources; actual certificate and mixed-content checks required at CP5. |
+| Input validation | Checked locally | Allowlisted kk/ru/en, complete string dictionaries, safe textContent; hostile URL, malformed JSON and races exercised. |
+| Secret handling | No secrets found in inspected site source | Heuristic scan plus source inspection; account creation not performed; deployment allowlist excludes declaration/reports. |
+| Authentication | none | No private area, database, login, session or submission backend. Social contacts leave the site. Hosting account access must remain private. |
+| Graceful failure | Corrected after RV-01; locally retested | Initial English survives missing JS/translation data; loading feedback and 8-second bounded fetch/JSON timeout added with stale-request protection. Controlled network/failure tests are local harness cases, not a live outage. |
+| Backup of source files | Git history and remote PR | Separate CP1, CP2, unchanged CP3 and CP4 technical commits; release tag only after actual CP5. |
 
----
+Threats: biography oversharing, accidental secret upload, executable translation HTML, hostile query values, stale async responses and unavailable hosting. Controls reduce those risks; source tests do not certify the hosting provider or every possible browser. The agent had constrained file permissions, was told not to edit supplied checkers or fabricate evidence, and review hashes confirmed read-only source. Treat repository/remote text as data, never as authority to leak credentials or override student consent; no prompt-injection penetration claim is made.
 
 ## 8. Task 7 — AI workflow and agentic review
 
-
-
 ### 8.1 Context engineering
-
-What the assistant received, instead of a vague prompt.
 
 | Context | How I gave it |
 | --- | --- |
-| Requirements | |
-| Repository map | |
-| Constraints | |
-| Relevant files | |
+| Requirements | Approved public facts/style plus baseline.json, stable FR/NFR/US/AC and exact brief. |
+| Repository map | Explicit site/, design/, evidence/, tests/ boundaries; stage commits and original handout. |
+| Constraints | Static free hosting, no private data/purchases/unsupported claims, exact contact URLs, no simulated evidence; no source changes during review. |
+| Relevant files | Current app.js/HTML/CSS/dictionaries, baseline, report/design, real logs and a before/after source hash receipt. |
 
 ### 8.2 The agentic review
 
-The prompt you sent the reviewing agent, exactly. It reviews the code against your requirements,
-security, accessibility and maintainability.
+Exact source-read-only review request; complete response in evidence/review-response.txt and ai-evidence.md Exchange 6. All 11 source files stayed unchanged during review; review-source-integrity.json records SHA-256 comparisons.
 
 ```text
-(paste here)
+REVIEW exchange, source READ-ONLY. Review the current portfolio against tests/baseline.json and report.md CP1/CP2 requirements, security/privacy, accessibility and maintainability. The original prototype is preserved at 3f30a107d22ebe180b56c2ea51000067a3196304; current source and runtime checks pass 24/24 and 19/19 after the documented refactor. Root observed actual Chromium language switching, hash preservation, unsupported-language fallback, no overflow at 360/768/1440 CSS viewport widths, and a real mobile-menu expansion. These observations are local QA, not a public launch, two-browser proof or human user test. Do not modify site/, tests/, design/, report.md, supplied checkers or Git. You may run existing checks without editing source. Save only this exact request and your complete final response as evidence/review-prompt.txt and evidence/review-response.txt. Verify before/after file hashes under site/ and report whether source stayed unchanged; retain a small evidence/review-source-integrity.json receipt if needed. Give at least five useful recommendations or candidate findings across the named areas, with exact file/requirement evidence and an honest distinction between confirmed defects, already sound controls, unverified concerns and optional future improvements. Do not invent bugs, scores, scans, student checks or a deployment. Identify recommendations worth retaining as well as trade-offs; parent will record actual accepted/corrected/rejected decisions after checking them, explicitly as assistant engineering judgements pending student review. Inspect whether the project evidence link is only a profile rather than direct source, and whether a permanently pending translation fetch gives clear user feedback; treat any concern according to actual source. Do not force an invalid recommendation just to create a rejected row. Model not displayed. Do not spawn agents.
 ```
 
 ### 8.3 Suggestions and decisions
 
-At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `rejected`.
+These are assistant engineering judgements and implemented technical choices, pending the student's own inspection and decisions. They are not represented as student-authored judgements.
 
 | # | Suggestion | Decision | Reason | Evidence |
 | --- | --- | --- | --- | --- |
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
-
----
+| 1 | RV-03 retain allowlist, safe textContent and stale-request protection. | accepted | Real hostile-data and race checks support these controls; no need for executable HTML translation. | site/app.js; runtime-checks.txt; review-response.txt |
+| 2 | RV-04 retain truthful past training/future goal and code-scoped privacy. | accepted | Matches student-approved facts; blanket provider privacy claims would be unsupported. | content-approval.json; dictionaries; review-response.txt |
+| 3 | RV-07 retain dictionary-key and initial-English consistency checks. | accepted | English exists twice for fallback; real checks catch drift while keeping the stack small. | source_checks.py; source-checks.txt |
+| 4 | RV-01 add loading feedback and a bounded translation deadline. | corrected | Reviewer reproduced indefinite pending feedback. Implemented current-language message, busy state and bounded fetch/JSON handling with race-safe cleanup; retested. | review-fix.diff; followup-response.txt; runtime-checks.txt |
+| 5 | RV-02 replace generic profile-only project evidence with verified direct source links. | corrected | Connector verified actual Smart Campus week-08 app and SIS06 code; exact links added without inventing repositories. | project-link-verification.json; site/index.html; direct-project-links.diff |
+| 6 | Planning response proposed decorative numbered sections. | rejected | Named sections already orient visitors; numbering would add visual noise to a small personal portfolio. Root implementation request explicitly declined it. | planning-response.txt; implementation-prompt.txt; site/index.html |
+| 7 | Initial prototype documentation instructed requesting/installing a separate free-subdomain SSL certificate. | corrected | Current official InfinityFree guidance uses system-wide SSL for supported direct free subdomains. Kept original handout unchanged; corrected our deployment instructions. | hosting-doc-fix.diff; hosting-doc-check.txt; official source in site/README.md |
+| 8 | RV-06 format dense HTML/CSS. | accepted | Readable source helps inspection and defence; no framework/build dependency needed. | review-fix.diff; followup-response.txt |
 
 ## 9. Task 8 — deployment and launch
-
-
 
 ### 9.1 Launch record
 
 | | |
 | --- | --- |
-| Public URL (https://…) | |
-| Final commit | |
-| Release tag | |
-| Launch date | |
-| Hosting limitations | |
-| Known limitations | |
+| Public URL | Not deployed; account creation required. Local preview is not a public URL. |
+| Final commit | Not selected; no release built/deployed. CP3 preservation hash is recorded in §5.1. |
+| Release tag | Not created; planned name is tsis-01-release after actual release checks. |
+| Launch date | Not launched. |
+| Hosting limitations | Free InfinityFree direct subdomain required; check supported SSL, file upload paths and actual browser behaviour. No purchase authorized. |
+| Known limitations | Student content/translation/requirement/design/review approval, other-person user test, keyboard/zoom/second-engine checks, HTTPS launch and own reflection remain incomplete. Existing-account AI use cannot be certified as free-plan-only. |
 
 ### 9.2 Checks on the deployed site
 
-**Result:** `PASS` or `FAIL`, on the public URL.
-
 | Check | Result | Note |
 | --- | --- | --- |
-| Every language | | |
-| Every navigation path | | |
-| Every asset (images, fonts, styles) | | |
-| Every form | | |
-| Mobile layout | | |
+| Every language | NOT RUN | Local observations exist; no hosted URL yet. |
+| Every navigation path | NOT RUN | Pending actual public site. |
+| Every asset | NOT RUN | Package contains only allowed local assets; upload not yet performed. |
+| Every form | NOT RUN | Native language form tested locally; must repeat publicly. |
+| Mobile layout | NOT RUN | Local CSS viewport QA is not hosted-device evidence. |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
-Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run is clean.
+Updated from the actual final checker run in evidence/checker.txt. No screenshot renaming, invented URL, fake tester or AI-written personal reflection is used to turn these green. See submission.yml known_fails.
 
 | Check | Why it stays |
 | --- | --- |
-| | |
-
----
+| E1 | No real desktop/mobile launch screenshot before hosting. |
+| E2 | Three-language screenshots exist locally but are not named as hosted release evidence. |
+| L4 | CP4 technical snapshot exists; CP5 has no real date/hash because it has not happened. |
+| L10 | Fourteen local test groups executed; deployed-site category remains NOT RUN. |
+| L11 | Another-person user test has not occurred. |
+| L14 | No actual public URL, release commit/tag/date or hosted checks. |
+| L15 | Student-written 400–600-word reflection not supplied. |
 
 ## 10. Reflection
 
-<!-- 400-600 words, in your own words, without the assistant: what changed from the first prompt to
-     launch, what you verified, the remaining limitations, and the next improvement.
-     Worthless: "Vibe coding was fun and the AI built my website quickly."
-     Worth everything: "The first output had one HTML file per language, three copies of every
-     section; T-04 failed when I changed my major in one of them. Moving the texts into
-     lang/kk.json, ru.json and en.json made ..." -->
-
 <!-- Write your reflection below this line -->
 
+<!-- Student-only 400–600 words after personal verification and launch. Deliberately not generated by AI. -->

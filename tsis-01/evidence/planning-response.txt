@@ -1,0 +1,104 @@
+I read `tsis-01/README.md` and `tsis-01/report.md`. No files changed and no code generated. These are **AI proposals for student review**, not recorded student decisions. Exact model: **not displayed**.
+
+Proposed concept: **“Between systems and the pitch”** — a compact, dark portfolio with restrained lime accents, clear typography, numbered sections and an original geometric football-pitch/car-line illustration. The design connects IT, football and cars without photographs, copied logos or implied endorsements.
+
+Use one static page with these anchored sections:
+
+| Section | Proposed content |
+| --- | --- |
+| Home | Yerassyl Arystanbek; KBTU Information Systems student; short introduction |
+| Education & learning | KBTU and major; learning interests supported by confirmed information |
+| Projects | Smart Campus and Stock Check, explicitly described as AI-assisted course prototypes; no invented results, clients or capabilities |
+| Beyond IT | Cars, football, previous training at FC Kairat Academy and FC Mustang; business/marketing activity without invented company claims |
+| Direction | Future interests and the personal aspiration to own a 2023 BMW M3 |
+| Contact & privacy | Approved GitHub, Telegram and Instagram links; short, accurate privacy statement |
+
+Omit the unknown high-school name and unconfirmed achievements. Do not invent completed subjects. Academy training should use past-tense wording and carry no claim of current professional status.
+
+Proposed architecture: semantic `index.html`, one CSS file, one JavaScript controller and a separate translation-data file containing matching `kk`, `ru` and `en` dictionaries. Render English in the initial HTML so useful content remains when JavaScript is unavailable. A language-selection form updates visible text, metadata, `<html lang>` and `?lang=`, preserving the current section hash. Unsupported language values fall back to English.
+
+Use no database, authentication, analytics, external fonts or contact-message backend. No browser storage is needed. Local assets and relative paths keep deployment manageable on InfinityFree. A real language-selection form provides meaningful form and validation tests without pretending to send contact messages.
+
+### Proposed functional requirements
+
+| ID | Requirement |
+| --- | --- |
+| FR-01 | Display the approved name, university and major. |
+| FR-02 | Provide navigation to every main section using stable anchors. |
+| FR-03 | Present complete essential content, labels, messages and metadata in Kazakh, Russian and English. |
+| FR-04 | Switch language while retaining the current section; update the URL and document language. |
+| FR-05 | Present both prototypes with honest AI-assisted status and no unsupported claims. |
+| FR-06 | Present the approved hobbies, past football training, business/marketing activity and future aspiration accurately. |
+| FR-07 | Open the three approved public contact destinations through clearly labelled links. |
+| FR-08 | Display a privacy statement describing the site’s actual data handling and external links. |
+| FR-09 | Provide a keyboard-operable language form with translated feedback; recover from unsupported language values. |
+| FR-10 | Keep essential English content and contact links usable if JavaScript fails. |
+
+### Proposed measurable non-functional requirements
+
+| ID | Quality | Proposed criterion |
+| --- | --- | --- |
+| NFR-01 | Responsiveness | At 360, 768 and 1440 CSS pixels, content has no horizontal overflow and controls remain usable. |
+| NFR-02 | Usability | Every main section and the contact links are reachable through one navigation activation; interactive targets are at least 44 × 44 CSS pixels. |
+| NFR-03 | Accessibility | Provide landmarks, logical headings, skip link, visible keyboard focus, labelled controls and appropriate decorative-image handling; text contrast reaches WCAG AA thresholds. |
+| NFR-04 | Privacy | Publish only approved personal content; include no prohibited identifiers, private documents, trackers, cookies or persistent browser storage. |
+| NFR-05 | Security | Serve the final site over HTTPS with no mixed content or secrets; validate language against an allowlist and insert translated text using safe text APIs. |
+| NFR-06 | Performance | Keep first-load local resources below 300 KB uncompressed, use no third-party runtime dependency, and target mobile Lighthouse performance of at least 90 under a recorded test configuration. |
+| NFR-07 | Maintainability | Keep presentation, behaviour and translations separate; require identical translation keys and document run/deploy commands and acceptance criteria. |
+
+Performance scores are targets until measured. Accessibility checks do not by themselves establish full conformance.
+
+### Proposed stories and acceptance criteria
+
+| Story | User story | Given / When / Then criterion |
+| --- | --- | --- |
+| US-01 | As a visitor, I want to understand Yerassyl’s background so I can assess its relevance. | **AC-01:** Given the page is loaded, when I read Home and Education, then the approved name, KBTU and Information Systems appear without invented qualifications. |
+| US-02 | As a visitor, I want direct section navigation so I can find relevant information. | **AC-02:** Given any section, when I activate a navigation link, then its labelled section becomes visible and its heading is not obscured. |
+| US-03 | As a multilingual visitor, I want my selected language throughout the page. | **AC-03:** Given the Projects section in one language, when I apply another supported language, then all essential text and metadata change, `lang` and the URL match, and Projects remains the current section. |
+| US-04 | As a reviewer, I want honest project and personal descriptions so I can distinguish prototypes, experience and ambitions. | **AC-04:** Given Projects, Beyond IT and Direction, when I read them, then both projects identify AI assistance, football training is historical, and the BMW is clearly a future aspiration. |
+| US-05 | As a potential collaborator, I want a public contact method and privacy information. | **AC-05:** Given Contact, when I inspect and follow each link, then it uses the exact approved destination, and the privacy text accurately describes the site’s data handling. |
+| US-06 | As a mobile or keyboard visitor, I want accessible controls and dependable fallback behaviour. | **AC-06:** Given a 360-pixel viewport, when I navigate and apply a language by keyboard, then controls remain visible, focus is apparent and there is no horizontal overflow. **AC-07:** Given an unsupported language URL or disabled JavaScript, when I load the page, then readable English content and working contact links remain available. |
+
+Retain these IDs if the student approves them; add new IDs instead of renumbering later.
+
+### Proposed two-iteration backlog
+
+| Item | References | Priority | Iteration |
+| --- | --- | --- | --- |
+| Confirm requirements, content classification and wording; prepare CP1 | All | must | 1 |
+| Prepare sitemap, wireframes, behavioural and component diagrams before code | All | must | 1 |
+| Implement semantic content, navigation, mobile layout and English fallback | FR-01–02, FR-05–08, FR-10 | must | 1 |
+| Preserve the exact initial implementation prompt and unchanged first usable output | Assignment §5.1 | must | 1 |
+| Start the free InfinityFree/SSL process early | NFR-05 | must | 1 |
+| Complete language dictionaries, switching and validation feedback | FR-03–04, FR-09 | must | 2 |
+| Execute tests, fix observed defects, refactor and obtain agent review | All | must | 2 |
+| Conduct real testing with another person and student translation review | Assignment §6–§7 | must | 2 |
+| Verify deployed HTTPS site, capture evidence and prepare release | All | must | 2 |
+| Add subtle motion only if reduced-motion settings are respected | NFR-03 | could | 2 |
+
+Record checkpoint dates and hashes only after the corresponding work and commits exist.
+
+### Proposed manageable test strategy
+
+Plan **14 tests**, with actual environments and observations recorded later:
+
+| Test | Category | Coverage |
+| --- | --- | --- |
+| T-01 | Navigation | Every anchor and heading visibility; AC-02 |
+| T-02 | Language switching | All three languages, metadata, `lang` and section preservation; AC-03 |
+| T-03 | Responsive layout | 360, 768 and 1440 pixels; AC-06 |
+| T-04 | Links | Exact approved external destinations; AC-05 |
+| T-05 | Forms | Keyboard language selection and translated confirmation; AC-03, AC-06 |
+| T-06 | Accessibility | Keyboard traversal, skip link, focus and control labels; AC-06 |
+| T-07 | Accessibility | Contrast and an automated accessibility scan |
+| T-08 | Browser compatibility | Repeat core navigation and switching in two genuinely available browser engines |
+| T-09 | Error handling | Unsupported `?lang=` value falls back safely; AC-07 |
+| T-10 | Error handling | JavaScript disabled: English content and contacts remain usable; AC-07 |
+| T-11 | Deployed-site | HTTPS, assets, every section and every language on the public URL |
+| T-12 | Deployed-site | Phone-width hosted layout and Kazakh/Cyrillic rendering |
+| T-13 | Content/privacy | Verify approved claims, prototype disclosures and absence of prohibited data; AC-01, AC-04–05 |
+| T-14 | Performance | Record Lighthouse output and resource size against NFR-06 |
+
+Also run the two provided submission checkers unchanged, translation-key checks and an HTML validator. Preserve their real outputs. Ask a classmate to find a prototype, change language and locate contact information; record their role, observations and any resulting correction.
+
+The student must personally review the proposed requirements, privacy classifications, translations, design trade-offs and review decisions. Test verdicts must reflect executed checks, and the 400–600-word reflection must remain entirely student-written.

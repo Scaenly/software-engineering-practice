@@ -1,0 +1,13 @@
+Corrected the confirmed hosting-documentation defect in `site/README.md`. Model: **not displayed**.
+
+The instructions now describe automatic system-wide SSL for supported direct free subdomains, exclude www/sub-subdomains, explain that custom free-subdomain certificates are unsupported, and distinguish SSL availability from forcing HTTPS. They retain verification of the actual HTTPS URL and certificate after deployment, with the official source and review date. genui{"citation":{"ref":"turn988638615view0"}}
+
+Evidence:
+
+- `evidence/hosting-doc-fix.diff` — actual before/after documentation diff.
+- `evidence/hosting-doc-check.txt` — **8 PASS, 0 FAIL**, including byte-hash confirmation that every other site file remained unchanged.
+- `evidence/debugging-prompt.txt` and `evidence/debugging-response.txt` — exact exchange record.
+
+Earlier offscreen/native-coordinate attempts were automation targeting issues, not confirmed application defects. Initial English ready feedback already passed testing. No program-code change was justified or made.
+
+Account creation, upload, the real certificate, HTTP redirects and public deployment remain unverified. Report, supplied checkers and Git were untouched.

@@ -1,0 +1,90 @@
+{
+  "scope": "Local Chromium regression; navigation samples were immediate during scrolling and are diagnostic only, not a heading-clearance PASS",
+  "checks": [
+    {
+      "busy": "false",
+      "lang": "ru",
+      "overflow": false,
+      "projectLinks": [
+        {
+          "href": "https://github.com/Scaenly/software-engineering-practice/tree/week-08/week-08/app",
+          "text": "Исходный код Smart Campus"
+        },
+        {
+          "href": "https://github.com/Scaenly/software-engineering-practice/tree/sis-06/sis-06/code",
+          "text": "Исходный код Stock Check"
+        },
+        {
+          "href": "https://github.com/Scaenly",
+          "text": "Учебные работы на GitHub"
+        }
+      ],
+      "title": "Ерасыл Арыстанбек — ИТ, футбол и планы на будущее",
+      "url": "http://127.0.0.1:4173/?lang=ru#home",
+      "width": 1363
+    },
+    {
+      "busy": "false",
+      "lang": "kk",
+      "status": "Қазақ тілі қолданылды. Ағымдағы бөлім сақталды.",
+      "title": "Ерасыл Арыстанбек — IT, футбол және болашақ жоспарлар",
+      "url": "http://127.0.0.1:4173/?lang=kk#home"
+    },
+    {
+      "busy": "false",
+      "lang": "kk",
+      "status": "Қазақ тілі қолданылды. Ағымдағы бөлім сақталды.",
+      "title": "Ерасыл Арыстанбек — IT, футбол және болашақ жоспарлар",
+      "url": "http://127.0.0.1:4173/?lang=kk#home"
+    },
+    {
+      "hash": "#home",
+      "heading": 217.609375,
+      "id": "home",
+      "test": "navigation heading reachability",
+      "viewport": 936
+    },
+    {
+      "hash": "#education",
+      "heading": 984.265625,
+      "id": "education",
+      "test": "navigation heading reachability",
+      "viewport": 936
+    },
+    {
+      "hash": "#projects",
+      "heading": 1057.65625,
+      "id": "projects",
+      "test": "navigation heading reachability",
+      "viewport": 936
+    },
+    {
+      "hash": "#projects",
+      "heading": 2293.03125,
+      "id": "beyond",
+      "test": "navigation heading reachability",
+      "viewport": 936
+    },
+    {
+      "hash": "#direction",
+      "heading": 3083.4375,
+      "id": "direction",
+      "test": "navigation heading reachability",
+      "viewport": 936
+    },
+    {
+      "hash": "#direction",
+      "heading": 3396,
+      "id": "contact",
+      "test": "navigation heading reachability",
+      "viewport": 936
+    },
+    {
+      "busy": "false",
+      "lang": "ru",
+      "status": "Русский язык применён. Текущий раздел сохранён.",
+      "test": "final Russian same-section state",
+      "url": "http://127.0.0.1:4173/?lang=ru#projects"
+    }
+  ]
+}

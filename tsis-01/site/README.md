@@ -19,10 +19,12 @@ The language form uses only `?lang=kk`, `?lang=ru` or `?lang=en`; switching pres
 ## Deploy to InfinityFree when authorized
 
 1. Create a free InfinityFree account and free subdomain without using a private identifier. Buy nothing.
-2. Request the free SSL certificate early and finish the control-panel instructions. Keep credentials out of source and screenshots.
+2. Use the direct, non-www free subdomain. Supported free subdomains have automatic system-wide SSL; do not request or install a custom certificate for them, because custom free-subdomain certificates are not supported. The system-wide certificate does not cover www or other sub-subdomains. Keep credentials out of source and screenshots.
 3. Upload `index.html`, `styles.css`, `app.js`, `assets/` and `lang/` to the domain's `htdocs` directory, preserving structure. These are already deployable static files. README and agent instructions are documentation and need not be uploaded.
-4. Open the HTTPS URL. Verify SSL, mixed content, every section, all languages, feedback, profile links and phone-width layout on the hosted site.
+4. Open the actual direct-subdomain HTTPS URL and verify its certificate before sharing it. SSL availability does not automatically force HTTP traffic to HTTPS. Use and publish the verified HTTPS URL; check any separately configured redirect on the real host. Verify mixed content, every section, all languages, feedback, profile links and phone-width layout on the hosted site.
 5. Capture real launch evidence only after deployment. Do not record local checks as public-site checks.
+
+Source: [InfinityFree Admin, “Changes to SSL for free subdomains”](https://forum.infinityfree.com/t/changes-to-ssl-for-free-subdomains/110169/), announcement and admin clarification, checked 2026-12-07. This describes supported free subdomains; it is not evidence that this portfolio has been hosted or that its certificate has been verified.
 
 ## Licensing and provenance
 
@@ -30,4 +32,4 @@ No copied template, framework, icon set, third-party photo, club/car logo, hoste
 
 ## Known limitations
 
-Project evidence links to the approved public GitHub profile rather than unverified individual repositories. Prototypes are coursework; no production capabilities are asserted. Translations, browser compatibility, contrast, performance and deployment still require actual checks. English stays readable if JavaScript or translation loading fails.
+Project cards link to the verified Smart Campus week-08 app and SIS06 code in the student repository; the profile remains a separate contact. Prototypes are coursework; no production capabilities are asserted. Translations, browser compatibility, contrast, performance and deployment still require actual checks. English stays readable if JavaScript or translation loading fails.

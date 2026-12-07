@@ -1,0 +1,31 @@
+PASS R-01: Initial English includes ready feedback and preserves URL state
+PASS R-02: Submit kk: all text, metadata, aria, lang and URL
+PASS R-03: Submit ru: all text, metadata, aria, lang and URL
+PASS R-04: Submit en: all text, metadata, aria, lang and URL
+PASS R-05: Supported initial query renders requested language
+PASS R-06: Unsupported value "<script>alert(1)</script>" safely normalizes to English
+PASS R-07: Unsupported value "__proto__" safely normalizes to English
+PASS R-08: Unsupported value "" safely normalizes to English
+PASS R-09: Unsupported value "fr" safely normalizes to English
+PASS R-10: Unsupported value "EN" safely normalizes to English
+PASS R-11: Network failure after Russian returns all content to English
+PASS R-12: http translation response produces explicit English fallback
+PASS R-13: json translation response produces explicit English fallback
+PASS R-14: missing-key translation response produces explicit English fallback
+PASS R-15: wrong-type translation response produces explicit English fallback
+PASS R-16: Race: late Kazakh success cannot overwrite newer Russian selection
+PASS R-17: Race: stale request failure cannot overwrite newer English selection
+PASS R-18: Popstate reads URL language while preserving section and other query
+PASS R-19: Menu click, Escape focus restoration and navigation close
+PASS R-20: Pending request announces loading in currently displayed Russian and keeps controls enabled
+PASS R-21: Pending request announces loading in currently displayed Kazakh
+PASS R-22: Pending initial request announces English loading without changing URL early
+PASS R-23: JSON decoding shares the same 8-second deadline as fetch
+PASS R-24: Stale deadline cannot overwrite a newer successful selection or busy state
+PASS R-25: Stale deadline does not clear busy for a newer pending request
+PASS R-26: Invalid selection while pending clears busy and survives stale timeout
+PASS R-27: HTTP, JSON and validation failures clear deadline handles and busy state
+PASS R-28: Post-timeout late JSON result cannot replace fallback or cache timed-out content
+
+SUMMARY: 28 PASS, 0 FAIL
+LIMITS: actual app.js in Node vm with HTML-derived instrumented DOM, simulated events, controlled timers and local dictionary fetch responses; not browser layout, focus order, network integration, public deployment, external-service availability or independent language review.

@@ -1,0 +1,10 @@
+Executed verification against the unchanged prototype. Model: **not displayed**.
+
+- `tests/source_checks.py`: **24 PASS, 0 FAIL**. Checks cover section/link targets, local assets, approved contacts, dictionary keys, English fallback consistency, semantic structure, labels, SVG parsing, sensitive-data heuristics, qualified factual wording, CSS rules and six declared contrast pairs. Conservative resource total, including all three dictionaries: **35,140 bytes**.
+- `tests/runtime_checks.cjs`: **19 PASS, 0 FAIL**. Executes the actual `app.js` in Node with HTML-derived instrumented DOM nodes and controlled fetch responses. Checks cover supported/hostile language values, all translated text and metadata, path/hash/other-query preservation, network/HTTP/JSON/incomplete-data fallback, two request races, history events and mobile-menu events.
+
+Complete outputs are in `evidence/source-checks.txt` and `evidence/runtime-checks.txt`. This prompt and response are preserved in `evidence/testing-prompt.txt` and `evidence/testing-response.txt`.
+
+No new failure was observed in these checks. The previously identified InfinityFree SSL documentation issue remains unchanged for the debugging exchange. Initial English ready feedback passed both source and runtime checks.
+
+These results do not establish rendered accessibility, responsive geometry, real browser focus order, external-link availability, hosted HTTPS, two-browser compatibility, Lighthouse/axe scores, translation quality or user-test results. The runtime harness is not a browser. No site, design, report, supplied checker or Git changes were made.

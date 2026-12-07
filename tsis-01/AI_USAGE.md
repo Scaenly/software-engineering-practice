@@ -1,38 +1,28 @@
-# AI Usage Disclosure — TSIS #01
+# AI usage disclosure — TSIS 01
 
-Required by the course academic policy (Generative AI use level **D — AI-integrated**).
-You are responsible for the accuracy, testing and integrity of everything you submit,
-including anything an AI tool produced. Every claim on your website is yours.
+Draft disclosure, not a signed student declaration. Actual assistance is disclosed even where the assignment requires the student's own judgement.
 
-| Tool / platform | Exact model / plan | Used for | Which files it touched |
+| Tool / platform | Exact model / plan | Used for | Files touched |
 | --- | --- | --- | --- |
-| | | first version (Task 4) | |
-| | | agentic review (Task 7) | |
-| | | translations (Task 5), if any | |
-| | | | |
+| ChatGPT Work / Codex, parent assistant | Model not displayed; existing ChatGPT account (Plus per supplied context); not represented as free-plan-only | Requirements/design draft, privacy classification proposal, orchestration, custom QA, repository/PR checkpoint commits, docs/package and defence preparation | report.md, submission.yml, design/, tests/baseline.json and test-plan.json, evidence/, deploy/, START_HERE_RU.md, defence-plan.md, disclosure and transcript compilation; direct project-link correction in site/ |
+| ChatGPT Work / Codex, one authorized additional agent | Model not displayed; exact transcripts retained | Planning, first implementation, three-language text/SVG artwork, custom checks, debugging, refactoring, source-read-only review and review fix | site/, custom source/runtime tests, raw exchange files and real logs/diffs in evidence/ |
+| Chromium via managed local Sites preview | Local QA only; no Sites publication | Browser DOM observations and genuine local screenshots | evidence/local-*.jpg, browser/viewport JSON observations; temporary viewport QA harness excluded from deployment |
+| GitHub connector | Existing repository; no plan purchase | Verify actual project sources, publish stage commits, keep draft PR #18 open | Branch tsis-01, CP1–CP4; never merged |
 
-**I used only free plans and free tokens; I bought no subscription, host or domain:** yes / no
+## Actual declarations as of 2026-12-07
 
-**Every fact about me on the website is true, and I checked every sentence the AI wrote about me:** yes / no
+- Free plans and free tokens only: **no, cannot certify**. Existing account is Plus in provided context. No subscription/hosting/domain/token purchase was made for this task. A future Copilot Free session must not erase prior tool use or be represented as the generator of this site. This course constraint remains unresolved, to be clarified by the student with the teacher if necessary.
+- Truthful approved public facts: student supplied content and publication permission; AI checked wording against that scope. **Student sentence-by-sentence final inspection pending.**
+- Prohibited private data in website: none found by actual limited source scans/inspection. Student ID appears only in the course declaration outside site/; deployment excludes it.
+- Other people's details/photos: none included. Original abstract artwork, no club/BMW logos, copied personal template or photos.
+- All translations personally reviewed by student: **no; pending**. AI generated kk/ru/en; automated consistency and local rendering are not a human language review.
+- Agent findings personally verified by student: **no; pending**. Parent assistant inspected/retested technical findings, with scope and evidence in report.md. This is not the student's own judgement.
+- Requirements/privacy/design/test/review decisions personally written by student: **no** for formal engineering drafts. Approved facts and style are the user's; formal content is AI-assisted and awaits their own evaluation.
+- Reflection: **not generated**; 400–600 words must be student-written after actual verification/launch.
+- Raw agent exchanges: actual exact prompts and complete final responses, not simulated dialogues. Root evaluations are explicitly labelled assistant-written. User's original public-content/style/agent permission is summarized in content-approval.json.
+- Test results: observed source checks, controlled Node-harness checks and local Chromium observations only. No invented public URL, hosted results, external user test, Lighthouse score, defence, tag or student verification.
+- Credentials in project: none entered or saved. No account signup or hosting deployment has yet happened.
 
-**No student ID, home address, phone number, grades or documents are published:** yes / no
+All source, translations and claims must be understood before defence. See defence-plan.md and START_HERE_RU.md. Missing student judgements remain marked pending; this file is not a forged student signature.
 
-**I have permission for every photo or detail about another person on the site:** yes / no
-
-**I reviewed every translation myself; automated translation only assisted:** yes / no
-
-**Every important finding of the agentic review was verified by me before I acted on it:** yes / no
-
-**The requirements, the privacy decisions, the design decisions, the test verdicts, the review
-decisions and the reflection are my own judgement, written by me:** yes / no
-
-**Every prompt and response in ai-evidence.md is pasted unedited, and every test result in report.md
-was observed:** yes / no
-
-**No credentials of any kind (hosting, e-mail, platform, test accounts) are anywhere in `tsis-01/`:** yes / no
-
-**Anything I accepted from the AI without fully understanding it:**
-<!-- Name the file and the part. You will be asked to explain your code at the defence. -->
-
-Signed: <your name>
-Date:
+Signed: **not signed; student review pending**.
