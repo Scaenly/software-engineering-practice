@@ -1,0 +1,1251 @@
+--- before/site/app.js
++++ after/site/app.js
+@@ -15,6 +15,7 @@
+   Object.assign(english, {
+     metaTitle: document.title,
+     metaDescription: description.content,
++    loading: 'Loading the selected language…',
+     applied: 'English applied. Your section has been preserved.',
+     unsupported: 'Unsupported language. English is shown. Choose Kazakh, Russian or English.',
+     unavailable: 'The translation could not be loaded. English and contact links remain available.'
+@@ -22,6 +23,8 @@
+   const keys = Object.keys(english);
+   const dictionaries = new Map([['en', english]]);
+   let request = 0;
++  // One 8-second deadline covers both the HTTP response and JSON decoding.
++  const translationTimeoutMs = 8000;
+ 
+   function setMenu(open) {
+     nav.classList.toggle('is-open', open);
+@@ -64,21 +67,42 @@
+     window.history.replaceState(null, '', urlWithLanguage(language));
+   }
+ 
++  async function loadDictionary(language) {
++    let timeout;
++    const deadline = new Promise((resolve, reject) => {
++      timeout = setTimeout(() => reject(new Error('Translation timed out')), translationTimeoutMs);
++    });
++    try {
++      const dictionary = await Promise.race([
++        (async () => {
++          const response = await fetch(`lang/${language}.json`);
++          if (!response.ok) throw new Error('Translation response unavailable');
++          return response.json();
++        })(),
++        deadline
++      ]);
++      if (!isCompleteDictionary(dictionary)) throw new Error('Incomplete translation');
++      return dictionary;
++    } finally {
++      // Also clear the deadline after rejection, invalid JSON or a stale request.
++      clearTimeout(timeout);
++    }
++  }
++
+   async function applyLanguage(language, announce = true) {
+     const currentRequest = ++request;
+     if (!supported.has(language)) {
+       render(english, 'en', 'unsupported');
++      form.setAttribute('aria-busy', 'false');
+       return;
+     }
+     try {
+       let dictionary = dictionaries.get(language);
+       if (!dictionary) {
+-        const response = await fetch(`lang/${language}.json`);
+-        if (!response.ok) throw new Error('Translation response unavailable');
+-        dictionary = await response.json();
+-        if (!isCompleteDictionary(dictionary)) {
+-          throw new Error('Incomplete translation');
+-        }
++        const displayedDictionary = dictionaries.get(document.documentElement.lang) || english;
++        status.textContent = displayedDictionary.loading;
++        form.setAttribute('aria-busy', 'true');
++        dictionary = await loadDictionary(language);
+         dictionaries.set(language, dictionary);
+       }
+       if (currentRequest !== request) return;
+@@ -86,6 +110,8 @@
+     } catch {
+       if (currentRequest !== request) return;
+       render(english, 'en', 'unavailable');
++    } finally {
++      if (currentRequest === request) form.setAttribute('aria-busy', 'false');
+     }
+   }
+ 
+--- before/site/index.html
++++ after/site/index.html
+@@ -1,63 +1,185 @@
+ <!doctype html>
+ <html lang="en">
+-<head>
+-  <meta charset="utf-8">
+-  <meta name="viewport" content="width=device-width, initial-scale=1">
+-  <meta name="description" content="Yerassyl Arystanbek, a KBTU Information Systems student. AI-assisted course prototypes, football, cars and future goals.">
+-  <meta name="theme-color" content="#101310">
+-  <title>Yerassyl Arystanbek — Systems, football &amp; what comes next</title>
+-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+-  <link rel="stylesheet" href="styles.css">
+-  <script src="app.js" defer></script>
+-</head>
+-<body>
+-<a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+-<header class="site-header wrap">
+-  <div class="header-top">
+-    <a class="wordmark" href="#home">YA<span aria-hidden="true">.</span></a>
+-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" data-i18n="menu" hidden>Menu</button>
+-    <form id="language-form" action="" method="get" class="language-form">
+-      <label for="language" data-i18n="language">Language</label>
+-      <select id="language" name="lang"><option value="kk" lang="kk">Қазақша</option><option value="ru" lang="ru">Русский</option><option value="en" lang="en" selected>English</option></select>
+-      <button type="submit" data-i18n="apply">Apply</button>
+-    </form>
+-  </div>
+-  <nav id="main-nav" class="site-nav" aria-label="Main navigation" data-i18n-aria="navLabel">
+-    <a href="#home" data-i18n="home">Home</a><a href="#education" data-i18n="education">Education</a><a href="#projects" data-i18n="projects">Projects</a><a href="#beyond" data-i18n="beyond">Beyond IT</a><a href="#direction" data-i18n="direction">Direction</a><a href="#contact" data-i18n="contact">Contact</a>
+-  </nav>
+-  <p id="language-status" class="language-status" role="status" aria-live="polite" data-i18n="ready">Choose a language. Your current section stays in place.</p>
+-  <noscript><p class="fallback-note">JavaScript is unavailable. The complete English portfolio and public contact links remain available. Language changes require JavaScript.</p></noscript>
+-</header>
+-<main id="main" tabindex="-1">
+-  <section id="home" class="hero wrap" aria-labelledby="hero-name">
+-    <div class="hero-copy">
+-      <p class="eyebrow" data-i18n="heroEyebrow">INFORMATION SYSTEMS / KBTU</p>
+-      <h1 id="hero-name" data-i18n="heroName">Yerassyl Arystanbek</h1>
+-      <p class="hero-lead" data-i18n="heroLead">Between systems and the pitch.</p>
+-      <p class="hero-text" data-i18n="heroText">An Information Systems student at KBTU, with interests in IT, football, cars and business. This is a look at my coursework, interests and what I want to build towards.</p>
+-      <div class="actions"><a class="button primary" href="#projects" data-i18n="viewProjects">Explore the prototypes</a><a class="text-link" href="#contact" data-i18n="getInTouch">Find me online</a></div>
+-    </div>
+-    <figure class="hero-art"><img src="assets/pitch-drive.svg" alt="" width="600" height="640"><figcaption data-i18n="artCaption">Systems. Movement. Direction.</figcaption></figure>
+-  </section>
+-  <section id="education" class="section wrap education-grid" aria-labelledby="education-title">
+-    <div><p class="eyebrow" data-i18n="educationEyebrow">THE FOUNDATION</p><h2 id="education-title" data-i18n="educationTitle">Learning through coursework.</h2></div>
+-    <div class="education-card"><div class="education-heading"><span class="marker" aria-hidden="true"></span><div><h3 data-i18n="educationPlace">KBTU</h3><p class="accent" data-i18n="educationMajor">Information Systems student</p></div></div><p data-i18n="educationText">My studies are the starting point for exploring IT through course projects. I am learning by turning ideas into prototypes and reviewing the work with AI assistance.</p><div class="note"><strong data-i18n="learningTag">A learning portfolio</strong><p data-i18n="learningNote">Student coursework and personal interests, gathered in one place.</p></div></div>
+-  </section>
+-  <section id="projects" class="section wrap" aria-labelledby="projects-title">
+-    <div class="section-heading"><p class="eyebrow" data-i18n="projectsEyebrow">IDEAS INTO PRACTICE</p><h2 id="projects-title" data-i18n="projectsTitle">Course prototypes. Real learning.</h2><p class="intro" data-i18n="projectsIntro">Two course prototypes developed with AI assistance.</p></div>
+-    <div class="project-grid">
+-      <article class="project-card"><div class="project-graphic campus-graphic" aria-hidden="true"><span></span><span></span><span></span><i></i></div><div class="card-content"><p class="tag" data-i18n="prototype">AI-assisted course prototype</p><h3>Smart Campus</h3><p data-i18n="smartText">Smart Campus is a course prototype developed with AI assistance, included in my learning portfolio.</p></div></article>
+-      <article class="project-card"><div class="project-graphic stock-graphic" aria-hidden="true"><span></span><span></span><span></span><span></span><i></i></div><div class="card-content"><p class="tag" data-i18n="prototype">AI-assisted course prototype</p><h3>Stock Check</h3><p data-i18n="stockText">Stock Check is a course prototype developed with AI assistance, included in my learning portfolio.</p></div></article>
+-    </div>
+-    <div class="repository-note"><a class="text-link" href="https://github.com/Scaenly" rel="noopener noreferrer" data-i18n="repoLink">Explore coursework on GitHub</a><p data-i18n="repoNote">Browse my public GitHub profile for coursework and repositories.</p></div>
+-  </section>
+-  <section id="beyond" class="section wrap" aria-labelledby="beyond-title">
+-    <div class="section-heading"><p class="eyebrow" data-i18n="beyondEyebrow">OFF THE SCREEN</p><h2 id="beyond-title" data-i18n="beyondTitle">Different interests. One direction.</h2></div>
+-    <div class="interests-grid"><article class="football-card"><div class="pitch-mark" aria-hidden="true"></div><h3 data-i18n="footballTitle">Football</h3><p data-i18n="footballText">I previously trained at FC Kairat Academy and FC Mustang.</p><div class="training-trail" aria-hidden="true"><span>FC Kairat Academy</span><span>FC Mustang</span></div><p class="small" data-i18n="footballNote">Football is one of my interests.</p></article><div class="interest-stack"><article><h3 data-i18n="carsTitle">Cars</h3><p data-i18n="carsText">Cars are one of my interests.</p></article><article><h3 data-i18n="businessTitle">Business &amp; marketing</h3><p data-i18n="businessText">Business and marketing are part of my interests and activity.</p></article></div></div>
+-  </section>
+-  <section id="direction" class="section wrap direction-grid" aria-labelledby="direction-title"><div><p class="eyebrow" data-i18n="directionEyebrow">LOOKING AHEAD</p><h2 id="direction-title" data-i18n="directionTitle">Keep learning. Keep moving.</h2><p class="intro" data-i18n="directionText">I want to continue exploring IT, business and marketing while developing my skills through practical work.</p></div><article class="goal-card"><p class="eyebrow" data-i18n="goalLabel">A personal aspiration</p><h3 data-i18n="goalTitle">2023 BMW M3</h3><div class="road-line" aria-hidden="true"></div><p data-i18n="goalText">Owning a 2023 BMW M3 is a future personal goal.</p></article></section>
+-  <section id="contact" class="section contact-section" aria-labelledby="contact-title"><div class="wrap"><p class="eyebrow" data-i18n="contactEyebrow">OPEN A CONVERSATION</p><h2 id="contact-title" data-i18n="contactTitle">Let’s connect.</h2><p class="intro" data-i18n="contactText">Find my public profiles below. These links take you to external services.</p><div class="contact-links"><a href="https://github.com/Scaenly" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><a href="https://t.me/scaenly" rel="noopener noreferrer">Telegram <span aria-hidden="true">↗</span></a><a href="https://www.instagram.com/scaev.n/" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a></div><aside class="privacy"><h3 data-i18n="privacyTitle">A small privacy note</h3><p data-i18n="privacyText">The portfolio code collects no messages, uses no analytics and stores no persistent language preference. The selected language lives in the URL. Hosting and external profile services may process data under their own policies.</p></aside></div></section>
+-</main>
+-<footer class="wrap site-footer"><div><p data-i18n="footer">Yerassyl Arystanbek · Personal learning portfolio</p><p class="small" data-i18n="sourceNote">Original artwork. AI-assisted website and course prototypes.</p></div><a class="text-link" href="#home" data-i18n="backTop">Back to top</a></footer>
+-</body>
++  <head>
++    <meta charset="utf-8">
++    <meta name="viewport" content="width=device-width, initial-scale=1">
++    <meta name="description" content="Yerassyl Arystanbek, a KBTU Information Systems student. AI-assisted course prototypes, football, cars and future goals.">
++    <meta name="theme-color" content="#101310">
++    <title>Yerassyl Arystanbek — Systems, football &amp; what comes next</title>
++    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
++    <link rel="stylesheet" href="styles.css">
++    <script src="app.js" defer></script>
++  </head>
++  <body>
++    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
++    <header class="site-header wrap">
++      <div class="header-top">
++        <a class="wordmark" href="#home">YA<span aria-hidden="true">.</span></a>
++        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" data-i18n="menu" hidden>Menu</button>
++        <form id="language-form" aria-busy="false" action="" method="get" class="language-form">
++          <label for="language" data-i18n="language">Language</label>
++          <select id="language" name="lang">
++            <option value="kk" lang="kk">Қазақша</option>
++            <option value="ru" lang="ru">Русский</option>
++            <option value="en" lang="en" selected>English</option>
++          </select>
++          <button type="submit" data-i18n="apply">Apply</button>
++        </form>
++      </div>
++      <nav id="main-nav" class="site-nav" aria-label="Main navigation" data-i18n-aria="navLabel">
++        <a href="#home" data-i18n="home">Home</a>
++        <a href="#education" data-i18n="education">Education</a>
++        <a href="#projects" data-i18n="projects">Projects</a>
++        <a href="#beyond" data-i18n="beyond">Beyond IT</a>
++        <a href="#direction" data-i18n="direction">Direction</a>
++        <a href="#contact" data-i18n="contact">Contact</a>
++      </nav>
++      <p id="language-status" class="language-status" role="status" aria-live="polite" data-i18n="ready">Choose a language. Your current section stays in place.</p>
++      <noscript>
++        <p class="fallback-note">JavaScript is unavailable. The complete English portfolio and public contact links remain available. Language changes require JavaScript.</p>
++      </noscript>
++    </header>
++    <main id="main" tabindex="-1">
++      <section id="home" class="hero wrap" aria-labelledby="hero-name">
++        <div class="hero-copy">
++          <p class="eyebrow" data-i18n="heroEyebrow">INFORMATION SYSTEMS / KBTU</p>
++          <h1 id="hero-name" data-i18n="heroName">Yerassyl Arystanbek</h1>
++          <p class="hero-lead" data-i18n="heroLead">Between systems and the pitch.</p>
++          <p class="hero-text" data-i18n="heroText">An Information Systems student at KBTU, with interests in IT, football, cars and business. This is a look at my coursework, interests and what I want to build towards.</p>
++          <div class="actions">
++            <a class="button primary" href="#projects" data-i18n="viewProjects">Explore the prototypes</a>
++            <a class="text-link" href="#contact" data-i18n="getInTouch">Find me online</a>
++          </div>
++        </div>
++        <figure class="hero-art">
++          <img src="assets/pitch-drive.svg" alt="" width="600" height="640">
++          <figcaption data-i18n="artCaption">Systems. Movement. Direction.</figcaption>
++        </figure>
++      </section>
++      <section id="education" class="section wrap education-grid" aria-labelledby="education-title">
++        <div>
++          <p class="eyebrow" data-i18n="educationEyebrow">THE FOUNDATION</p>
++          <h2 id="education-title" data-i18n="educationTitle">Learning through coursework.</h2>
++        </div>
++        <div class="education-card">
++          <div class="education-heading">
++            <span class="marker" aria-hidden="true"></span>
++            <div>
++              <h3 data-i18n="educationPlace">KBTU</h3>
++              <p class="accent" data-i18n="educationMajor">Information Systems student</p>
++            </div>
++          </div>
++          <p data-i18n="educationText">My studies are the starting point for exploring IT through course projects. I am learning by turning ideas into prototypes and reviewing the work with AI assistance.</p>
++          <div class="note">
++            <strong data-i18n="learningTag">A learning portfolio</strong>
++            <p data-i18n="learningNote">Student coursework and personal interests, gathered in one place.</p>
++          </div>
++        </div>
++      </section>
++      <section id="projects" class="section wrap" aria-labelledby="projects-title">
++        <div class="section-heading">
++          <p class="eyebrow" data-i18n="projectsEyebrow">IDEAS INTO PRACTICE</p>
++          <h2 id="projects-title" data-i18n="projectsTitle">Course prototypes. Real learning.</h2>
++          <p class="intro" data-i18n="projectsIntro">Two course prototypes developed with AI assistance.</p>
++        </div>
++        <div class="project-grid">
++          <article class="project-card">
++            <div class="project-graphic campus-graphic" aria-hidden="true">
++              <span></span>
++              <span></span>
++              <span></span>
++              <i></i>
++            </div>
++            <div class="card-content">
++              <p class="tag" data-i18n="prototype">AI-assisted course prototype</p>
++              <h3>Smart Campus</h3>
++              <p data-i18n="smartText">Smart Campus is a course prototype developed with AI assistance, included in my learning portfolio.</p>
++            </div>
++          </article>
++          <article class="project-card">
++            <div class="project-graphic stock-graphic" aria-hidden="true">
++              <span></span>
++              <span></span>
++              <span></span>
++              <span></span>
++              <i></i>
++            </div>
++            <div class="card-content">
++              <p class="tag" data-i18n="prototype">AI-assisted course prototype</p>
++              <h3>Stock Check</h3>
++              <p data-i18n="stockText">Stock Check is a course prototype developed with AI assistance, included in my learning portfolio.</p>
++            </div>
++          </article>
++        </div>
++        <div class="repository-note">
++          <a class="text-link" href="https://github.com/Scaenly" rel="noopener noreferrer" data-i18n="repoLink">Explore coursework on GitHub</a>
++          <p data-i18n="repoNote">Browse my public GitHub profile for coursework and repositories.</p>
++        </div>
++      </section>
++      <section id="beyond" class="section wrap" aria-labelledby="beyond-title">
++        <div class="section-heading">
++          <p class="eyebrow" data-i18n="beyondEyebrow">OFF THE SCREEN</p>
++          <h2 id="beyond-title" data-i18n="beyondTitle">Different interests. One direction.</h2>
++        </div>
++        <div class="interests-grid">
++          <article class="football-card">
++            <div class="pitch-mark" aria-hidden="true"></div>
++            <h3 data-i18n="footballTitle">Football</h3>
++            <p data-i18n="footballText">I previously trained at FC Kairat Academy and FC Mustang.</p>
++            <div class="training-trail" aria-hidden="true">
++              <span>FC Kairat Academy</span>
++              <span>FC Mustang</span>
++            </div>
++            <p class="small" data-i18n="footballNote">Football is one of my interests.</p>
++          </article>
++          <div class="interest-stack">
++            <article>
++              <h3 data-i18n="carsTitle">Cars</h3>
++              <p data-i18n="carsText">Cars are one of my interests.</p>
++            </article>
++            <article>
++              <h3 data-i18n="businessTitle">Business &amp; marketing</h3>
++              <p data-i18n="businessText">Business and marketing are part of my interests and activity.</p>
++            </article>
++          </div>
++        </div>
++      </section>
++      <section id="direction" class="section wrap direction-grid" aria-labelledby="direction-title">
++        <div>
++          <p class="eyebrow" data-i18n="directionEyebrow">LOOKING AHEAD</p>
++          <h2 id="direction-title" data-i18n="directionTitle">Keep learning. Keep moving.</h2>
++          <p class="intro" data-i18n="directionText">I want to continue exploring IT, business and marketing while developing my skills through practical work.</p>
++        </div>
++        <article class="goal-card">
++          <p class="eyebrow" data-i18n="goalLabel">A personal aspiration</p>
++          <h3 data-i18n="goalTitle">2023 BMW M3</h3>
++          <div class="road-line" aria-hidden="true"></div>
++          <p data-i18n="goalText">Owning a 2023 BMW M3 is a future personal goal.</p>
++        </article>
++      </section>
++      <section id="contact" class="section contact-section" aria-labelledby="contact-title">
++        <div class="wrap">
++          <p class="eyebrow" data-i18n="contactEyebrow">OPEN A CONVERSATION</p>
++          <h2 id="contact-title" data-i18n="contactTitle">Let’s connect.</h2>
++          <p class="intro" data-i18n="contactText">Find my public profiles below. These links take you to external services.</p>
++          <div class="contact-links">
++            <a href="https://github.com/Scaenly" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
++            <a href="https://t.me/scaenly" rel="noopener noreferrer">Telegram <span aria-hidden="true">↗</span></a>
++            <a href="https://www.instagram.com/scaev.n/" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
++          </div>
++          <aside class="privacy">
++            <h3 data-i18n="privacyTitle">A small privacy note</h3>
++            <p data-i18n="privacyText">The portfolio code collects no messages, uses no analytics and stores no persistent language preference. The selected language lives in the URL. Hosting and external profile services may process data under their own policies.</p>
++          </aside>
++        </div>
++      </section>
++    </main>
++    <footer class="wrap site-footer">
++      <div>
++        <p data-i18n="footer">Yerassyl Arystanbek · Personal learning portfolio</p>
++        <p class="small" data-i18n="sourceNote">Original artwork. AI-assisted website and course prototypes.</p>
++      </div>
++      <a class="text-link" href="#home" data-i18n="backTop">Back to top</a>
++    </footer>
++  </body>
+ </html>
+--- before/site/styles.css
++++ after/site/styles.css
+@@ -1,5 +1,738 @@
+-:root{color-scheme:dark;--bg:#101310;--surface:#191e19;--surface-2:#202820;--text:#f0f3e9;--muted:#b4bfb0;--accent:#d1f66a;--line:#384236;--radius:1.2rem;font-family:Arial,Helvetica,sans-serif;font-synthesis:none}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:2rem}body{margin:0;background:var(--bg);color:var(--text);font-size:1rem;line-height:1.6}a{color:inherit;text-underline-offset:.25em}button,select{font:inherit;color:inherit}button,a,select{-webkit-tap-highlight-color:transparent}button,select{min-height:44px}button{cursor:pointer}a:focus-visible,button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:5px}a:hover{color:var(--accent)}p,h1,h2,h3,figure{margin:0}p+p{margin-top:1rem}h1,h2,h3{line-height:1.08;letter-spacing:-.04em;overflow-wrap:anywhere}h1{font-size:clamp(3.5rem,6.2vw,6.1rem);max-width:11ch}h2{font-size:clamp(2.25rem,4vw,4rem);max-width:19ch}h3{font-size:1.65rem}p{text-wrap:pretty}img{max-width:100%;display:block}.wrap{width:min(1180px,calc(100% - 64px));margin-inline:auto}.skip-link{position:fixed;z-index:10;left:1rem;top:1rem;transform:translateY(-200%);padding:1rem;background:var(--accent);color:var(--bg);font-weight:700}.skip-link:focus{transform:translateY(0)}.site-header{padding-top:1.5rem}.header-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}.wordmark{font-weight:900;font-size:2rem;text-decoration:none;letter-spacing:-.1em;min-width:44px;min-height:44px}.wordmark span{color:var(--accent)}.language-form{display:flex;align-items:center;gap:.65rem;margin-left:auto}.language-form label{color:var(--muted);font-size:.85rem}.language-form select{background:var(--surface);border:1px solid var(--line);border-radius:.45rem;padding:.4rem .5rem;max-width:145px}.language-form button{padding:.4rem .85rem;border-radius:.45rem;border:1px solid var(--line);background:transparent}.language-form button:hover{border-color:var(--accent)}.site-nav{display:flex;justify-content:space-between;gap:.5rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:1rem;flex-wrap:wrap}.site-nav a{display:inline-flex;align-items:center;min-height:48px;padding:.5rem .65rem;text-decoration:none;font-size:.9rem}.site-nav a:first-child{padding-left:0}.language-status{font-size:.75rem;color:var(--muted);min-height:1.6em;margin-top:.45rem}.menu-toggle{background:var(--surface);border:1px solid var(--line);border-radius:.45rem;padding:.4rem .8rem}.fallback-note{font-size:.9rem;margin-top:1rem;color:var(--accent)}.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:1.5rem;align-items:center;padding-block:4.5rem 5.5rem}.eyebrow{font-size:.73rem;font-weight:700;letter-spacing:.15em;color:var(--accent);line-height:1.6;text-transform:uppercase;margin-bottom:1.3rem}.hero-lead{font-size:clamp(1.3rem,2vw,1.8rem);line-height:1.3;max-width:23ch;margin-top:1.8rem;color:var(--accent);letter-spacing:-.02em}.hero-text{color:var(--muted);max-width:52ch;margin-top:1rem}.actions{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;margin-top:2rem}.button{display:inline-flex;justify-content:center;align-items:center;min-height:48px;padding:.8rem 1.2rem;text-decoration:none;border-radius:.4rem;font-weight:700;font-size:.9rem}.primary{background:var(--accent);color:var(--bg)}.primary:hover{background:#e1ff94;color:var(--bg)}.text-link{min-height:44px;display:inline-flex;align-items:center;font-size:.9rem;font-weight:700}.hero-art{position:relative;align-self:stretch;min-width:0;display:flex;flex-direction:column;justify-content:center}.hero-art img{width:100%;height:auto}.hero-art figcaption{font-size:.7rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);text-align:center;margin-top:.8rem}.section{padding-block:5.5rem;border-top:1px solid var(--line);scroll-margin-top:1.5rem}.section-heading{margin-bottom:2.5rem}.intro{max-width:65ch;color:var(--muted);margin-top:1.4rem}.education-grid,.direction-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:4rem}.education-card{border-left:1px solid var(--line);padding-left:2rem}.education-heading{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem}.education-heading h3{font-size:2.6rem}.marker{background:var(--accent);width:10px;height:10px;border-radius:50%;flex-shrink:0;box-shadow:0 0 0 7px #d1f66a15}.accent{color:var(--accent);margin-top:.5rem}.education-card>p{color:var(--muted)}.note{padding:1.2rem 1.4rem;background:var(--surface);margin-top:1.5rem;border-radius:.5rem}.note strong{font-size:.9rem}.note p{font-size:.85rem;color:var(--muted);margin-top:.4rem}.project-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}.project-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}.project-graphic{height:220px;background:repeating-linear-gradient(0deg,transparent,transparent 31px,#ffffff05 32px),repeating-linear-gradient(90deg,transparent,transparent 31px,#ffffff05 32px),#1e271e;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}.campus-graphic span{position:absolute;border:1px solid #91ae6e;background:#31442a;bottom:44px;width:20%;transform:skewY(-12deg)}.campus-graphic span:nth-child(1){height:84px;left:19%}.campus-graphic span:nth-child(2){height:130px;left:40%;background:#597638}.campus-graphic span:nth-child(3){height:60px;left:61%}.campus-graphic i{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--accent);left:50%;top:30px;box-shadow:0 0 28px #d1f665}.stock-graphic{display:flex;align-items:center;justify-content:center;gap:10px}.stock-graphic span{height:70px;width:17%;border:1px solid #a9c67a;background:#31442a;transform:skewY(-10deg)}.stock-graphic span:nth-child(2){margin-top:-25px;background:#597638}.stock-graphic span:nth-child(3){margin-top:25px}.stock-graphic span:nth-child(4){margin-top:-10px}.stock-graphic i{position:absolute;width:65%;height:1px;background:var(--accent);top:55%;transform:rotate(-12deg)}.card-content{padding:2rem}.tag{font-size:.72rem;color:var(--accent);margin-bottom:1rem}.card-content h3{font-size:2rem;margin-bottom:1rem}.card-content>p:last-child{color:var(--muted)}.repository-note{display:flex;align-items:center;gap:2rem;margin-top:1.5rem}.repository-note a{flex-shrink:0}.repository-note p{font-size:.82rem;color:var(--muted);max-width:65ch}.interests-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:1.5rem}.football-card{position:relative;border-radius:var(--radius);background:var(--surface);padding:2.5rem;overflow:hidden}.football-card h3{margin-bottom:1rem}.football-card>p{position:relative;max-width:47ch;color:var(--muted)}.pitch-mark{position:absolute;border:1px solid #91ad6c22;right:-35px;top:25px;width:160px;height:210px}.pitch-mark:before{content:"";border:1px solid #91ad6c22;border-radius:50%;width:70px;height:70px;position:absolute;top:67px;left:43px}.pitch-mark:after{content:"";height:1px;width:100%;position:absolute;top:50%;background:#91ad6c22}.training-trail{display:flex;gap:1.5rem;flex-wrap:wrap;margin-block:2rem;padding-left:1rem;border-left:2px solid var(--accent);color:var(--accent);font-weight:700;font-size:.85rem}.small{font-size:.78rem;color:var(--muted)}.interest-stack{display:grid;gap:1.5rem}.interest-stack article{padding:1.5rem 1.8rem;border:1px solid var(--line);border-radius:var(--radius)}.interest-stack p{color:var(--muted);margin-top:.8rem}.direction-grid{align-items:center}.goal-card{padding:2.5rem;background:var(--accent);color:var(--bg);border-radius:var(--radius)}.goal-card .eyebrow{color:#3b4d21}.goal-card h3{font-size:clamp(2rem,3.5vw,3.2rem)}.goal-card p:last-child{font-size:.95rem}.road-line{height:45px;margin-block:1rem;position:relative}.road-line:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed #53682c;transform:rotate(-4deg)}.contact-section{background:var(--surface);padding-block:5rem}.contact-links{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.5rem}.contact-links a{display:flex;justify-content:space-between;align-items:center;min-height:80px;padding:1.1rem 1.5rem;font-size:1.3rem;text-decoration:none;border:1px solid var(--line);border-radius:.6rem}.contact-links a:hover{background:var(--surface-2);border-color:var(--accent)}.contact-links span{color:var(--accent)}.privacy{margin-top:3rem;border-top:1px solid var(--line);padding-top:1.5rem;display:grid;grid-template-columns:1fr 2fr;gap:2rem}.privacy h3{font-size:1rem;letter-spacing:0;line-height:1.6}.privacy p{font-size:.82rem;color:var(--muted)}.site-footer{display:flex;justify-content:space-between;gap:1rem;align-items:center;padding-block:2rem}.site-footer p{font-size:.8rem}.site-footer p+p{margin-top:.3rem}
+-@media(min-width:761px){.menu-toggle{display:none!important}}
+-@media(max-width:1000px){.education-grid,.direction-grid{gap:2rem}.hero{gap:0}.hero h1{font-size:4rem}.actions{gap:1rem}.card-content{padding:1.5rem}.repository-note{align-items:flex-start;flex-direction:column;gap:.4rem}}
+-@media(max-width:760px){.wrap{width:calc(100% - 40px)}.site-header{padding-top:1rem}.header-top{gap:.7rem}.wordmark{margin-right:auto}.language-form{width:100%;margin-left:0;justify-content:flex-end;border-top:1px solid var(--line);padding-top:.8rem}.language-form label{margin-right:auto}.language-form select{max-width:145px}.site-nav{display:grid;grid-template-columns:1fr 1fr}.site-nav a:first-child{padding-left:.65rem}.enhanced .site-nav{display:none}.enhanced .site-nav.is-open{display:grid}.language-status{margin-top:.7rem;font-size:.7rem}.hero{grid-template-columns:1fr;padding-block:3rem;gap:1.5rem}.hero h1{font-size:clamp(3rem,12vw,5rem)}.hero-lead{max-width:25ch}.hero-art{max-width:480px;width:100%;margin-inline:auto}.hero-art img{max-height:400px;object-fit:contain}.hero-art figcaption{font-size:.6rem}.section{padding-block:3.5rem}.education-grid,.direction-grid,.project-grid,.interests-grid{grid-template-columns:1fr;gap:1.5rem}.education-card{padding-left:1.5rem;margin-top:1rem}.project-graphic{height:190px}.football-card{padding:1.8rem}.goal-card{padding:2rem}.contact-links{grid-template-columns:1fr;gap:.75rem}.contact-links a{min-height:68px}.privacy{grid-template-columns:1fr;gap:.7rem}.site-footer{align-items:flex-start;flex-direction:column}.section-heading{margin-bottom:1.8rem}}
+-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
++:root {
++  color-scheme:dark;
++  --bg:#101310;
++  --surface:#191e19;
++  --surface-2:#202820;
++  --text:#f0f3e9;
++  --muted:#b4bfb0;
++  --accent:#d1f66a;
++  --line:#384236;
++  --radius:1.2rem;
++  font-family:Arial,Helvetica,sans-serif;
++  font-synthesis:none
++}
++* {
++  box-sizing:border-box
++}
++html {
++  scroll-behavior:smooth;
++  scroll-padding-top:2rem
++}
++body {
++  margin:0;
++  background:var(--bg);
++  color:var(--text);
++  font-size:1rem;
++  line-height:1.6
++}
++a {
++  color:inherit;
++  text-underline-offset:.25em
++}
++button,select {
++  font:inherit;
++  color:inherit
++}
++button,a,select {
++  -webkit-tap-highlight-color:transparent
++}
++button,select {
++  min-height:44px
++}
++button {
++  cursor:pointer
++}
++a:focus-visible,button:focus-visible,select:focus-visible,[tabindex]:focus-visible {
++  outline:3px solid var(--accent);
++  outline-offset:5px
++}
++a:hover {
++  color:var(--accent)
++}
++p,h1,h2,h3,figure {
++  margin:0
++}
++p+p {
++  margin-top:1rem
++}
++h1,h2,h3 {
++  line-height:1.08;
++  letter-spacing:-.04em;
++  overflow-wrap:anywhere
++}
++h1 {
++  font-size:clamp(3.5rem,6.2vw,6.1rem);
++  max-width:11ch
++}
++h2 {
++  font-size:clamp(2.25rem,4vw,4rem);
++  max-width:19ch
++}
++h3 {
++  font-size:1.65rem
++}
++p {
++  text-wrap:pretty
++}
++img {
++  max-width:100%;
++  display:block
++}
++.wrap {
++  width:min(1180px,calc(100% - 64px));
++  margin-inline:auto
++}
++.skip-link {
++  position:fixed;
++  z-index:10;
++  left:1rem;
++  top:1rem;
++  transform:translateY(-200%);
++  padding:1rem;
++  background:var(--accent);
++  color:var(--bg);
++  font-weight:700
++}
++.skip-link:focus {
++  transform:translateY(0)
++}
++.site-header {
++  padding-top:1.5rem
++}
++.header-top {
++  display:flex;
++  align-items:center;
++  justify-content:space-between;
++  gap:1rem;
++  flex-wrap:wrap
++}
++.wordmark {
++  font-weight:900;
++  font-size:2rem;
++  text-decoration:none;
++  letter-spacing:-.1em;
++  min-width:44px;
++  min-height:44px
++}
++.wordmark span {
++  color:var(--accent)
++}
++.language-form {
++  display:flex;
++  align-items:center;
++  gap:.65rem;
++  margin-left:auto
++}
++.language-form label {
++  color:var(--muted);
++  font-size:.85rem
++}
++.language-form select {
++  background:var(--surface);
++  border:1px solid var(--line);
++  border-radius:.45rem;
++  padding:.4rem .5rem;
++  max-width:145px
++}
++.language-form button {
++  padding:.4rem .85rem;
++  border-radius:.45rem;
++  border:1px solid var(--line);
++  background:transparent
++}
++.language-form button:hover {
++  border-color:var(--accent)
++}
++.site-nav {
++  display:flex;
++  justify-content:space-between;
++  gap:.5rem;
++  border-top:1px solid var(--line);
++  border-bottom:1px solid var(--line);
++  margin-top:1rem;
++  flex-wrap:wrap
++}
++.site-nav a {
++  display:inline-flex;
++  align-items:center;
++  min-height:48px;
++  padding:.5rem .65rem;
++  text-decoration:none;
++  font-size:.9rem
++}
++.site-nav a:first-child {
++  padding-left:0
++}
++.language-status {
++  font-size:.75rem;
++  color:var(--muted);
++  min-height:1.6em;
++  margin-top:.45rem
++}
++.menu-toggle {
++  background:var(--surface);
++  border:1px solid var(--line);
++  border-radius:.45rem;
++  padding:.4rem .8rem
++}
++.fallback-note {
++  font-size:.9rem;
++  margin-top:1rem;
++  color:var(--accent)
++}
++.hero {
++  display:grid;
++  grid-template-columns:1.05fr 1fr;
++  gap:1.5rem;
++  align-items:center;
++  padding-block:4.5rem 5.5rem
++}
++.eyebrow {
++  font-size:.73rem;
++  font-weight:700;
++  letter-spacing:.15em;
++  color:var(--accent);
++  line-height:1.6;
++  text-transform:uppercase;
++  margin-bottom:1.3rem
++}
++.hero-lead {
++  font-size:clamp(1.3rem,2vw,1.8rem);
++  line-height:1.3;
++  max-width:23ch;
++  margin-top:1.8rem;
++  color:var(--accent);
++  letter-spacing:-.02em
++}
++.hero-text {
++  color:var(--muted);
++  max-width:52ch;
++  margin-top:1rem
++}
++.actions {
++  display:flex;
++  align-items:center;
++  gap:1.5rem;
++  flex-wrap:wrap;
++  margin-top:2rem
++}
++.button {
++  display:inline-flex;
++  justify-content:center;
++  align-items:center;
++  min-height:48px;
++  padding:.8rem 1.2rem;
++  text-decoration:none;
++  border-radius:.4rem;
++  font-weight:700;
++  font-size:.9rem
++}
++.primary {
++  background:var(--accent);
++  color:var(--bg)
++}
++.primary:hover {
++  background:#e1ff94;
++  color:var(--bg)
++}
++.text-link {
++  min-height:44px;
++  display:inline-flex;
++  align-items:center;
++  font-size:.9rem;
++  font-weight:700
++}
++.hero-art {
++  position:relative;
++  align-self:stretch;
++  min-width:0;
++  display:flex;
++  flex-direction:column;
++  justify-content:center
++}
++.hero-art img {
++  width:100%;
++  height:auto
++}
++.hero-art figcaption {
++  font-size:.7rem;
++  text-transform:uppercase;
++  letter-spacing:.14em;
++  color:var(--muted);
++  text-align:center;
++  margin-top:.8rem
++}
++.section {
++  padding-block:5.5rem;
++  border-top:1px solid var(--line);
++  scroll-margin-top:1.5rem
++}
++.section-heading {
++  margin-bottom:2.5rem
++}
++.intro {
++  max-width:65ch;
++  color:var(--muted);
++  margin-top:1.4rem
++}
++.education-grid,.direction-grid {
++  display:grid;
++  grid-template-columns:.9fr 1.1fr;
++  gap:4rem
++}
++.education-card {
++  border-left:1px solid var(--line);
++  padding-left:2rem
++}
++.education-heading {
++  display:flex;
++  align-items:center;
++  gap:1rem;
++  margin-bottom:1.5rem
++}
++.education-heading h3 {
++  font-size:2.6rem
++}
++.marker {
++  background:var(--accent);
++  width:10px;
++  height:10px;
++  border-radius:50%;
++  flex-shrink:0;
++  box-shadow:0 0 0 7px #d1f66a15
++}
++.accent {
++  color:var(--accent);
++  margin-top:.5rem
++}
++.education-card>p {
++  color:var(--muted)
++}
++.note {
++  padding:1.2rem 1.4rem;
++  background:var(--surface);
++  margin-top:1.5rem;
++  border-radius:.5rem
++}
++.note strong {
++  font-size:.9rem
++}
++.note p {
++  font-size:.85rem;
++  color:var(--muted);
++  margin-top:.4rem
++}
++.project-grid {
++  display:grid;
++  grid-template-columns:1fr 1fr;
++  gap:1.5rem
++}
++.project-card {
++  background:var(--surface);
++  border:1px solid var(--line);
++  border-radius:var(--radius);
++  overflow:hidden
++}
++.project-graphic {
++  height:220px;
++  background:repeating-linear-gradient(0deg,transparent,transparent 31px,#ffffff05 32px),repeating-linear-gradient(90deg,transparent,transparent 31px,#ffffff05 32px),#1e271e;
++  position:relative;
++  overflow:hidden;
++  border-bottom:1px solid var(--line)
++}
++.campus-graphic span {
++  position:absolute;
++  border:1px solid #91ae6e;
++  background:#31442a;
++  bottom:44px;
++  width:20%;
++  transform:skewY(-12deg)
++}
++.campus-graphic span:nth-child(1) {
++  height:84px;
++  left:19%
++}
++.campus-graphic span:nth-child(2) {
++  height:130px;
++  left:40%;
++  background:#597638
++}
++.campus-graphic span:nth-child(3) {
++  height:60px;
++  left:61%
++}
++.campus-graphic i {
++  position:absolute;
++  width:8px;
++  height:8px;
++  border-radius:50%;
++  background:var(--accent);
++  left:50%;
++  top:30px;
++  box-shadow:0 0 28px #d1f665
++}
++.stock-graphic {
++  display:flex;
++  align-items:center;
++  justify-content:center;
++  gap:10px
++}
++.stock-graphic span {
++  height:70px;
++  width:17%;
++  border:1px solid #a9c67a;
++  background:#31442a;
++  transform:skewY(-10deg)
++}
++.stock-graphic span:nth-child(2) {
++  margin-top:-25px;
++  background:#597638
++}
++.stock-graphic span:nth-child(3) {
++  margin-top:25px
++}
++.stock-graphic span:nth-child(4) {
++  margin-top:-10px
++}
++.stock-graphic i {
++  position:absolute;
++  width:65%;
++  height:1px;
++  background:var(--accent);
++  top:55%;
++  transform:rotate(-12deg)
++}
++.card-content {
++  padding:2rem
++}
++.tag {
++  font-size:.72rem;
++  color:var(--accent);
++  margin-bottom:1rem
++}
++.card-content h3 {
++  font-size:2rem;
++  margin-bottom:1rem
++}
++.card-content>p:last-child {
++  color:var(--muted)
++}
++.repository-note {
++  display:flex;
++  align-items:center;
++  gap:2rem;
++  margin-top:1.5rem
++}
++.repository-note a {
++  flex-shrink:0
++}
++.repository-note p {
++  font-size:.82rem;
++  color:var(--muted);
++  max-width:65ch
++}
++.interests-grid {
++  display:grid;
++  grid-template-columns:1.2fr 1fr;
++  gap:1.5rem
++}
++.football-card {
++  position:relative;
++  border-radius:var(--radius);
++  background:var(--surface);
++  padding:2.5rem;
++  overflow:hidden
++}
++.football-card h3 {
++  margin-bottom:1rem
++}
++.football-card>p {
++  position:relative;
++  max-width:47ch;
++  color:var(--muted)
++}
++.pitch-mark {
++  position:absolute;
++  border:1px solid #91ad6c22;
++  right:-35px;
++  top:25px;
++  width:160px;
++  height:210px
++}
++.pitch-mark:before {
++  content:"";
++  border:1px solid #91ad6c22;
++  border-radius:50%;
++  width:70px;
++  height:70px;
++  position:absolute;
++  top:67px;
++  left:43px
++}
++.pitch-mark:after {
++  content:"";
++  height:1px;
++  width:100%;
++  position:absolute;
++  top:50%;
++  background:#91ad6c22
++}
++.training-trail {
++  display:flex;
++  gap:1.5rem;
++  flex-wrap:wrap;
++  margin-block:2rem;
++  padding-left:1rem;
++  border-left:2px solid var(--accent);
++  color:var(--accent);
++  font-weight:700;
++  font-size:.85rem
++}
++.small {
++  font-size:.78rem;
++  color:var(--muted)
++}
++.interest-stack {
++  display:grid;
++  gap:1.5rem
++}
++.interest-stack article {
++  padding:1.5rem 1.8rem;
++  border:1px solid var(--line);
++  border-radius:var(--radius)
++}
++.interest-stack p {
++  color:var(--muted);
++  margin-top:.8rem
++}
++.direction-grid {
++  align-items:center
++}
++.goal-card {
++  padding:2.5rem;
++  background:var(--accent);
++  color:var(--bg);
++  border-radius:var(--radius)
++}
++.goal-card .eyebrow {
++  color:#3b4d21
++}
++.goal-card h3 {
++  font-size:clamp(2rem,3.5vw,3.2rem)
++}
++.goal-card p:last-child {
++  font-size:.95rem
++}
++.road-line {
++  height:45px;
++  margin-block:1rem;
++  position:relative
++}
++.road-line:before {
++  content:"";
++  position:absolute;
++  left:0;
++  right:0;
++  top:50%;
++  border-top:2px dashed #53682c;
++  transform:rotate(-4deg)
++}
++.contact-section {
++  background:var(--surface);
++  padding-block:5rem
++}
++.contact-links {
++  display:grid;
++  grid-template-columns:repeat(3,1fr);
++  gap:1rem;
++  margin-top:2.5rem
++}
++.contact-links a {
++  display:flex;
++  justify-content:space-between;
++  align-items:center;
++  min-height:80px;
++  padding:1.1rem 1.5rem;
++  font-size:1.3rem;
++  text-decoration:none;
++  border:1px solid var(--line);
++  border-radius:.6rem
++}
++.contact-links a:hover {
++  background:var(--surface-2);
++  border-color:var(--accent)
++}
++.contact-links span {
++  color:var(--accent)
++}
++.privacy {
++  margin-top:3rem;
++  border-top:1px solid var(--line);
++  padding-top:1.5rem;
++  display:grid;
++  grid-template-columns:1fr 2fr;
++  gap:2rem
++}
++.privacy h3 {
++  font-size:1rem;
++  letter-spacing:0;
++  line-height:1.6
++}
++.privacy p {
++  font-size:.82rem;
++  color:var(--muted)
++}
++.site-footer {
++  display:flex;
++  justify-content:space-between;
++  gap:1rem;
++  align-items:center;
++  padding-block:2rem
++}
++.site-footer p {
++  font-size:.8rem
++}
++.site-footer p+p {
++  margin-top:.3rem
++}
++@media(min-width:761px) {
++  .menu-toggle {
++    display:none!important
++  }
++}
++@media(max-width:1000px) {
++  .education-grid,.direction-grid {
++    gap:2rem
++  }
++  .hero {
++    gap:0
++  }
++  .hero h1 {
++    font-size:4rem
++  }
++  .actions {
++    gap:1rem
++  }
++  .card-content {
++    padding:1.5rem
++  }
++  .repository-note {
++    align-items:flex-start;
++    flex-direction:column;
++    gap:.4rem
++  }
++}
++@media(max-width:760px) {
++  .wrap {
++    width:calc(100% - 40px)
++  }
++  .site-header {
++    padding-top:1rem
++  }
++  .header-top {
++    gap:.7rem
++  }
++  .wordmark {
++    margin-right:auto
++  }
++  .language-form {
++    width:100%;
++    margin-left:0;
++    justify-content:flex-end;
++    border-top:1px solid var(--line);
++    padding-top:.8rem
++  }
++  .language-form label {
++    margin-right:auto
++  }
++  .language-form select {
++    max-width:145px
++  }
++  .site-nav {
++    display:grid;
++    grid-template-columns:1fr 1fr
++  }
++  .site-nav a:first-child {
++    padding-left:.65rem
++  }
++  .enhanced .site-nav {
++    display:none
++  }
++  .enhanced .site-nav.is-open {
++    display:grid
++  }
++  .language-status {
++    margin-top:.7rem;
++    font-size:.7rem
++  }
++  .hero {
++    grid-template-columns:1fr;
++    padding-block:3rem;
++    gap:1.5rem
++  }
++  .hero h1 {
++    font-size:clamp(3rem,12vw,5rem)
++  }
++  .hero-lead {
++    max-width:25ch
++  }
++  .hero-art {
++    max-width:480px;
++    width:100%;
++    margin-inline:auto
++  }
++  .hero-art img {
++    max-height:400px;
++    object-fit:contain
++  }
++  .hero-art figcaption {
++    font-size:.6rem
++  }
++  .section {
++    padding-block:3.5rem
++  }
++  .education-grid,.direction-grid,.project-grid,.interests-grid {
++    grid-template-columns:1fr;
++    gap:1.5rem
++  }
++  .education-card {
++    padding-left:1.5rem;
++    margin-top:1rem
++  }
++  .project-graphic {
++    height:190px
++  }
++  .football-card {
++    padding:1.8rem
++  }
++  .goal-card {
++    padding:2rem
++  }
++  .contact-links {
++    grid-template-columns:1fr;
++    gap:.75rem
++  }
++  .contact-links a {
++    min-height:68px
++  }
++  .privacy {
++    grid-template-columns:1fr;
++    gap:.7rem
++  }
++  .site-footer {
++    align-items:flex-start;
++    flex-direction:column
++  }
++  .section-heading {
++    margin-bottom:1.8rem
++  }
++}
++@media(prefers-reduced-motion:reduce) {
++  html {
++    scroll-behavior:auto
++  }
++  * {
++    animation:none!important;
++    transition:none!important
++  }
++}
+--- before/site/lang/kk.json
++++ after/site/lang/kk.json
+@@ -60,5 +60,6 @@
+   "privacyText": "Портфолио коды хабарламаларды жинамайды, аналитиканы қолданбайды және тіл таңдауын тұрақты сақтау орнына жазбайды. Таңдалған тіл URL ішінде көрсетіледі. Хостинг пен сыртқы парақша қызметтері деректерді өз ережелеріне сәйкес өңдеуі мүмкін.",
+   "backTop": "Жоғарыға",
+   "footer": "Ерасыл Арыстанбек · Жеке оқу портфолиосы",
+-  "sourceNote": "Түпнұсқа графика. Сайт пен оқу прототиптері ЖИ көмегімен жасалған."
++  "sourceNote": "Түпнұсқа графика. Сайт пен оқу прототиптері ЖИ көмегімен жасалған.",
++  "loading": "Таңдалған тіл жүктелуде…"
+ }
+--- before/site/lang/ru.json
++++ after/site/lang/ru.json
+@@ -60,5 +60,6 @@
+   "privacyText": "Код портфолио не собирает сообщения, не использует аналитику и не сохраняет выбор языка в постоянном хранилище. Выбранный язык указан в URL. Хостинг и внешние сервисы профилей могут обрабатывать данные по своим правилам.",
+   "backTop": "Наверх",
+   "footer": "Ерасыл Арыстанбек · Личное учебное портфолио",
+-  "sourceNote": "Оригинальная графика. Сайт и учебные прототипы созданы с помощью ИИ."
++  "sourceNote": "Оригинальная графика. Сайт и учебные прототипы созданы с помощью ИИ.",
++  "loading": "Загрузка выбранного языка…"
+ }
+--- before/site/lang/en.json
++++ after/site/lang/en.json
+@@ -60,5 +60,6 @@
+   "privacyText": "The portfolio code collects no messages, uses no analytics and stores no persistent language preference. The selected language lives in the URL. Hosting and external profile services may process data under their own policies.",
+   "backTop": "Back to top",
+   "footer": "Yerassyl Arystanbek · Personal learning portfolio",
+-  "sourceNote": "Original artwork. AI-assisted website and course prototypes."
++  "sourceNote": "Original artwork. AI-assisted website and course prototypes.",
++  "loading": "Loading the selected language…"
+ }
+--- before/tests/source_checks.py
++++ after/tests/source_checks.py
+@@ -97,6 +97,8 @@
+     require(not any(f.name=='.env' or f.name=='node_modules' for f in SITE.rglob('*')), 'Forbidden file')
+ check('Heuristic sensitive-data/file scan (not a privacy guarantee)', privacy)
+ check('Three-language factual qualification phrases exist', lambda:require(all(all(word in dictionaries[lang][key] for word in words) for lang, key, words in [('en','smartText',['AI assistance','course prototype']),('en','stockText',['AI assistance','course prototype']),('ru','smartText',['учебный прототип','ИИ']),('ru','stockText',['учебный прототип','ИИ']),('kk','smartText',['ЖИ','оқу прототипі']),('kk','stockText',['ЖИ','оқу прототипі']),('en','footballText',['previously']),('ru','footballText',['Ранее']),('kk','footballText',['Бұрын']),('en','goalText',['Owning','2023 BMW M3','future personal goal']),('ru','goalText',['Владеть','BMW M3 2023','будущая личная цель']),('kk','goalText',['2023','BMW M3','ие болу','болашақтағы жеке мақсатым'])]), 'Qualification absent'))
++check('Initial form is not busy; loading messages exist in all dictionaries', lambda:require(any(n['tag']=='form' and n['attrs'].get('id')=='language-form' and n['attrs'].get('aria-busy')=='false' for n in nodes) and all(isinstance(d.get('loading'),str) and d['loading'].strip() for d in dictionaries.values()), 'Busy/loading contract missing'))
++check('HTML and CSS source avoid giant markup/rule lines', lambda:require(max(map(len,html.splitlines()))<600 and max(map(len,css.splitlines()))<200, 'Source formatting exceeded bounds'))
+ check('Focus and reduced-motion rules present (source-only)', lambda:require(':focus-visible' in css and '@media(prefers-reduced-motion:reduce)' in css, 'CSS rules missing'))
+ resources=assets()+['lang/kk.json','lang/ru.json','lang/en.json']
+ size=sum((SITE/f).stat().st_size for f in set(resources))
+--- before/tests/runtime_checks.cjs
++++ after/tests/runtime_checks.cjs
+@@ -31,6 +31,18 @@
+   const textNodes=pairs.filter(x=>'data-i18n' in x.raw.attrs).map(x=>x.node);
+   const ariaNodes=pairs.filter(x=>'data-i18n-aria' in x.raw.attrs).map(x=>x.node);
+   const windowListeners={}, documentListeners={}, requests=[];
++  let timerId=0;
++  const timers=new Map();
++  const clearedTimers=[];
++  function setTimeoutControlled(callback, delay) {
++    const id=++timerId;
++    timers.set(id,{callback,delay});
++    return id;
++  }
++  function clearTimeoutControlled(id) {
++    clearedTimers.push(id);
++    timers.delete(id);
++  }
+   const window={location:{href:url},addEventListener(type,fn){windowListeners[type]=fn},history:{replaceState(_s,_t,newUrl){window.location.href=String(newUrl)}}};
+   const htmlNode=pairs.find(x=>x.raw.tag==='html').node;
+   const description=pairs.find(x=>x.raw.tag==='meta'&&x.raw.attrs.name==='description').node;
+@@ -39,16 +51,23 @@
+     querySelector(selector){if(selector.startsWith('#'))return byId(selector.slice(1));if(selector==='.menu-toggle')return pairs.find(x=>x.raw.attrs.class==='menu-toggle').node;if(selector==='meta[name="description"]')return description;throw Error('Unknown selector '+selector)},
+     addEventListener(type,fn){documentListeners[type]=fn}};
+   const fetch=async resource=>{requests.push(resource);if(fetchOverride)return fetchOverride(resource);const lang=resource.match(/lang\/(kk|ru|en)\.json$/)?.[1];assert.ok(lang,'Only allowlisted local fetch');return {ok:true,json:async()=>structuredClone(dictionaries[lang])}};
+-  vm.runInNewContext(source,{document,window,fetch,URL,Map,Set,Error,console},{filename:'actual-site-app.js'});
++  vm.runInNewContext(source,{document,window,fetch,URL,Map,Set,Error,console,setTimeout:setTimeoutControlled,clearTimeout:clearTimeoutControlled},{filename:'actual-site-app.js'});
+   await tick();
+-  return {document,window,htmlNode,description,byId,textNodes,ariaNodes,requests,windowListeners,documentListeners,
++  return {document,window,htmlNode,description,byId,textNodes,ariaNodes,requests,windowListeners,documentListeners,timers,clearedTimers,
++    async fireTimer(id) {
++      const timer=timers.get(id);
++      assert.ok(timer,'Timer must be pending');
++      timers.delete(id);
++      timer.callback();
++      await tick();
++    },
+     menu:pairs.find(x=>x.raw.attrs.class==='menu-toggle').node,
+     async submit(lang){byId('language').value=lang;let prevented=false;byId('language-form').dispatch('submit',{preventDefault(){prevented=true}});assert.equal(prevented,true);await tick()},
+     assertLanguage(lang,message='applied'){
+       assert.equal(htmlNode.lang,lang);assert.equal(document.title,dictionaries[lang].metaTitle);assert.equal(description.content,dictionaries[lang].metaDescription);
+       for(const n of textNodes)assert.equal(n.textContent,dictionaries[lang][n.dataset.i18n==='ready'?message:n.dataset.i18n]);
+       for(const n of ariaNodes)assert.equal(n.attrs['aria-label'],dictionaries[lang][n.dataset.i18nAria]);
+-      const state=new URL(window.location.href);assert.equal(state.searchParams.get('lang'),lang);assert.equal(state.pathname,'/portfolio/');assert.equal(state.hash,'#projects');assert.equal(state.searchParams.get('ref'),'course');assert.equal(byId('language').value,lang);
++      const state=new URL(window.location.href);assert.equal(state.searchParams.get('lang'),lang);assert.equal(state.pathname,'/portfolio/');assert.equal(state.hash,'#projects');assert.equal(state.searchParams.get('ref'),'course');assert.equal(byId('language').value,lang);assert.equal(byId('language-form').attrs['aria-busy'],'false');assert.equal(byId('language').attrs.disabled,undefined);
+     }
+   };
+ }
+@@ -65,7 +84,89 @@
+   await test('Race: stale request failure cannot overwrite newer English selection',async()=>{let rejectKk;const h=await setup(undefined,()=>new Promise((_resolve,reject)=>{rejectKk=reject}));await h.submit('kk');await h.submit('en');h.assertLanguage('en');rejectKk(Error('Instrumented late failure'));await tick();h.assertLanguage('en')});
+   await test('Popstate reads URL language while preserving section and other query',async()=>{const h=await setup();h.window.location.href='https://example.test/portfolio/?ref=course&lang=ru#projects';h.windowListeners.popstate();await tick();h.assertLanguage('ru','ready')});
+   await test('Menu click, Escape focus restoration and navigation close',async()=>{const h=await setup();assert.equal(h.menu.hidden,false);h.menu.dispatch('click');assert.equal(h.menu.attrs['aria-expanded'],'true');assert.equal(h.byId('main-nav').classList.contains('is-open'),true);h.documentListeners.keydown({key:'Escape'});assert.equal(h.menu.attrs['aria-expanded'],'false');assert.equal(h.menu.focused,true);h.menu.dispatch('click');h.byId('main-nav').dispatch('click',{target:{closest:()=>({})}});assert.equal(h.menu.attrs['aria-expanded'],'false')});
++  await test('Pending request announces loading in currently displayed Russian and keeps controls enabled',async()=>{
++    const h=await setup(undefined,resource=>resource.includes('kk')?new Promise(()=>{}):Promise.resolve({ok:true,json:async()=>dictionaries.ru}));
++    await h.submit('ru');
++    assert.equal(h.timers.size,0,'Success clears deadline');
++    await h.submit('kk');
++    assert.equal(h.htmlNode.lang,'ru');
++    assert.equal(h.byId('language-status').textContent,dictionaries.ru.loading);
++    assert.equal(h.byId('language-form').attrs['aria-busy'],'true');
++    assert.equal(h.byId('language').attrs.disabled,undefined);
++    assert.equal(h.byId('language-form').attrs.disabled,undefined);
++    const [id,timer]=[...h.timers][0];
++    assert.equal(timer.delay,8000);
++    await h.fireTimer(id);
++    h.assertLanguage('en','unavailable');
++    assert.equal(h.timers.size,0);
++    assert.ok(h.clearedTimers.includes(id),'Timeout handle cleared in finally');
++  });
++  await test('Pending request announces loading in currently displayed Kazakh',async()=>{
++    const h=await setup(undefined,resource=>resource.includes('ru')?new Promise(()=>{}):Promise.resolve({ok:true,json:async()=>dictionaries.kk}));
++    await h.submit('kk');h.assertLanguage('kk');
++    await h.submit('ru');
++    assert.equal(h.htmlNode.lang,'kk');
++    assert.equal(h.byId('language-status').textContent,dictionaries.kk.loading);
++    assert.equal(h.byId('language-form').attrs['aria-busy'],'true');
++    await h.fireTimer([...h.timers.keys()][0]);h.assertLanguage('en','unavailable');assert.equal(h.timers.size,0);
++  });
++  await test('Pending initial request announces English loading without changing URL early',async()=>{
++    const h=await setup('https://example.test/portfolio/?ref=course&lang=kk#projects',()=>new Promise(()=>{}));
++    assert.equal(h.byId('language-status').textContent,dictionaries.en.loading);
++    assert.equal(h.byId('language-form').attrs['aria-busy'],'true');
++    assert.equal(h.htmlNode.lang,'en');
++    assert.equal(new URL(h.window.location.href).searchParams.get('lang'),'kk');
++    await h.fireTimer([...h.timers.keys()][0]);
++    h.assertLanguage('en','unavailable');
++  });
++  await test('JSON decoding shares the same 8-second deadline as fetch',async()=>{
++    const h=await setup(undefined,async()=>({ok:true,json:()=>new Promise(()=>{})}));
++    await h.submit('kk');
++    assert.equal(h.timers.size,1);
++    const [id,timer]=[...h.timers][0];assert.equal(timer.delay,8000);
++    await h.fireTimer(id);h.assertLanguage('en','unavailable');assert.equal(h.timers.size,0);
++  });
++  await test('Stale deadline cannot overwrite a newer successful selection or busy state',async()=>{
++    const h=await setup(undefined,resource=>resource.includes('kk')?new Promise(()=>{}):Promise.resolve({ok:true,json:async()=>dictionaries.ru}));
++    await h.submit('kk');const stale=[...h.timers.keys()][0];
++    await h.submit('ru');h.assertLanguage('ru');
++    assert.equal(h.timers.size,1,'Only stale pending deadline remains');
++    await h.fireTimer(stale);h.assertLanguage('ru');assert.equal(h.timers.size,0);
++  });
++  await test('Stale deadline does not clear busy for a newer pending request',async()=>{
++    const h=await setup(undefined,()=>new Promise(()=>{}));
++    await h.submit('kk');const older=[...h.timers.keys()][0];
++    await h.submit('ru');const newer=[...h.timers.keys()].find(id=>id!==older);
++    await h.fireTimer(older);
++    assert.equal(h.byId('language-form').attrs['aria-busy'],'true');
++    assert.equal(h.byId('language-status').textContent,dictionaries.en.loading);
++    await h.fireTimer(newer);h.assertLanguage('en','unavailable');assert.equal(h.timers.size,0);
++  });
++  await test('Invalid selection while pending clears busy and survives stale timeout',async()=>{
++    const h=await setup(undefined,()=>new Promise(()=>{}));
++    await h.submit('kk');const stale=[...h.timers.keys()][0];
++    await h.submit('fr');h.assertLanguage('en','unsupported');
++    await h.fireTimer(stale);h.assertLanguage('en','unsupported');assert.equal(h.timers.size,0);
++  });
++  await test('HTTP, JSON and validation failures clear deadline handles and busy state',async()=>{
++    for(const mode of ['network','http','json','validation']) {
++      const h=await setup(undefined,async()=>{
++        if(mode==='network')throw Error('network');
++        return {ok:mode!=='http',json:async()=>{if(mode==='json')throw Error('json');return {}}};
++      });
++      await h.submit('kk');h.assertLanguage('en','unavailable');
++      assert.equal(h.timers.size,0,mode);assert.equal(h.clearedTimers.length,1,mode);
++    }
++  });
++  await test('Post-timeout late JSON result cannot replace fallback or cache timed-out content',async()=>{
++    let finishJson;let calls=0;
++    const h=await setup(undefined,async()=>{calls++;return {ok:true,json:()=>new Promise(resolve=>{finishJson=resolve})}});
++    await h.submit('kk');await h.fireTimer([...h.timers.keys()][0]);h.assertLanguage('en','unavailable');
++    finishJson(dictionaries.kk);await tick();h.assertLanguage('en','unavailable');
++    await h.submit('kk');assert.equal(calls,2,'Timed-out dictionary not cached');
++    await h.fireTimer([...h.timers.keys()][0]);h.assertLanguage('en','unavailable');
++  });
+   console.log(`\nSUMMARY: ${passed} PASS, ${failed} FAIL`);
+-  console.log('LIMITS: actual app.js in Node vm with HTML-derived instrumented DOM, simulated events and local dictionary fetch responses; not browser layout, focus order, network integration, public deployment, external-service availability or independent language review.');
++  console.log('LIMITS: actual app.js in Node vm with HTML-derived instrumented DOM, simulated events, controlled timers and local dictionary fetch responses; not browser layout, focus order, network integration, public deployment, external-service availability or independent language review.');
+   process.exitCode=failed?1:0;
+ })();

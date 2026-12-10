@@ -1,0 +1,56 @@
+[
+  {
+    "heading": "Yerassyl Arystanbek",
+    "lang": "en",
+    "overflow": false,
+    "test": "alternate HTTPS fresh reload",
+    "title": "Yerassyl Arystanbek — Systems, football & what comes next",
+    "url": "https://yerassyl-portfolio.rf.gd/?lang=en"
+  },
+  {
+    "headingTop": 184.65625,
+    "test": "Projects navigation",
+    "url": "https://yerassyl-portfolio.rf.gd/?lang=en#projects",
+    "viewport": 936
+  },
+  {
+    "busy": "false",
+    "lang": "kk",
+    "status": "Қазақ тілі қолданылды. Ағымдағы бөлім сақталды.",
+    "test": "Kazakh language",
+    "title": "Ерасыл Арыстанбек — IT, футбол және болашақ жоспарлар",
+    "url": "https://yerassyl-portfolio.rf.gd/?lang=kk#projects"
+  },
+  {
+    "busy": "false",
+    "lang": "ru",
+    "status": "Русский язык применён. Текущий раздел сохранён.",
+    "test": "Russian language",
+    "title": "Ерасыл Арыстанбек — ИТ, футбол и планы на будущее",
+    "url": "https://yerassyl-portfolio.rf.gd/?lang=ru#projects"
+  },
+  {
+    "busy": "false",
+    "lang": "ru",
+    "test": "Russian fresh reload",
+    "title": "Ерасыл Арыстанбек — ИТ, футбол и планы на будущее",
+    "url": "https://yerassyl-portfolio.rf.gd/?lang=ru#projects"
+  },
+  {
+    "test": "student independent open",
+    "result": "PASS",
+    "observed": "Student explicitly confirmed: Да, сайт открылся."
+  },
+  {
+    "test": "hosted mobile iframe",
+    "result": "NOT VERIFIED",
+    "observed": "Provider displays Cookies are not enabled in third-party iframe. No cookie/privacy protections changed. Keyboard device-toolbar attempt did not change viewport; no mobile emulation result claimed."
+  },
+  {
+    "heading": "Yerassyl Arystanbek",
+    "lang": "en",
+    "test": "final fresh HTTPS navigation",
+    "title": "Yerassyl Arystanbek — Systems, football & what comes next",
+    "url": "https://yerassyl-portfolio.rf.gd/?lang=en"
+  }
+]

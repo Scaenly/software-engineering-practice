@@ -1,0 +1,7 @@
+Actual follow-up checks; executed 2026-12-07.
+PASS: HTML structure, attributes and non-whitespace text tokens preserved except intentional aria-busy=false: True
+PASS: Every CSS non-whitespace token preserved: True
+site/index.html: lines 63 -> 185; maximum line length 1078 -> 268; UTF-8 bytes 8705 -> 10367.
+site/styles.css: lines 5 -> 738; maximum line length 8753 -> 174; UTF-8 bytes 10471 -> 12481.
+PASS: Source suite 26 PASS, 0 FAIL; runtime suite 28 PASS, 0 FAIL (complete output in source-checks.txt/runtime-checks.txt).
+Scope: source-token equivalence and instrumented runtime; no browser run, hosting check or student review.

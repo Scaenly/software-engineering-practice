@@ -1,0 +1,65 @@
+[
+  {
+    "contactLinks": [
+      "https://github.com/Scaenly",
+      "https://t.me/scaenly",
+      "https://www.instagram.com/scaev.n/"
+    ],
+    "images": [
+      {
+        "complete": true,
+        "naturalWidth": 600,
+        "src": "https://yerassyl-arystanbek.infinityfreeapp.com/assets/pitch-drive.svg"
+      }
+    ],
+    "kind": "initial HTTPS page",
+    "lang": "en",
+    "overflow": false,
+    "scripts": [
+      "https://yerassyl-arystanbek.infinityfreeapp.com/app.js"
+    ],
+    "styleSheets": [
+      "https://yerassyl-arystanbek.infinityfreeapp.com/styles.css"
+    ],
+    "title": "Yerassyl Arystanbek — Systems, football & what comes next",
+    "url": "https://yerassyl-arystanbek.infinityfreeapp.com/?i=1&lang=en",
+    "width": 1363
+  },
+  {
+    "headingTop": 184.65625,
+    "test": "Projects navigation after settling",
+    "url": "https://yerassyl-arystanbek.infinityfreeapp.com/?lang=en#projects",
+    "viewport": 936
+  },
+  {
+    "busy": "false",
+    "description": "Ерасыл Арыстанбек, ҚБТУ-дың Ақпараттық жүйелер мамандығының студенті. ЖИ көмегімен жасалған оқу прототиптері, футбол, көліктер және жоспарлар.",
+    "lang": "kk",
+    "status": "Қазақ тілі қолданылды. Ағымдағы бөлім сақталды.",
+    "test": "Kazakh apply preserves Projects",
+    "title": "Ерасыл Арыстанбек — IT, футбол және болашақ жоспарлар",
+    "url": "https://yerassyl-arystanbek.infinityfreeapp.com/?lang=kk#projects"
+  },
+  {
+    "busy": "false",
+    "description": "Ерасыл Арыстанбек, студент КБТУ по направлению «Информационные системы». Учебные прототипы с помощью ИИ, футбол, автомобили и планы.",
+    "lang": "ru",
+    "status": "Русский язык применён. Текущий раздел сохранён.",
+    "test": "Russian apply preserves Projects",
+    "title": "Ерасыл Арыстанбек — ИТ, футбол и планы на будущее",
+    "url": "https://yerassyl-arystanbek.infinityfreeapp.com/?lang=ru#projects"
+  },
+  {
+    "busy": "false",
+    "lang": "en",
+    "status": "English applied. Your section has been preserved.",
+    "test": "English apply preserves Projects",
+    "title": "Yerassyl Arystanbek — Systems, football & what comes next",
+    "url": "https://yerassyl-arystanbek.infinityfreeapp.com/?lang=en#projects"
+  },
+  {
+    "test": "Fresh-load availability after initial successes",
+    "result": "FAIL",
+    "observed": "DNS Resolution Error / domain cannot be found on main-page reload and hosted mobile iframe. User independently reported the same error. InfinityFree domain panel maps the name to htdocs and warns about up to 72 hours DNS caching. No DNS/network/security settings changed."
+  }
+]

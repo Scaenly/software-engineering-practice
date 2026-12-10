@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-07",
+  "primary_public_url": "https://yerassyl-portfolio.rf.gd/?lang=en",
+  "original_url": "https://yerassyl-arystanbek.infinityfreeapp.com/?lang=en",
+  "original_status": "Still displays provider DNS Resolution Error; preserved without deletion",
+  "diagnostics": [
+    "Account Active; original domain is registered in both dashboard and server panel",
+    "Original index.html, styles.css, app.js, assets and lang exist in htdocs",
+    "Original domain spelling exactly matches registered domain",
+    "Executor default DNS lookup returned temporary name-resolution failure; independent environment, not proof of global DNS status",
+    "Completed first control-panel visit; no credentials read or saved",
+    "Created one additional free subdomain in the same InfinityFree account",
+    "File Manager refused uploads outside htdocs; respected the restriction and uploaded the unchanged eight public files into the new domain htdocs folder using the supported archive upload",
+    "Public root / works; /htdocs/ in the public URL returned 404 and is not the site URL"
+  ],
+  "verification": [
+    "Real HTTPS English reload passed",
+    "Kazakh/Russian/English form, status, metadata and #projects preservation observed",
+    "Russian fresh reload passed after asynchronous translation completed",
+    "Student independently confirmed that the new URL opens"
+  ],
+  "limitations": [
+    "Exact cause of original domain failure not proved; alternate domain resolves the immediate availability problem",
+    "Hosted 360px cross-origin iframe received provider cookie wall; no mobile PASS fabricated and privacy settings unchanged",
+    "No second browser engine, peer test, student translation approval or own reflection claimed",
+    "Release tag pending remaining quality work"
+  ],
+  "source": "Same public files as deploy/manifest.json; no application-source edit"
+}

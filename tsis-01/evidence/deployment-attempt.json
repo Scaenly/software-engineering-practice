@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-07",
+  "status": "uploaded; release blocked by unstable public availability",
+  "public_url": "https://yerassyl-arystanbek.infinityfreeapp.com/?lang=en",
+  "deployed_source_commit": "697bc266f8620cad590d3822312d297d1a6d07fb",
+  "upload": "Archive upload/extract through signed-in File Manager into htdocs; eight allowlisted public files; original provider index2.html and empty instruction file left untouched.",
+  "successful_initial_observations": "English portfolio, SVG, styled layout, Projects navigation and kk/ru/en form/metadata/hash all genuinely worked; saved screenshots and DOM observations.",
+  "latest_observation": "Main-page reload and hosted 360px iframe show DNS Resolution Error. User independently reported same error; no final release tag or stable-launch claim.",
+  "panel": "Domain mapped to htdocs; created 2026-12-07; new-domain DNS caching warning up to 72 hours.",
+  "source": "https://forum.infinityfree.com/t/why-isnt-my-domain-working-yet/49237",
+  "limitations": [
+    "No physical-phone/mobile-hosted screenshot passed",
+    "Not all section clicks completed before availability failure",
+    "Stylesheet direct navigation blocked by browser client; applied stylesheet observed on initial portfolio",
+    "No Lighthouse, axe or full certificate-issuer audit",
+    "No host/network/security settings changed to work around error",
+    "Student personal content/translation inspection blocked by DNS; not approved",
+    "Other-person test and own reflection pending"
+  ]
+}

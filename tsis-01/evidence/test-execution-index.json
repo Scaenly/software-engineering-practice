@@ -1,0 +1,114 @@
+[
+  {
+    "id": "T-01",
+    "category": "navigation",
+    "expected": "Every navigation hash resolves to exactly one visible section; heading remains reachable.",
+    "criterion": "AC-02",
+    "execution": "PASS within reported local scope; see report.md \u00a77.2 and actual logs"
+  },
+  {
+    "id": "T-02",
+    "category": "language switching",
+    "expected": "Apply kk, ru, en and compare visible content, title, description, html lang and URL.",
+    "criterion": "AC-03",
+    "execution": "PASS within reported local scope; see report.md \u00a77.2 and actual logs"
+  },
+  {
+    "id": "T-03",
+    "category": "responsive layout",
+    "expected": "Inspect 360 CSS pixel content viewport for horizontal overflow and usable controls.",
+    "criterion": "AC-06",
+    "execution": "PASS within reported local scope; see report.md \u00a77.2 and actual logs"
+  },
+  {
+    "id": "T-04",
+    "category": "responsive layout",
+    "expected": "Inspect 768 and 1440 CSS pixel content viewports.",
+    "criterion": "AC-06",
+    "execution": "PASS within reported local scope; see report.md \u00a77.2 and actual logs"
+  },
+  {
+    "id": "T-05",
+    "category": "links",
+    "expected": "Compare exact GitHub, Telegram and Instagram destinations with user approval.",
+    "criterion": "AC-05",
+    "execution": "PASS within reported local scope; see report.md \u00a77.2 and actual logs"
+  },
+  {
+    "id": "T-06",
+    "category": "forms",
+    "expected": "Use the native language form and keyboard; observe translated status feedback.",
+    "criterion": "AC-03",
+    "execution": "PASS within reported local scope; see report.md \u00a77.2 and actual logs"
+  },
+  {
+    "id": "T-07",
+    "category": "accessibility",
+    "expected": "Inspect landmarks, headings, skip link, form labels, decorative artwork and visible focus.",
+    "criterion": "AC-06",
+    "execution": "PASS within reported local scope; see report.md \u00a77.2 and actual logs"
+  },
+  {
+    "id": "T-08",
+    "category": "accessibility",
+    "expected": "Measure declared text/background contrast pairs and check reduced-motion rules.",
+    "criterion": "AC-06",
+    "execution": "PASS within reported local scope; see report.md \u00a77.2 and actual logs"
+  },
+  {
+    "id": "T-09",
+    "category": "browser compatibility",
+    "expected": "Observe navigation and language changes in the actually available Chromium browser; do not claim Firefox or Safari.",
+    "criterion": "AC-02",
+    "execution": "PASS within reported local scope; see report.md \u00a77.2 and actual logs"
+  },
+  {
+    "id": "T-10",
+    "category": "error handling",
+    "expected": "Load unsupported or hostile lang query values; expect allowlisted English fallback and no executable HTML.",
+    "criterion": "AC-07",
+    "execution": "PASS within reported local scope; see report.md \u00a77.2 and actual logs"
+  },
+  {
+    "id": "T-11",
+    "category": "error handling",
+    "expected": "Inspect initial HTML without executing JS: approved English content and contacts must exist.",
+    "criterion": "AC-07",
+    "execution": "PASS within reported local scope; see report.md \u00a77.2 and actual logs"
+  },
+  {
+    "id": "T-12",
+    "category": "content/privacy",
+    "expected": "Scan website source for private identifiers, phone, secret patterns, invented claims and forbidden tracking/storage.",
+    "criterion": "AC-01",
+    "execution": "PASS within reported local scope; see report.md \u00a77.2 and actual logs"
+  },
+  {
+    "id": "T-13",
+    "category": "content/privacy",
+    "expected": "Verify AI-assisted project wording, past-tense football training and future BMW aspiration in all dictionaries.",
+    "criterion": "AC-04",
+    "execution": "PASS within reported local scope; see report.md \u00a77.2 and actual logs"
+  },
+  {
+    "id": "T-14",
+    "category": "performance",
+    "expected": "Measure total first-load local resources against 300 KB and identify any external runtime requests.",
+    "criterion": "AC-01",
+    "execution": "PASS within reported local scope; see report.md \u00a77.2 and actual logs"
+  },
+  {
+    "id": "T-15",
+    "category": "deployed-site",
+    "expected": "After real deployment verify InfinityFree HTTPS, all sections, every local asset and language form at the public URL.",
+    "criterion": "AC-03",
+    "execution": "FAIL: actual hosted attempt returned DNS Resolution Error; see deployment-attempt.json"
+  },
+  {
+    "id": "T-16",
+    "category": "deployed-site",
+    "expected": "After real deployment check phone-width layout and Kazakh/Cyrillic letters at the public URL.",
+    "criterion": "AC-06",
+    "execution": "FAIL: actual hosted attempt returned DNS Resolution Error; see deployment-attempt.json"
+  }
+]

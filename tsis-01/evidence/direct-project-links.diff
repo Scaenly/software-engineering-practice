@@ -1,0 +1,18 @@
+--- before/site/index.html
++++ after/site/index.html
+@@ -94,6 +94,7 @@
+               <p class="tag" data-i18n="prototype">AI-assisted course prototype</p>
+               <h3>Smart Campus</h3>
+               <p data-i18n="smartText">Smart Campus is a course prototype developed with AI assistance, included in my learning portfolio.</p>
++              <a class="text-link" href="https://github.com/Scaenly/software-engineering-practice/tree/week-08/week-08/app" rel="noopener noreferrer" data-i18n="smartSource">Smart Campus source</a>
+             </div>
+           </article>
+           <article class="project-card">
+@@ -108,6 +109,7 @@
+               <p class="tag" data-i18n="prototype">AI-assisted course prototype</p>
+               <h3>Stock Check</h3>
+               <p data-i18n="stockText">Stock Check is a course prototype developed with AI assistance, included in my learning portfolio.</p>
++              <a class="text-link" href="https://github.com/Scaenly/software-engineering-practice/tree/sis-06/sis-06/code" rel="noopener noreferrer" data-i18n="stockSource">Stock Check source</a>
+             </div>
+           </article>
+         </div>

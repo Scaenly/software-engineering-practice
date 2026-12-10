@@ -1,0 +1,16 @@
+Implemented RV-01 and RV-06. Model: **not displayed**.
+
+`site/app.js` now announces loading in the currently displayed language, marks the language form busy, and applies an **8-second deadline covering fetch and JSON decoding**. Every deadline handle clears through finally. Current-request guards protect fallback and busy state from stale results/timeouts. The form stays enabled for rapid switching. Added matching loading messages to kk/ru/en dictionaries and initial `aria-busy="false"` to HTML.
+
+Reformatted HTML/CSS without changing the visual rules or copy. Verified identical HTML structure/attributes/text tokens apart from the intentional busy attribute, and identical CSS non-whitespace tokens.
+
+| Measure | Before | After |
+| --- | --- | --- |
+| HTML lines / maximum line length | 63 / 1,078 | 185 / 268 |
+| CSS lines / maximum line length | 5 / 8,753 | 738 / 174 |
+
+Actual verification: **26 source PASS, 28 runtime PASS, zero failures**. Controlled-timer cases cover pending feedback in all three displayed languages, stalled fetch/JSON, stale deadlines, busy cleanup, enabled controls and late results. No real eight-second wait or browser result was claimed.
+
+Evidence: `evidence/review-fix.diff`, `evidence/followup-checks.txt`, `evidence/source-checks.txt`, `evidence/runtime-checks.txt`, and the exact follow-up prompt/response files. The conservative local resource total is **35,952 bytes**, including all dictionaries.
+
+The deadline bounds the UI wait; late underlying responses are ignored. Browser rendering, live announcements, hosting and student verification remain unverified in this follow-up. No supplied checker, report, Git or root dist changes were made.

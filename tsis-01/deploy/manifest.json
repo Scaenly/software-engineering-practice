@@ -1,0 +1,57 @@
+[
+  {
+    "path": "index.html",
+    "bytes": 12085,
+    "sha256": "2dc8c1b0187a6d4ef3a20b0e54806eae2fd9c230bc5fd44e6798c2299c2461ca"
+  },
+  {
+    "path": "styles.css",
+    "bytes": 13905,
+    "sha256": "c546ea7b6a51ec35512dcea260bce7274c2e939f6ead2db1933b7da12c0d424a"
+  },
+  {
+    "path": "app.js",
+    "bytes": 5317,
+    "sha256": "7a1e21e6be9ba701c954062a626886a71436bfd59048e82a259d22094e1ec411"
+  },
+  {
+    "path": "assets/favicon.svg",
+    "bytes": 256,
+    "sha256": "f35ef971110766510d99108d6bc416a7064bb4ed3fe38dd2c85cd69e1e34c120"
+  },
+  {
+    "path": "assets/photos/bmw-m3-g80.webp",
+    "bytes": 107068,
+    "sha256": "3a2eccf679d60e2ba24a8029cb8ef5a622976b612beb3c7c1f90d6c8136e3059"
+  },
+  {
+    "path": "assets/photos/football-training.webp",
+    "bytes": 62628,
+    "sha256": "d97266d7d4687a9fdc6b6bf6791039d7d06615e861046105e317fcf1c459220a"
+  },
+  {
+    "path": "assets/photos/yerassyl-portrait.webp",
+    "bytes": 69770,
+    "sha256": "e502c089e9dadf4e1329f47d17e7c545c179de4a55e51076b2e8b872a7599a4f"
+  },
+  {
+    "path": "assets/pitch-drive.svg",
+    "bytes": 2348,
+    "sha256": "56132c5bc2bc2ddbbdb0a02ecd0fac3251b0151d2ffafa4df06645f406c426e5"
+  },
+  {
+    "path": "lang/en.json",
+    "bytes": 4257,
+    "sha256": "15afea0e7e52cbde7053a52dc24bfafa13ba2b0acf19897cef0f6fb37641156a"
+  },
+  {
+    "path": "lang/kk.json",
+    "bytes": 6648,
+    "sha256": "86543a18d779765cf4acd2a6270eecd4af56359da6b21a95f81ea38da7d5b6b7"
+  },
+  {
+    "path": "lang/ru.json",
+    "bytes": 6510,
+    "sha256": "eea4ee60d07d39e3e94e9c77e4373e7a8e65d2af01fa672835e6d234a6450464"
+  }
+]

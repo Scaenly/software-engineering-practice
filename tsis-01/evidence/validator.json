@@ -1,0 +1,131 @@
+{
+  "ok": false,
+  "counts": {
+    "PASS": 12,
+    "FAIL": 2,
+    "ERROR": 0
+  },
+  "total": 14,
+  "rows": [
+    {
+      "id": "D1",
+      "title": "schema and assignment",
+      "verdict": "PASS",
+      "message": "schema 1, assignment tsis-01"
+    },
+    {
+      "id": "D2",
+      "title": "student.name and student.group",
+      "verdict": "PASS",
+      "message": "name and group filled"
+    },
+    {
+      "id": "D3",
+      "title": "student.student_id",
+      "verdict": "FAIL",
+      "message": "student.student_id is empty"
+    },
+    {
+      "id": "D4",
+      "title": "student.github",
+      "verdict": "PASS",
+      "message": "student.github: Scaenly"
+    },
+    {
+      "id": "D5",
+      "title": "assistant.tool",
+      "verdict": "PASS",
+      "message": "assistant.tool: ChatGPT Work / Codex, authorized additional agent"
+    },
+    {
+      "id": "D6",
+      "title": "assistant.model is an exact model name or not displayed",
+      "verdict": "PASS",
+      "message": "assistant.model: not displayed"
+    },
+    {
+      "id": "D7",
+      "title": "site: HTTPS URL, final commit, tag, launch date, languages, authentication",
+      "verdict": "FAIL",
+      "message": "site.release_tag is empty"
+    },
+    {
+      "id": "D8",
+      "title": "checker numbers add up",
+      "verdict": "PASS",
+      "message": "pass + fail + error = 26"
+    },
+    {
+      "id": "D9",
+      "title": "checker numbers match a run made now",
+      "verdict": "PASS",
+      "message": "declared 21/5/0, a run now gives 21/5/0"
+    },
+    {
+      "id": "D10",
+      "title": "checker.commit",
+      "verdict": "PASS",
+      "message": "checker.commit: c8d4c8e656e540812a9e7c1804143267d6300ef8"
+    },
+    {
+      "id": "D11",
+      "title": "known_fails lists exactly what still fails",
+      "verdict": "PASS",
+      "message": "known_fails matches the checker: ['E1', 'L4', 'L11', 'L14', 'L15']"
+    },
+    {
+      "id": "D12",
+      "title": "counts match report.md and ai-evidence.md",
+      "verdict": "PASS",
+      "message": "counts filled and match"
+    },
+    {
+      "id": "D13",
+      "title": "review_findings: three, each naming what it is about",
+      "verdict": "PASS",
+      "message": "4 review findings"
+    },
+    {
+      "id": "D14",
+      "title": "honesty block answered",
+      "verdict": "PASS",
+      "message": "honesty block answered"
+    }
+  ],
+  "declared": {
+    "student_id": "",
+    "github": "Scaenly",
+    "group": "16:00-17:00",
+    "tool": "ChatGPT Work / Codex, authorized additional agent",
+    "model": "not displayed",
+    "project": null,
+    "commit": "c8d4c8e656e540812a9e7c1804143267d6300ef8",
+    "checker": {
+      "pass": 21,
+      "fail": 5,
+      "error": 0
+    },
+    "known_fails": [
+      "E1",
+      "L4",
+      "L11",
+      "L14",
+      "L15"
+    ],
+    "counts": {
+      "functional_requirements": "10",
+      "nonfunctional_requirements": "7",
+      "user_stories": "6",
+      "acceptance_criteria": "7",
+      "tests": "19",
+      "tests_passed": "16",
+      "exchanges": "7"
+    },
+    "findings": [
+      "site/app.js RV-01: pending translation feedback and deadline corrected; controlled timer regression passed; student review pending",
+      "FR-05 RV-02: verified direct Smart Campus and Stock Check source links added; student review pending",
+      "NFR-07 RV-06: HTML/CSS formatted with token-equivalence checks; student review pending",
+      "NFR-05 RV-03: allowlist, safe textContent and stale-request guards retained; student review pending"
+    ]
+  }
+}

@@ -1,0 +1,233 @@
+--- before/tsis-01/site/app.js
++++ after/tsis-01/site/app.js
+@@ -41,6 +41,18 @@
+     }
+   });
+ 
++  function isCompleteDictionary(dictionary) {
++    return Boolean(dictionary && typeof dictionary === 'object'
++      && keys.every(key => typeof dictionary[key] === 'string'));
++  }
++
++  function urlWithLanguage(language) {
++    // Keep the deployment path, other query parameters and current section hash.
++    const url = new URL(window.location.href);
++    url.searchParams.set('lang', language);
++    return url;
++  }
++
+   function render(dictionary, language, message) {
+     textNodes.forEach(node => { node.textContent = dictionary[node.dataset.i18n]; });
+     ariaNodes.forEach(node => { node.setAttribute('aria-label', dictionary[node.dataset.i18nAria]); });
+@@ -49,10 +61,7 @@
+     document.documentElement.lang = language;
+     select.value = language;
+     status.textContent = dictionary[message];
+-    // URL state only: keep the deployment path, other query parameters and section hash.
+-    const url = new URL(window.location.href);
+-    url.searchParams.set('lang', language);
+-    window.history.replaceState(null, '', url);
++    window.history.replaceState(null, '', urlWithLanguage(language));
+   }
+ 
+   async function applyLanguage(language, announce = true) {
+@@ -67,7 +76,7 @@
+         const response = await fetch(`lang/${language}.json`);
+         if (!response.ok) throw new Error('Translation response unavailable');
+         dictionary = await response.json();
+-        if (!dictionary || typeof dictionary !== 'object' || keys.some(key => typeof dictionary[key] !== 'string')) {
++        if (!isCompleteDictionary(dictionary)) {
+           throw new Error('Incomplete translation');
+         }
+         dictionaries.set(language, dictionary);
+--- before/tsis-01/site/index.html
++++ after/tsis-01/site/index.html
+@@ -41,22 +41,22 @@
+   </section>
+   <section id="education" class="section wrap education-grid" aria-labelledby="education-title">
+     <div><p class="eyebrow" data-i18n="educationEyebrow">THE FOUNDATION</p><h2 id="education-title" data-i18n="educationTitle">Learning through coursework.</h2></div>
+-    <div class="education-card"><div class="education-heading"><span class="marker" aria-hidden="true"></span><div><h3 data-i18n="educationPlace">KBTU</h3><p class="accent" data-i18n="educationMajor">Information Systems student</p></div></div><p data-i18n="educationText">My studies are the starting point for exploring IT through course projects. I am learning by turning ideas into prototypes and reviewing the work with AI assistance.</p><div class="note"><strong data-i18n="learningTag">A learning portfolio</strong><p data-i18n="learningNote">The work here represents student coursework. It does not claim professional qualifications or commercial deployment.</p></div></div>
++    <div class="education-card"><div class="education-heading"><span class="marker" aria-hidden="true"></span><div><h3 data-i18n="educationPlace">KBTU</h3><p class="accent" data-i18n="educationMajor">Information Systems student</p></div></div><p data-i18n="educationText">My studies are the starting point for exploring IT through course projects. I am learning by turning ideas into prototypes and reviewing the work with AI assistance.</p><div class="note"><strong data-i18n="learningTag">A learning portfolio</strong><p data-i18n="learningNote">Student coursework and personal interests, gathered in one place.</p></div></div>
+   </section>
+   <section id="projects" class="section wrap" aria-labelledby="projects-title">
+-    <div class="section-heading"><p class="eyebrow" data-i18n="projectsEyebrow">IDEAS INTO PRACTICE</p><h2 id="projects-title" data-i18n="projectsTitle">Course prototypes. Real learning.</h2><p class="intro" data-i18n="projectsIntro">These are AI-assisted course prototypes, presented as learning work rather than finished production services.</p></div>
++    <div class="section-heading"><p class="eyebrow" data-i18n="projectsEyebrow">IDEAS INTO PRACTICE</p><h2 id="projects-title" data-i18n="projectsTitle">Course prototypes. Real learning.</h2><p class="intro" data-i18n="projectsIntro">Two course prototypes developed with AI assistance.</p></div>
+     <div class="project-grid">
+-      <article class="project-card"><div class="project-graphic campus-graphic" aria-hidden="true"><span></span><span></span><span></span><i></i></div><div class="card-content"><p class="tag" data-i18n="prototype">AI-assisted course prototype</p><h3>Smart Campus</h3><p data-i18n="smartText">Smart Campus is a course prototype developed with AI assistance. It is part of my learning portfolio, not a deployed university service.</p></div></article>
+-      <article class="project-card"><div class="project-graphic stock-graphic" aria-hidden="true"><span></span><span></span><span></span><span></span><i></i></div><div class="card-content"><p class="tag" data-i18n="prototype">AI-assisted course prototype</p><h3>Stock Check</h3><p data-i18n="stockText">Stock Check is a course prototype developed with AI assistance. It represents coursework, not a commercial inventory product.</p></div></article>
++      <article class="project-card"><div class="project-graphic campus-graphic" aria-hidden="true"><span></span><span></span><span></span><i></i></div><div class="card-content"><p class="tag" data-i18n="prototype">AI-assisted course prototype</p><h3>Smart Campus</h3><p data-i18n="smartText">Smart Campus is a course prototype developed with AI assistance, included in my learning portfolio.</p></div></article>
++      <article class="project-card"><div class="project-graphic stock-graphic" aria-hidden="true"><span></span><span></span><span></span><span></span><i></i></div><div class="card-content"><p class="tag" data-i18n="prototype">AI-assisted course prototype</p><h3>Stock Check</h3><p data-i18n="stockText">Stock Check is a course prototype developed with AI assistance, included in my learning portfolio.</p></div></article>
+     </div>
+-    <div class="repository-note"><a class="text-link" href="https://github.com/Scaenly" rel="noopener noreferrer" data-i18n="repoLink">Explore coursework on GitHub</a><p data-i18n="repoNote">My public GitHub profile is the starting point for repository evidence. Prototype names do not imply production readiness.</p></div>
++    <div class="repository-note"><a class="text-link" href="https://github.com/Scaenly" rel="noopener noreferrer" data-i18n="repoLink">Explore coursework on GitHub</a><p data-i18n="repoNote">Browse my public GitHub profile for coursework and repositories.</p></div>
+   </section>
+   <section id="beyond" class="section wrap" aria-labelledby="beyond-title">
+     <div class="section-heading"><p class="eyebrow" data-i18n="beyondEyebrow">OFF THE SCREEN</p><h2 id="beyond-title" data-i18n="beyondTitle">Different interests. One direction.</h2></div>
+-    <div class="interests-grid"><article class="football-card"><div class="pitch-mark" aria-hidden="true"></div><h3 data-i18n="footballTitle">Football</h3><p data-i18n="footballText">I previously trained at FC Kairat Academy and FC Mustang. Football is part of my background and interests.</p><div class="training-trail" aria-hidden="true"><span>FC Kairat Academy</span><span>FC Mustang</span></div><p class="small" data-i18n="footballNote">Past training; no current professional-player status or club endorsement is claimed.</p></article><div class="interest-stack"><article><h3 data-i18n="carsTitle">Cars</h3><p data-i18n="carsText">I am interested in cars. Their design and character are part of what draws me to them.</p></article><article><h3 data-i18n="businessTitle">Business &amp; marketing</h3><p data-i18n="businessText">Business and marketing are also part of my interests and activity. I am exploring how ideas are communicated and brought to people.</p></article></div></div>
++    <div class="interests-grid"><article class="football-card"><div class="pitch-mark" aria-hidden="true"></div><h3 data-i18n="footballTitle">Football</h3><p data-i18n="footballText">I previously trained at FC Kairat Academy and FC Mustang.</p><div class="training-trail" aria-hidden="true"><span>FC Kairat Academy</span><span>FC Mustang</span></div><p class="small" data-i18n="footballNote">Football is one of my interests.</p></article><div class="interest-stack"><article><h3 data-i18n="carsTitle">Cars</h3><p data-i18n="carsText">Cars are one of my interests.</p></article><article><h3 data-i18n="businessTitle">Business &amp; marketing</h3><p data-i18n="businessText">Business and marketing are part of my interests and activity.</p></article></div></div>
+   </section>
+-  <section id="direction" class="section wrap direction-grid" aria-labelledby="direction-title"><div><p class="eyebrow" data-i18n="directionEyebrow">LOOKING AHEAD</p><h2 id="direction-title" data-i18n="directionTitle">Keep learning. Keep moving.</h2><p class="intro" data-i18n="directionText">I want to continue exploring IT, business and marketing while developing my skills through practical work.</p></div><article class="goal-card"><p class="eyebrow" data-i18n="goalLabel">A personal aspiration</p><h3 data-i18n="goalTitle">2023 BMW M3</h3><div class="road-line" aria-hidden="true"></div><p data-i18n="goalText">Owning a 2023 BMW M3 is a future personal goal. It is an aspiration, not a statement of current ownership.</p></article></section>
+-  <section id="contact" class="section contact-section" aria-labelledby="contact-title"><div class="wrap"><p class="eyebrow" data-i18n="contactEyebrow">OPEN A CONVERSATION</p><h2 id="contact-title" data-i18n="contactTitle">Let’s connect.</h2><p class="intro" data-i18n="contactText">Find my public profiles below. These links take you to external services.</p><div class="contact-links"><a href="https://github.com/Scaenly" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><a href="https://t.me/scaenly" rel="noopener noreferrer">Telegram <span aria-hidden="true">↗</span></a><a href="https://www.instagram.com/scaev.n/" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a></div><aside class="privacy"><h3 data-i18n="privacyTitle">A small privacy note</h3><p data-i18n="privacyText">This portfolio has no analytics, cookies, persistent browser storage, login or message collection. The language preference stays in the URL. External profile services have their own privacy policies; the hosting provider may process normal access logs.</p></aside></div></section>
++  <section id="direction" class="section wrap direction-grid" aria-labelledby="direction-title"><div><p class="eyebrow" data-i18n="directionEyebrow">LOOKING AHEAD</p><h2 id="direction-title" data-i18n="directionTitle">Keep learning. Keep moving.</h2><p class="intro" data-i18n="directionText">I want to continue exploring IT, business and marketing while developing my skills through practical work.</p></div><article class="goal-card"><p class="eyebrow" data-i18n="goalLabel">A personal aspiration</p><h3 data-i18n="goalTitle">2023 BMW M3</h3><div class="road-line" aria-hidden="true"></div><p data-i18n="goalText">Owning a 2023 BMW M3 is a future personal goal.</p></article></section>
++  <section id="contact" class="section contact-section" aria-labelledby="contact-title"><div class="wrap"><p class="eyebrow" data-i18n="contactEyebrow">OPEN A CONVERSATION</p><h2 id="contact-title" data-i18n="contactTitle">Let’s connect.</h2><p class="intro" data-i18n="contactText">Find my public profiles below. These links take you to external services.</p><div class="contact-links"><a href="https://github.com/Scaenly" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><a href="https://t.me/scaenly" rel="noopener noreferrer">Telegram <span aria-hidden="true">↗</span></a><a href="https://www.instagram.com/scaev.n/" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a></div><aside class="privacy"><h3 data-i18n="privacyTitle">A small privacy note</h3><p data-i18n="privacyText">The portfolio code collects no messages, uses no analytics and stores no persistent language preference. The selected language lives in the URL. Hosting and external profile services may process data under their own policies.</p></aside></div></section>
+ </main>
+ <footer class="wrap site-footer"><div><p data-i18n="footer">Yerassyl Arystanbek · Personal learning portfolio</p><p class="small" data-i18n="sourceNote">Original artwork. AI-assisted website and course prototypes.</p></div><a class="text-link" href="#home" data-i18n="backTop">Back to top</a></footer>
+ </body>
+--- before/tsis-01/site/lang/kk.json
++++ after/tsis-01/site/lang/kk.json
+@@ -29,35 +29,35 @@
+   "educationMajor": "Ақпараттық жүйелер мамандығының студенті",
+   "educationText": "Оқу — курстық жобалар арқылы IT саласын зерттеудің бастауы. Идеяларды прототипке айналдырып, жұмысты ЖИ көмегімен талдау арқылы үйреніп жүрмін.",
+   "learningTag": "Оқу портфолиосы",
+-  "learningNote": "Мұнда студенттік оқу жұмыстары көрсетілген. Олар кәсіби біліктілік немесе коммерциялық қолданыс туралы мәлімдеме емес.",
++  "learningNote": "Оқу жұмыстары мен жеке қызығушылықтар бір жерде жинақталған.",
+   "projectsEyebrow": "ИДЕЯДАН ТӘЖІРИБЕГЕ",
+   "projectsTitle": "Оқу прототиптері. Үйрену тәжірибесі.",
+-  "projectsIntro": "Бұл оқу прототиптері ЖИ көмегімен жасалған. Олар дайын өндірістік қызмет емес, оқу жұмыстары ретінде ұсынылады.",
++  "projectsIntro": "ЖИ көмегімен әзірленген екі оқу прототипі.",
+   "prototype": "ЖИ көмегімен жасалған оқу прототипі",
+-  "smartText": "Smart Campus — ЖИ көмегімен әзірленген оқу прототипі. Бұл менің оқу портфолиомның бөлігі, жұмыс істеп тұрған университет қызметі емес.",
+-  "stockText": "Stock Check — ЖИ көмегімен әзірленген оқу прототипі. Бұл коммерциялық тауар есебі өнімі емес, курстық жұмыс.",
++  "smartText": "Smart Campus — ЖИ көмегімен әзірленген, оқу портфолиома енгізілген оқу прототипі.",
++  "stockText": "Stock Check — ЖИ көмегімен әзірленген, оқу портфолиома енгізілген оқу прототипі.",
+   "repoLink": "GitHub-тағы оқу жұмыстары",
+-  "repoNote": "Репозиторийлерді көруді менің ашық GitHub парақшамнан бастауға болады. Прототип атаулары олардың өндірістік қолдануға дайын екенін білдірмейді.",
++  "repoNote": "Оқу жұмыстары мен репозиторийлерді менің ашық GitHub парақшамнан көруге болады.",
+   "beyondEyebrow": "ЭКРАННАН ТЫС",
+   "beyondTitle": "Түрлі қызығушылық. Ортақ бағыт.",
+   "footballTitle": "Футбол",
+-  "footballText": "Бұрын «Қайрат» ФК академиясында және «Мустанг» ФК-да жаттықтым. Футбол — менің тәжірибем мен қызығушылықтарымның бір бөлігі.",
+-  "footballNote": "Бұл — бұрынғы жаттығулар туралы ақпарат. Қазіргі кәсіби ойыншы мәртебесі немесе клубтардың қолдауы мәлімделмейді.",
++  "footballText": "Бұрын «Қайрат» ФК академиясында және «Мустанг» ФК-да жаттықтым.",
++  "footballNote": "Футбол — қызығушылықтарымның бірі.",
+   "carsTitle": "Көліктер",
+-  "carsText": "Көліктерге қызығамын. Олардың дизайны мен мінезі мені тартады.",
++  "carsText": "Көліктер — қызығушылықтарымның бірі.",
+   "businessTitle": "Бизнес және маркетинг",
+-  "businessText": "Бизнес пен маркетинг те қызығушылықтарым мен қызметімнің бір бөлігі. Идеяларды адамдарға қалай жеткізуге болатынын зерттеп жүрмін.",
++  "businessText": "Бизнес пен маркетинг — қызығушылықтарым мен қызметімнің бір бөлігі.",
+   "directionEyebrow": "БОЛАШАҚҚА КӨЗҚАРАС",
+   "directionTitle": "Үйренуді жалғастыру. Алға жылжу.",
+   "directionText": "Практикалық жұмыс арқылы дағдыларымды дамытып, IT, бизнес және маркетингті зерттеуді жалғастырғым келеді.",
+   "goalLabel": "Жеке арман",
+   "goalTitle": "2023 жылғы BMW M3",
+-  "goalText": "2023 жылғы BMW M3 көлігіне ие болу — болашақтағы жеке мақсатым. Бұл — арман, қазір сол көлікке иемін деген мәлімдеме емес.",
++  "goalText": "2023 жылғы BMW M3 көлігіне ие болу — болашақтағы жеке мақсатым.",
+   "contactEyebrow": "ӘҢГІМЕ БАСТАУ",
+   "contactTitle": "Байланыста болайық.",
+   "contactText": "Төменде менің ашық парақшаларым берілген. Сілтемелер сыртқы қызметтерге апарады.",
+   "privacyTitle": "Құпиялық туралы қысқаша",
+-  "privacyText": "Бұл портфолиода аналитика, cookie файлдары, браузердің тұрақты сақтау орны, аккаунтқа кіру немесе хабарлама жинау жоқ. Тіл таңдауы URL ішінде сақталады. Сыртқы қызметтердің өз құпиялық ережелері бар; хостинг провайдері әдеттегі кіру журналдарын өңдеуі мүмкін.",
++  "privacyText": "Портфолио коды хабарламаларды жинамайды, аналитиканы қолданбайды және тіл таңдауын тұрақты сақтау орнына жазбайды. Таңдалған тіл URL ішінде көрсетіледі. Хостинг пен сыртқы парақша қызметтері деректерді өз ережелеріне сәйкес өңдеуі мүмкін.",
+   "backTop": "Жоғарыға",
+   "footer": "Ерасыл Арыстанбек · Жеке оқу портфолиосы",
+   "sourceNote": "Түпнұсқа графика. Сайт пен оқу прототиптері ЖИ көмегімен жасалған."
+--- before/tsis-01/site/lang/ru.json
++++ after/tsis-01/site/lang/ru.json
+@@ -29,35 +29,35 @@
+   "educationMajor": "Студент направления «Информационные системы»",
+   "educationText": "Учёба — отправная точка для изучения ИТ через курсовые проекты. Я превращаю идеи в прототипы и анализирую работу с помощью ИИ.",
+   "learningTag": "Учебное портфолио",
+-  "learningNote": "Здесь представлены учебные работы. Они не являются заявлением о профессиональной квалификации или коммерческом внедрении.",
++  "learningNote": "Учебные работы и личные интересы, собранные в одном месте.",
+   "projectsEyebrow": "ОТ ИДЕИ К ПРАКТИКЕ",
+   "projectsTitle": "Учебные прототипы. Опыт обучения.",
+-  "projectsIntro": "Эти учебные прототипы созданы с помощью ИИ. Они представлены как учебные работы, а не готовые производственные сервисы.",
++  "projectsIntro": "Два учебных прототипа, разработанных с помощью ИИ.",
+   "prototype": "Учебный прототип с помощью ИИ",
+-  "smartText": "Smart Campus — учебный прототип, разработанный с помощью ИИ. Это часть моего портфолио, а не действующий университетский сервис.",
+-  "stockText": "Stock Check — учебный прототип, разработанный с помощью ИИ. Это курсовая работа, а не коммерческая система учёта запасов.",
++  "smartText": "Smart Campus — учебный прототип, разработанный с помощью ИИ и включённый в моё учебное портфолио.",
++  "stockText": "Stock Check — учебный прототип, разработанный с помощью ИИ и включённый в моё учебное портфолио.",
+   "repoLink": "Учебные работы на GitHub",
+-  "repoNote": "Мой открытый профиль GitHub — отправная точка для просмотра репозиториев. Названия прототипов не означают готовность к промышленному использованию.",
++  "repoNote": "Учебные работы и репозитории можно посмотреть в моём открытом профиле GitHub.",
+   "beyondEyebrow": "ЗА ПРЕДЕЛАМИ ЭКРАНА",
+   "beyondTitle": "Разные интересы. Общее направление.",
+   "footballTitle": "Футбол",
+-  "footballText": "Ранее я тренировался в академии ФК «Кайрат» и ФК «Мустанг». Футбол — часть моего опыта и интересов.",
+-  "footballNote": "Речь о прошлых тренировках, без заявления о нынешнем статусе профессионального игрока или поддержке клубов.",
++  "footballText": "Ранее я тренировался в академии ФК «Кайрат» и ФК «Мустанг».",
++  "footballNote": "Футбол — один из моих интересов.",
+   "carsTitle": "Автомобили",
+-  "carsText": "Я интересуюсь автомобилями. Меня привлекают их дизайн и характер.",
++  "carsText": "Автомобили — один из моих интересов.",
+   "businessTitle": "Бизнес и маркетинг",
+-  "businessText": "Бизнес и маркетинг также входят в круг моих интересов и деятельности. Я изучаю, как идеи доносят до людей.",
++  "businessText": "Бизнес и маркетинг входят в круг моих интересов и деятельности.",
+   "directionEyebrow": "ВЗГЛЯД ВПЕРЁД",
+   "directionTitle": "Продолжать учиться. Двигаться дальше.",
+   "directionText": "Хочу продолжать изучать ИТ, бизнес и маркетинг, развивая навыки через практическую работу.",
+   "goalLabel": "Личная мечта",
+   "goalTitle": "BMW M3 2023 года",
+-  "goalText": "Владеть BMW M3 2023 года — моя будущая личная цель. Это мечта, а не заявление о том, что машина уже у меня есть.",
++  "goalText": "Владеть BMW M3 2023 года — моя будущая личная цель.",
+   "contactEyebrow": "НАЧАТЬ ОБЩЕНИЕ",
+   "contactTitle": "Будем на связи.",
+   "contactText": "Ниже — мои открытые профили. Ссылки ведут на внешние сервисы.",
+   "privacyTitle": "Коротко о конфиденциальности",
+-  "privacyText": "В этом портфолио нет аналитики, файлов cookie, постоянного хранилища браузера, входа в аккаунт или сбора сообщений. Выбор языка хранится в URL. У внешних сервисов свои правила конфиденциальности; хостинг-провайдер может обрабатывать обычные журналы доступа.",
++  "privacyText": "Код портфолио не собирает сообщения, не использует аналитику и не сохраняет выбор языка в постоянном хранилище. Выбранный язык указан в URL. Хостинг и внешние сервисы профилей могут обрабатывать данные по своим правилам.",
+   "backTop": "Наверх",
+   "footer": "Ерасыл Арыстанбек · Личное учебное портфолио",
+   "sourceNote": "Оригинальная графика. Сайт и учебные прототипы созданы с помощью ИИ."
+--- before/tsis-01/site/lang/en.json
++++ after/tsis-01/site/lang/en.json
+@@ -29,35 +29,35 @@
+   "educationMajor": "Information Systems student",
+   "educationText": "My studies are the starting point for exploring IT through course projects. I am learning by turning ideas into prototypes and reviewing the work with AI assistance.",
+   "learningTag": "A learning portfolio",
+-  "learningNote": "The work here represents student coursework. It does not claim professional qualifications or commercial deployment.",
++  "learningNote": "Student coursework and personal interests, gathered in one place.",
+   "projectsEyebrow": "IDEAS INTO PRACTICE",
+   "projectsTitle": "Course prototypes. Real learning.",
+-  "projectsIntro": "These are AI-assisted course prototypes, presented as learning work rather than finished production services.",
++  "projectsIntro": "Two course prototypes developed with AI assistance.",
+   "prototype": "AI-assisted course prototype",
+-  "smartText": "Smart Campus is a course prototype developed with AI assistance. It is part of my learning portfolio, not a deployed university service.",
+-  "stockText": "Stock Check is a course prototype developed with AI assistance. It represents coursework, not a commercial inventory product.",
++  "smartText": "Smart Campus is a course prototype developed with AI assistance, included in my learning portfolio.",
++  "stockText": "Stock Check is a course prototype developed with AI assistance, included in my learning portfolio.",
+   "repoLink": "Explore coursework on GitHub",
+-  "repoNote": "My public GitHub profile is the starting point for repository evidence. Prototype names do not imply production readiness.",
++  "repoNote": "Browse my public GitHub profile for coursework and repositories.",
+   "beyondEyebrow": "OFF THE SCREEN",
+   "beyondTitle": "Different interests. One direction.",
+   "footballTitle": "Football",
+-  "footballText": "I previously trained at FC Kairat Academy and FC Mustang. Football is part of my background and interests.",
+-  "footballNote": "Past training; no current professional-player status or club endorsement is claimed.",
++  "footballText": "I previously trained at FC Kairat Academy and FC Mustang.",
++  "footballNote": "Football is one of my interests.",
+   "carsTitle": "Cars",
+-  "carsText": "I am interested in cars. Their design and character are part of what draws me to them.",
++  "carsText": "Cars are one of my interests.",
+   "businessTitle": "Business & marketing",
+-  "businessText": "Business and marketing are also part of my interests and activity. I am exploring how ideas are communicated and brought to people.",
++  "businessText": "Business and marketing are part of my interests and activity.",
+   "directionEyebrow": "LOOKING AHEAD",
+   "directionTitle": "Keep learning. Keep moving.",
+   "directionText": "I want to continue exploring IT, business and marketing while developing my skills through practical work.",
+   "goalLabel": "A personal aspiration",
+   "goalTitle": "2023 BMW M3",
+-  "goalText": "Owning a 2023 BMW M3 is a future personal goal. It is an aspiration, not a statement of current ownership.",
++  "goalText": "Owning a 2023 BMW M3 is a future personal goal.",
+   "contactEyebrow": "OPEN A CONVERSATION",
+   "contactTitle": "Let’s connect.",
+   "contactText": "Find my public profiles below. These links take you to external services.",
+   "privacyTitle": "A small privacy note",
+-  "privacyText": "This portfolio has no analytics, cookies, persistent browser storage, login or message collection. The language preference stays in the URL. External profile services have their own privacy policies; the hosting provider may process normal access logs.",
++  "privacyText": "The portfolio code collects no messages, uses no analytics and stores no persistent language preference. The selected language lives in the URL. Hosting and external profile services may process data under their own policies.",
+   "backTop": "Back to top",
+   "footer": "Yerassyl Arystanbek · Personal learning portfolio",
+   "sourceNote": "Original artwork. AI-assisted website and course prototypes."
+--- before/tsis-01/tests/source_checks.py
++++ after/tsis-01/tests/source_checks.py
+@@ -96,7 +96,7 @@
+         require(not re.search(r'\b\d{10,}\b|-----BEGIN .*PRIVATE KEY-----|(?:AKIA|ghp_)[A-Za-z0-9]{16,}',text), f'Potential sensitive pattern in {f.name}')
+     require(not any(f.name=='.env' or f.name=='node_modules' for f in SITE.rglob('*')), 'Forbidden file')
+ check('Heuristic sensitive-data/file scan (not a privacy guarantee)', privacy)
+-check('Three-language factual qualification phrases exist', lambda:require(all(all(word in dictionaries[lang][key] for word in words) for lang, key, words in [('en','smartText',['AI assistance','course prototype']),('en','stockText',['AI assistance','course prototype']),('ru','smartText',['учебный прототип','ИИ']),('ru','stockText',['учебный прототип','ИИ']),('kk','smartText',['ЖИ','оқу прототипі']),('kk','stockText',['ЖИ','оқу прототипі']),('en','footballText',['previously']),('ru','footballText',['Ранее']),('kk','footballText',['Бұрын']),('en','goalText',['future','not']),('ru','goalText',['будущая','не']),('kk','goalText',['болашақтағы','емес'])]), 'Qualification absent'))
++check('Three-language factual qualification phrases exist', lambda:require(all(all(word in dictionaries[lang][key] for word in words) for lang, key, words in [('en','smartText',['AI assistance','course prototype']),('en','stockText',['AI assistance','course prototype']),('ru','smartText',['учебный прототип','ИИ']),('ru','stockText',['учебный прототип','ИИ']),('kk','smartText',['ЖИ','оқу прототипі']),('kk','stockText',['ЖИ','оқу прототипі']),('en','footballText',['previously']),('ru','footballText',['Ранее']),('kk','footballText',['Бұрын']),('en','goalText',['Owning','2023 BMW M3','future personal goal']),('ru','goalText',['Владеть','BMW M3 2023','будущая личная цель']),('kk','goalText',['2023','BMW M3','ие болу','болашақтағы жеке мақсатым'])]), 'Qualification absent'))
+ check('Focus and reduced-motion rules present (source-only)', lambda:require(':focus-visible' in css and '@media(prefers-reduced-motion:reduce)' in css, 'CSS rules missing'))
+ resources=assets()+['lang/kk.json','lang/ru.json','lang/en.json']
+ size=sum((SITE/f).stat().st_size for f in set(resources))

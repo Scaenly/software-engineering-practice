@@ -1,0 +1,45 @@
+# Actual deployed-source snapshot; remaining academic limits in report.md and AI_USAGE.md.
+schema: 1
+assignment: "tsis-01"
+student:
+  name: "Yerassyl Arystanbek"
+  student_id: "" # Intentionally withheld from the public repository.
+  group: "16:00-17:00"
+  github: "Scaenly"
+assistant:
+  tool: "ChatGPT Work / Codex, authorized additional agent"
+  model: "not displayed"
+site:
+  url: "https://yerassyl-portfolio.rf.gd/?lang=en"
+  final_commit: "4c32a8ff07d4b68a7f17d27312a54accd5764921"
+  release_tag: "tsis-01-release"
+  launch_date: "2026-12-07"
+  languages: [kk, ru, en]
+  authentication: "none"
+counts:
+  functional_requirements: 10
+  nonfunctional_requirements: 7
+  user_stories: 6
+  acceptance_criteria: 7
+  tests: 22
+  tests_passed: 19
+  exchanges: 7
+checker:
+  pass: 26
+  fail: 0
+  error: 0
+  commit: "57201b2e4726c4424dcb29f3584429567aacdcea"
+  known_fails: []
+review_findings:
+  - "site/app.js RV-01: pending translation feedback and deadline corrected; controlled timer regression passed; student review pending"
+  - "FR-05 RV-02: verified direct Smart Campus and Stock Check source links added; student review pending"
+  - "NFR-07 RV-06: HTML/CSS formatted with token-equivalence checks; student review pending"
+  - "NFR-05 RV-03: allowlist, safe textContent and stale-request guards retained; student review pending"
+honesty:
+  free_plans_only: no
+  content_truthful: yes
+  no_private_data_published: yes
+  permissions_obtained: yes
+  translations_reviewed: yes
+  runs_unedited: yes
+  ai_usage_disclosed: yes

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="640" viewBox="0 0 600 640" fill="none">
+<defs><linearGradient id="surface" x1="50" y1="40" x2="550" y2="620" gradientUnits="userSpaceOnUse"><stop stop-color="#253025"/><stop offset="1" stop-color="#151b15"/></linearGradient><linearGradient id="fade" x1="130" y1="80" x2="470" y2="520" gradientUnits="userSpaceOnUse"><stop stop-color="#d1f66a"/><stop offset="1" stop-color="#627d3b"/></linearGradient><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#c4d5b8" stroke-opacity=".045"/></pattern></defs>
+<rect x="18" y="24" width="564" height="592" rx="160" fill="url(#surface)"/>
+<rect x="18" y="24" width="564" height="592" rx="160" fill="url(#grid)"/>
+<circle cx="300" cy="314" r="253" stroke="#657b51" stroke-opacity=".18"/>
+<circle cx="300" cy="314" r="214" stroke="#657b51" stroke-opacity=".12"/>
+<g transform="translate(111 82) rotate(-12 190 220)" stroke="url(#fade)" stroke-width="1.5">
+<rect x="24" y="15" width="330" height="430" rx="2"/><path d="M24 230H354"/><circle cx="189" cy="230" r="61"/><circle cx="189" cy="230" r="3" fill="#d1f66a"/>
+<path d="M105 15V85H273V15M145 15V45H233V15M105 445V375H273V445M145 445V415H233V445"/><path d="M148 85Q189 126 230 85M148 375Q189 334 230 375"/>
+<path d="M30 15A6 6 0 0 1 24 21M348 15A6 6 0 0 0 354 21M30 445A6 6 0 0 0 24 439M348 445A6 6 0 0 1 354 439"/>
+</g>
+<path d="M47 450C112 447 119 390 182 365S290 353 331 310S396 260 471 253" stroke="#d1f66a" stroke-width="2" stroke-dasharray="5 8"/>
+<circle cx="47" cy="450" r="6" fill="#d1f66a"/><circle cx="471" cy="253" r="6" fill="#d1f66a"/>
+<rect x="126" y="448" width="386" height="116" rx="15" fill="#171f17" stroke="#536548" transform="rotate(-6 126 448)"/>
+<g transform="translate(151 454) rotate(-6 170 47)" stroke="#d1f66a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 65L16 45L69 34L110 10H202L248 35L289 41L317 55L320 73H293M246 73H91M45 73H10V65Z"/><path d="M87 34L118 17H196L227 35H87ZM151 17V35"/><circle cx="68" cy="70" r="22" fill="#171f17"/><circle cx="68" cy="70" r="10"/><circle cx="269" cy="70" r="22" fill="#171f17"/><circle cx="269" cy="70" r="10"/><path d="M19 48H50M287 48H305M106 45H126M213 45H230"/></g>
+<path d="M59 101H91M75 85V117M515 533H547M531 517V549" stroke="#8b9b79"/>
+</svg>

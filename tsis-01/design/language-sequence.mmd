@@ -1,0 +1,19 @@
+sequenceDiagram
+    actor Visitor
+    participant Form as Language form
+    participant App as Language controller
+    participant Data as Local dictionaries
+    participant Page as Page content
+    Visitor->>Form: Select language and apply
+    Form->>App: Submit selected code
+    App->>App: Validate kk, ru or en
+    alt Supported language
+        App->>Data: Read matching dictionary
+        Data-->>App: Text and metadata
+        App->>Page: Update textContent, title and lang
+        App->>App: Replace URL query, preserve hash
+        App-->>Visitor: Announce selected language
+    else Unsupported code or loading failure
+        App->>Page: Keep readable English fallback
+        App-->>Visitor: Show explicit fallback feedback
+    end

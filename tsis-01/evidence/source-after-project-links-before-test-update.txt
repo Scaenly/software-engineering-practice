@@ -1,0 +1,29 @@
+PASS S-01: Unique element IDs
+PASS S-02: All internal links resolve once
+PASS S-03: Exactly the six designed sections
+PASS S-04: HTML runtime assets exist locally
+FAIL S-05: Exact external destinations only: Unexpected or missing external link
+PASS S-06: All dictionaries have identical nonempty string keys
+PASS S-07: Initial English text equals dictionary
+PASS S-08: Initial English metadata and aria labels match
+PASS S-09: English language, UTF-8 and key biography in initial HTML
+PASS S-10: Landmarks, one h1 and skip target
+PASS S-11: Labelled native language form and three options
+PASS S-12: Decorative raster-free art has empty alt and dimensions
+PASS S-13: Original SVG assets parse
+PASS S-14: No executable HTML sink, storage or tracking APIs
+PASS S-15: Heuristic sensitive-data/file scan (not a privacy guarantee)
+PASS S-16: Three-language factual qualification phrases exist
+PASS S-17: Initial form is not busy; loading messages exist in all dictionaries
+PASS S-18: HTML and CSS source avoid giant markup/rule lines
+PASS S-19: Focus and reduced-motion rules present (source-only)
+PASS S-20: Conservative local resource sum including all dictionaries: 36261 bytes < 300000
+PASS S-21: Declared text contrast #f0f3e9 / #101310: 16.66:1
+PASS S-22: Declared text contrast #b4bfb0 / #101310: 9.82:1
+PASS S-23: Declared text contrast #b4bfb0 / #191e19: 8.88:1
+PASS S-24: Declared text contrast #d1f66a / #101310: 15.23:1
+PASS S-25: Declared text contrast #101310 / #d1f66a: 15.23:1
+PASS S-26: Declared text contrast #3b4d21 / #d1f66a: 7.54:1
+
+SUMMARY: 25 PASS, 1 FAIL
+LIMITS: source assertions, selected declared contrast pairs and heuristic scans only; no rendered accessibility, geometry, public link availability, browser compatibility, deployment or human translation verdict.

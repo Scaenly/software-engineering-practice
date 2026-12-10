@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-10",
+  "executor": "Codex in Chromium, not student or peer",
+  "navigation": [
+    {
+      "heading": "Learning through coursework.",
+      "id": "education",
+      "top": 185,
+      "url": "https://yerassyl-portfolio.rf.gd/?lang=en#education",
+      "viewport": 936
+    },
+    {
+      "heading": "Course prototypes. Real learning.",
+      "id": "projects",
+      "top": 184,
+      "url": "https://yerassyl-portfolio.rf.gd/?lang=en#projects",
+      "viewport": 936
+    },
+    {
+      "heading": "Different interests. One direction.",
+      "id": "beyond",
+      "top": 184,
+      "url": "https://yerassyl-portfolio.rf.gd/?lang=en#beyond",
+      "viewport": 936
+    },
+    {
+      "heading": "Keep learning. Keep moving.",
+      "id": "direction",
+      "top": 185,
+      "url": "https://yerassyl-portfolio.rf.gd/?lang=en#direction",
+      "viewport": 936
+    },
+    {
+      "heading": "Let’s connect.",
+      "id": "contact",
+      "top": 405,
+      "url": "https://yerassyl-portfolio.rf.gd/?lang=en#contact",
+      "viewport": 936
+    },
+    {
+      "heading": "Yerassyl Arystanbek",
+      "id": "home",
+      "top": 287,
+      "url": "https://yerassyl-portfolio.rf.gd/?lang=en#home",
+      "viewport": 936
+    }
+  ],
+  "languages": [
+    {
+      "alts": [
+        "Ерасыл Арыстанбек кешкі Эйфель мұнарасының жанында",
+        "Ерасыл жасыл манишкамен футбол жаттығуында",
+        "Қара BMW M3 G80, алдынан көрініс"
+      ],
+      "busy": "false",
+      "description": "Ерасыл Арыстанбек, ҚБТУ-дың Ақпараттық жүйелер мамандығының студенті. ЖИ көмегімен жасалған оқу прототиптері, футбол, көліктер және жоспарлар.",
+      "lang": "kk",
+      "status": "Қазақ тілі қолданылды. Ағымдағы бөлім сақталды.",
+      "title": "Ерасыл Арыстанбек — IT, футбол және болашақ жоспарлар",
+      "url": "https://yerassyl-portfolio.rf.gd/?lang=kk#home"
+    },
+    {
+      "alts": [
+        "Ерасыл Арыстанбек на фоне Эйфелевой башни вечером",
+        "Ерасыл в зелёной манишке на футбольной тренировке",
+        "Чёрный BMW M3 G80, вид спереди"
+      ],
+      "busy": "false",
+      "description": "Ерасыл Арыстанбек, студент КБТУ по направлению «Информационные системы». Учебные прототипы с помощью ИИ, футбол, автомобили и планы.",
+      "lang": "ru",
+      "status": "Русский язык применён. Текущий раздел сохранён.",
+      "title": "Ерасыл Арыстанбек — ИТ, футбол и планы на будущее",
+      "url": "https://yerassyl-portfolio.rf.gd/?lang=ru#home"
+    },
+    {
+      "alts": [
+        "Yerassyl Arystanbek beside the Eiffel Tower at night",
+        "Yerassyl in a green bib during football training",
+        "A black BMW M3 G80 viewed from the front"
+      ],
+      "busy": "false",
+      "description": "Yerassyl Arystanbek, a KBTU Information Systems student. AI-assisted course prototypes, football, cars and future goals.",
+      "lang": "en",
+      "status": "English applied. Your section has been preserved.",
+      "title": "Yerassyl Arystanbek — Systems, football & what comes next",
+      "url": "https://yerassyl-portfolio.rf.gd/?lang=en#home"
+    }
+  ],
+  "assets": {
+    "images": [
+      {
+        "loaded": true,
+        "src": "assets/photos/yerassyl-portrait.webp"
+      },
+      {
+        "loaded": true,
+        "src": "assets/photos/football-training.webp"
+      },
+      {
+        "loaded": true,
+        "src": "assets/photos/bmw-m3-g80.webp"
+      }
+    ],
+    "overflow": false,
+    "scripts": [
+      "app.js?v=photos-20261207"
+    ],
+    "styles": [
+      {
+        "href": "https://yerassyl-portfolio.rf.gd/styles.css?v=photos-20261207",
+        "rules": 132
+      }
+    ],
+    "width": 1363
+  },
+  "limits": "Desktop Chromium only; human translation approval, peer test, mobile hosted screenshot and other browser engines remain separate.",
+  "independent_resource_inspection": {
+    "status": "INCOMPLETE",
+    "observation": "Top-level stylesheet URL inspection rejected by browser-client URL policy; no workaround attempted. Main page stylesheet parsed with 132 CSS rules and portfolio rendered normally."
+  }
+}

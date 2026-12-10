@@ -1,0 +1,16 @@
+Created the first usable AI-assisted prototype. Model: **not displayed**.
+
+Files in `tsis-01/site/`:
+
+- `index.html` — six semantic sections and complete initial English content.
+- `styles.css` — dark/lime responsive layout, project cards, training trail, focus styles and reduced-motion support.
+- `app.js` — mobile menu, native language-form handling, allowlisted switching, safe text updates, translated metadata and English fallback.
+- `lang/en.json`, `lang/kk.json`, `lang/ru.json` — separate matching translation dictionaries.
+- `assets/pitch-drive.svg`, `assets/favicon.svg` — original local vector artwork.
+- `README.md`, `AGENTS.md` — local commands, deployment guidance, provenance, conventions and acceptance criteria.
+
+The design combines a geometric football pitch and generic car outline with clear typography and restrained lime accents. Language changes preserve the current path, other query parameters and section hash. Unsupported language values or failed translation loading return to readable English with explicit feedback. Approved contact links remain usable without JavaScript.
+
+Preserved the planning response, implementation prompt and this complete response in the requested evidence files. Report, diagrams, supplied checkers and Git state were not modified.
+
+Known limitations: translations require student review; individual project repositories were not supplied, so repository evidence links to the approved GitHub profile. Browser, accessibility, performance and hosted HTTPS checks have not been executed in this exchange. Nothing was deployed.

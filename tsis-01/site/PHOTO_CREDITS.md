@@ -1,0 +1,5 @@
+# Photo sources and permissions
+
+- Portrait and football training photographs: supplied by Yerassyl for this public portfolio. The user confirmed he is the central player in the green bib and that the photographer and other players permit publication. No player names or invented dates/club affiliation are added to the photo.
+- BMW M3 G80 reference photo: Tokumeigakarinoaoshima, Wikimedia Commons, CC0 1.0. Source: https://commons.wikimedia.org/wiki/File:The_frontview_of_BMW_M3_Competition_M_xDrive_(G80).jpg . Licence: https://creativecommons.org/publicdomain/zero/1.0/ . The photo illustrates the aspiration; it does not establish ownership or the pictured vehicle's model year. The user's initially supplied car image was not published because its reuse permission was unknown.
+- Website assets were encoded as WebP at original pixel dimensions; metadata omitted. Football screenshot black margins are hidden by CSS framing. Caption, source link and author credit appear on the website. User originals remain unchanged.
