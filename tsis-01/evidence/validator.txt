@@ -9,7 +9,7 @@ PASS   D6   assistant.model is an exact model name or not displayed             
 PASS   D7   site: HTTPS URL, final commit, tag, launch date, languages, authentication  https://yerassyl-portfolio.rf.gd/?lang=en at 4c32a8ff07d4b68a7f17d27312a54accd5764921, tag tsis-01-release, kk, ru, en
 PASS   D8   checker numbers add up                                                      pass + fail + error = 26
 PASS   D9   checker numbers match a run made now                                        declared 26/0/0, a run now gives 26/0/0
-PASS   D10  checker.commit                                                              checker.commit: 03de036fd1d5eeaf46088f9f3dda4a87241c7f4e
+PASS   D10  checker.commit                                                              checker.commit: 57201b2e4726c4424dcb29f3584429567aacdcea
 PASS   D11  known_fails lists exactly what still fails                                  known_fails matches the checker: []
 PASS   D12  counts match report.md and ai-evidence.md                                   counts filled and match
 PASS   D13  review_findings: three, each naming what it is about                        4 review findings
