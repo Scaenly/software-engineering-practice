@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-10",
+  "tag": "tsis-01-release",
+  "commit": "4c32a8ff07d4b68a7f17d27312a54accd5764921",
+  "url": "https://github.com/Scaenly/software-engineering-practice/releases/tag/tsis-01-release",
+  "label": "Pre-release",
+  "scope": "Deployed source snapshot; academic human checks remain pending; PR remains open and unmerged."
+}

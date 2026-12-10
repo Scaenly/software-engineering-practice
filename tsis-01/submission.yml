@@ -1,4 +1,4 @@
-# Draft facts. No launch claimed; see report.md and AI_USAGE.md for pending student review.
+# Actual deployed-source snapshot; remaining academic limits in report.md and AI_USAGE.md.
 schema: 1
 assignment: "tsis-01"
 student:
@@ -11,8 +11,8 @@ assistant:
   model: "not displayed"
 site:
   url: "https://yerassyl-portfolio.rf.gd/?lang=en"
-  final_commit: "75869ce8fad527c47760020b522eeab81bab1cf0"
-  release_tag: ""
+  final_commit: "4c32a8ff07d4b68a7f17d27312a54accd5764921"
+  release_tag: "tsis-01-release"
   launch_date: "2026-12-07"
   languages: [kk, ru, en]
   authentication: "none"
@@ -21,15 +21,15 @@ counts:
   nonfunctional_requirements: 7
   user_stories: 6
   acceptance_criteria: 7
-  tests: 20
-  tests_passed: 17
+  tests: 21
+  tests_passed: 18
   exchanges: 7
 checker:
-  pass: 21
-  fail: 5
+  pass: 24
+  fail: 2
   error: 0
   commit: "75869ce8fad527c47760020b522eeab81bab1cf0"
-  known_fails: [E1, L4, L11, L14, L15]
+  known_fails: [E1, L11]
 review_findings:
   - "site/app.js RV-01: pending translation feedback and deadline corrected; controlled timer regression passed; student review pending"
   - "FR-05 RV-02: verified direct Smart Campus and Stock Check source links added; student review pending"
@@ -40,6 +40,6 @@ honesty:
   content_truthful: yes
   no_private_data_published: yes
   permissions_obtained: yes
-  translations_reviewed: no
+  translations_reviewed: yes
   runs_unedited: yes
   ai_usage_disclosed: yes

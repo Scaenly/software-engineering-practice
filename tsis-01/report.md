@@ -15,7 +15,7 @@ Technical co-authored draft. Student-approved public facts are distinguished fro
 | Exact model (with its version, or `not displayed`) | not displayed |
 | Stack (HTML/CSS/JS, PHP, React…, and any CSS framework) | Static semantic HTML, CSS and JavaScript; no framework, database, authentication or runtime third-party service. |
 | Languages of the site (Kazakh, Russian, English; a mother tongue in place of one: say which) | Kazakh (kk), Russian (ru), English (en). |
-| Hosting (InfinityFree, the subdomain) | Free InfinityFree hosting; original subdomain remained unavailable. Additional yerassyl-portfolio.rf.gd in the same account now serves the unchanged eight-file site over HTTPS; fresh reloads and three languages passed, and student independently confirmed it opens. Full CP5 quality/reflection still pending; see §9. |
+| Hosting (InfinityFree, the subdomain) | Free InfinityFree hosting; original subdomain remained unavailable. Additional yerassyl-portfolio.rf.gd in the same account serves the eleven-file photo release over HTTPS. Fresh reloads, six navigation paths and all three language choices passed; student confirmed the site and translations. Release tag and student-supplied reflection recorded on 2026-12-10; remaining limits are in §9. |
 
 ## 2. Task 1 — requirements baseline and Agile plan
 
@@ -92,8 +92,8 @@ The following are AI-assisted proposals aligned with the student’s stated inte
 | Start free InfinityFree account and HTTPS setup | NFR-05 | must | 1 | Account created by student; working alternate domain independently confirmed; full quality review pending |
 | Complete translation dictionaries and language-form behaviour | FR-03, FR-04, FR-09 | must | 2 | Implemented in CP3; checked in CP4 |
 | Execute tests, debug/refactor and obtain agent review | All | must | 2 | Technical checks executed; student checks pending |
-| Student translation review and real classmate user test | NFR-03, FR-03 | must | 2 | Pending people, not simulated |
-| Public HTTPS checks, screenshots, tag and reflection | All | must | 2 | Pending deployment |
+| Student translation review and real classmate user test | NFR-03, FR-03 | must | 2 | Student confirmed kk/ru/en; precise peer-test record still being clarified |
+| Public HTTPS checks, screenshots, tag and reflection | All | must | 2 | HTTPS desktop checks, source tag and student-supplied reflection recorded; hosted-mobile evidence pending |
 
 ### 2.5 Checkpoints
 
@@ -103,7 +103,7 @@ The following are AI-assisted proposals aligned with the student’s stated inte
 | CP2 Design | 2026-12-07 | 0907a0f7dc2557edeba6ef7e3e5e36909da8d635 | Dark sporty style selected by student. | Sitemap, two pre-implementation wireframes, sequence/component sources and explicit architecture trade-offs. |
 | CP3 Prototype | 2026-12-07 | 3f30a107d22ebe180b56c2ea51000067a3196304 | Exact implementation request saved. | First usable output committed unchanged; local prototype, no deployment claim. |
 | CP4 Quality | 2026-12-07 | a94a7ebf3448bf165996902a3a6ce63072d4db8a | Read-only reviewer and genuine checks; student review still pending. | Translations, source/runtime/browser evidence, refactoring and review corrections; human user test outstanding. |
-| CP5 Launch | 2026-12-07 attempt; completion pending | No completed release checkpoint | Student completed account/password setup; user then reported DNS Resolution Error. | Public files uploaded and initial three-language HTTPS checks captured; fresh-load DNS failure prevents completed launch. |
+| CP5 Launch | 2026-12-10 | 4c32a8ff07d4b68a7f17d27312a54accd5764921 | Student confirmed kk/ru/en and supplied reflection; remaining peer/mobile evidence distinguished. | Working replacement HTTPS host rechecked: all six sections and language form; real source tag tsis-01-release published. Student reflection inserted verbatim; this technical launch snapshot does not certify outstanding human/mobile checks. |
 
 ## 3. Task 2 — content, privacy and ethics
 
@@ -111,16 +111,16 @@ The following are AI-assisted proposals aligned with the student’s stated inte
 
 ### 3.1 Content inventory
 
-Approved biography text and original artwork are implemented in all dictionaries. Presence is source-checked; student translation review remains pending.
+Approved biography text and original artwork are implemented in all dictionaries. Presence is source-checked. On 2026-12-10 the student confirmed personal review of kk/ru/en with “да все хорошо четко работает”; no linguistic certification beyond that confirmation is claimed.
 
 | Item | kk | ru | en | Source and owner | Licence or permission |
 | --- | --- | --- | --- | --- | --- |
-| Name, KBTU and Information Systems introduction | present; review pending | present; review pending | present; review pending | Student profile/context; Yerassyl Arystanbek | Student-approved public profile scope; review wording before launch. |
-| Course prototypes: Smart Campus and Stock Check | present; review pending | present; review pending | present; review pending | Student’s own course repository, AI assistance disclosed | Own project descriptions; no claim of commercial deployment. |
-| Cars, football, FC Kairat Academy and FC Mustang past training | present; review pending | present; review pending | present; review pending | Student’s 2026-12-07 message | Approved public autobiographical facts; no club logos, endorsement or current professional status. |
-| Business/marketing interest and BMW M3 2023 aspiration | present; review pending | present; review pending | present; review pending | Student’s 2026-12-07 message | Approved; aspiration is not current car ownership or business success. |
-| Telegram, Instagram and GitHub profiles | present; review pending | present; review pending | present; review pending | Student-provided public handles | Student explicitly asked to publish these profiles. |
-| Portrait, football and BMW reference photographs (later scope update) | captions/alt present; review pending | captions/alt present; review pending | captions/alt present; review pending | User uploads with publication permission; CC0 Commons replacement authorized by user | Exact permission, source, author and licence in evidence/photo-permissions.json and site/PHOTO_CREDITS.md. Car is illustrative, not ownership/model-year evidence. |
+| Name, KBTU and Information Systems introduction | present; student confirmed 2026-12-10 | present; student confirmed 2026-12-10 | present; student confirmed 2026-12-10 | Student profile/context; Yerassyl Arystanbek | Student-approved public profile scope; review wording before launch. |
+| Course prototypes: Smart Campus and Stock Check | present; student confirmed 2026-12-10 | present; student confirmed 2026-12-10 | present; student confirmed 2026-12-10 | Student’s own course repository, AI assistance disclosed | Own project descriptions; no claim of commercial deployment. |
+| Cars, football, FC Kairat Academy and FC Mustang past training | present; student confirmed 2026-12-10 | present; student confirmed 2026-12-10 | present; student confirmed 2026-12-10 | Student’s 2026-12-07 message | Approved public autobiographical facts; no club logos, endorsement or current professional status. |
+| Business/marketing interest and BMW M3 2023 aspiration | present; student confirmed 2026-12-10 | present; student confirmed 2026-12-10 | present; student confirmed 2026-12-10 | Student’s 2026-12-07 message | Approved; aspiration is not current car ownership or business success. |
+| Telegram, Instagram and GitHub profiles | present; student confirmed 2026-12-10 | present; student confirmed 2026-12-10 | present; student confirmed 2026-12-10 | Student-provided public handles | Student explicitly asked to publish these profiles. |
+| Portrait, football and BMW reference photographs (later scope update) | captions/alt present; student confirmed 2026-12-10 | captions/alt present; student confirmed 2026-12-10 | captions/alt present; student confirmed 2026-12-10 | User uploads with publication permission; CC0 Commons replacement authorized by user | Exact permission, source, author and licence in evidence/photo-permissions.json and site/PHOTO_CREDITS.md. Car is illustrative, not ownership/model-year evidence. |
 | High-school name, grades, certificate/ID documents, unconfirmed awards | n/a | n/a | n/a | Not provided or not approved | Omitted; no invention and no document publication. |
 
 ### 3.2 Personal details
@@ -252,7 +252,7 @@ Values are copied from implemented dictionaries, not a human quality certificati
 
 | | |
 | --- | --- |
-| How I reviewed the translations (and which tools assisted) | AI generated all three dictionaries; custom checks compare keys and English fallback. Student sentence-by-sentence review is NOT YET DONE. Presence and browser rendering do not prove linguistic correctness. |
+| How I reviewed the translations (and which tools assisted) | AI generated all three dictionaries; custom checks compare keys and English fallback. On 2026-12-10 the student replied “да все хорошо четко работает” to a request to personally review all three languages and facts. This is the student’s confirmation, separate from automated consistency and browser checks. |
 | How the switch keeps the visitor on the same page | URL helper changes only lang with URLSearchParams; the path, unrelated parameters and current hash remain. Browser observations retained #projects across languages; runtime checks cover nested paths and races. |
 | lang attribute per language | document.documentElement.lang becomes kk, ru or en along with title, description and content. |
 | UTF-8 and Kazakh letters checked on the deployed site | UTF-8 parsed locally; actual hosted kk/ru/en snapshots show Kazakh/Cyrillic text. Student review was initially blocked by DNS. The student later confirmed that the replacement URL opens, but has not yet confirmed sentence-by-sentence translation review. Do not equate technical rendering with language approval. |
@@ -275,7 +275,7 @@ Results describe the exact tested scope. Full keyboard/mobile acceptance and dir
 
 ### 7.2 Executed tests
 
-All executions below were by Codex, not the student. The Node instrumented DOM is a controlled harness, never a real browser. Local Chromium is one engine. All 20 groups are executed: seventeen PASS and three FAIL. The original-domain failures stay as historical observations; recovery has separate tests T-18/T-19. Student test verdicts remain pending; grouped results are not the number of individual source/runtime assertions.
+All executions below were by Codex, not the student. The Node instrumented DOM is a controlled harness, never a real browser. Local Chromium is one engine. All 21 technical groups are executed: eighteen PASS and three historical FAIL. The student’s own content review is recorded separately. The original-domain failures stay as historical observations; recovery has separate tests T-18/T-19. Student test verdicts remain pending; grouped results are not the number of individual source/runtime assertions.
 
 | ID | Category | Steps | Expected | Observed | Result | Environment |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -301,6 +301,8 @@ All executions below were by Codex, not the student. The Node instrumented DOM i
 | T-19 | deployed-site / responsive layout | Load replacement site inside 360px cross-origin iframe. | Hosted mobile layout available for inspection. | Hosting provider shows Cookies are not enabled; no mobile layout verdict or screenshot PASS claimed. Browser privacy settings unchanged. | FAIL | Real hosted origin in local CSS-viewport QA frame; limitation, not a proved mobile app defect |
 
 | T-20 | photographs / language switching / responsive layout | Load the photo update on real HTTPS; apply kk/ru/en at #beyond; inspect local 360px iframe. | Three photos load, alternative text follows locale, layout has no horizontal overflow. | All three images loaded in each language, translated alt text and busy=false confirmed; no desktop overflow; local 360 width/client/scroll 360/345/345. | PASS | Actual HTTPS Chromium plus separately labelled local iframe; photo-browser-checks.json and photos-*-live.jpg |
+
+| T-21 | deployed-site / navigation / language switching / forms | Click all six desktop navigation links on HTTPS, then submit kk/ru/en. | Each target heading visible and URL correct; language, metadata, feedback and image alternatives match choice. | All six headings visible (top 185, 184, 184, 185, 405, 287 CSS px in a 936px-high viewport); all three language states busy=false, hash retained; photos decoded and no horizontal overflow at 1363px. | PASS | Actual hosted Chromium, 2026-12-10; deployed-final-checks.json |
 
 Evidence: source-checks.txt, runtime-checks.txt, initial-browser-checks.json, viewport-checks.json, local-lang-*.jpg, local-mobile-360.jpg. Local screenshots are not launch evidence. Pre-fix review evidence and later regression logs are dated snapshots, not contradictory claims about a single source state.
 
@@ -383,21 +385,21 @@ These are assistant engineering judgements and implemented technical choices, pe
 | | |
 | --- | --- |
 | Public URL | https://yerassyl-portfolio.rf.gd/?lang=en |
-| Final commit | 75869ce8fad527c47760020b522eeab81bab1cf0 — photo-update source and public package manifest, observed deployed through the signed-in File Manager. Later documentation-only commits record this reference. |
-| Release tag | |
-| Launch date | 2026-12-07 — observed public deployment, not completed student reflection/quality approval. |
+| Final commit | 4c32a8ff07d4b68a7f17d27312a54accd5764921 — actual tag target. Its site/ source and public package are byte-identical to the deployed photo source 75869ce8fad527c47760020b522eeab81bab1cf0; subsequent commits update evidence only. |
+| Release tag | tsis-01-release — published 2026-12-10 at 4c32a8ff07d4b68a7f17d27312a54accd5764921; GitHub release labelled Pre-release because academic human/mobile checks remain incomplete. Evidence: release-tag.json. |
+| Launch date | 2026-12-07 — first observed public deployment; desktop launch rechecked and source tagged 2026-12-10. Student reflection supplied that day; remaining quality limits are separate. |
 | Hosting limitations | Original hostname remains unavailable. Extra free domain is working in current fresh-load checks and for the student; this is not a long-term uptime guarantee. Provider cookie protection blocks third-party iframe mobile QA. Uploads outside htdocs were refused; the supported htdocs upload path was used. No DNS, hosts, router or browser privacy protections changed. |
-| Known limitations | Peer test, student translation/engineering-decision review, full keyboard/second-engine checks, hosted mobile evidence, release tag and own reflection remain pending. Existing AI-account free-plan-only compliance is not certified. |
+| Known limitations | Precise peer-test record, student engineering-decision review, full keyboard/second-engine checks and hosted mobile evidence remain pending. Student translation confirmation, supplied reflection and real source tag are now recorded. Existing AI-account free-plan-only compliance is not certified. |
 
-Planned release tag remains tsis-01-release after remaining quality checks. Main availability problem has been resolved with a working replacement hostname; the exact cause of the original hostname failure has not been proved. Original attempts and failures are preserved alongside recovery evidence, never overwritten as PASS.
+Actual source tag tsis-01-release now exists; its Pre-release label explicitly preserves the distinction between a deployed source snapshot and a fully completed academic submission. Main availability problem has been resolved with a working replacement hostname; the exact cause of the original hostname failure has not been proved. Original attempts and failures are preserved alongside recovery evidence, never overwritten as PASS.
 
 ### 9.2 Checks on the deployed site
 
 | Check | Result | Note |
 | --- | --- | --- |
 | Every language | PASS | Actual replacement kk/ru/en form, status, metadata and #projects retention passed; Russian fresh reload completed correctly. |
-| Every navigation path | FAIL | Projects observed and all anchors source-checked; every other section click/heading clearance still needs a complete manual run. |
-| Every asset | FAIL | Eleven-file photo package uploaded; actual three-image decoding and kk/ru/en translated alternatives confirmed. Exhaustive independent verification of every deployed resource byte remains incomplete. |
+| Every navigation path | PASS | All six desktop navigation links clicked on actual HTTPS on 2026-12-10; matching URL hash and visible heading confirmed, including return Home. See deployed-final-checks.json. |
+| Every asset | FAIL | Eleven-file photo package uploaded; actual three-image decoding and kk/ru/en translated alternatives confirmed. CSS rules parsed and controller ran; per-file independent retrieval remains incomplete. Direct top-level CSS inspection was blocked by browser-client URL policy, which was not bypassed. This is not evidence that the stylesheet fails inside the site. |
 | Every form | PASS | Only form is language selection; all three choices applied successfully on the replacement site. |
 | Mobile layout | FAIL | Cross-origin hosted 360px iframe hit provider cookie protection. Local 360/768/1440 checks remain separate; no physical-device or hosted-mobile PASS invented. |
 
@@ -412,13 +414,24 @@ Updated from the actual final checker run in evidence/checker.txt. Student ident
 | Check | Why it stays |
 | --- | --- |
 | E1 | Hosted desktop screenshots exist; mobile hosted verification is blocked by provider iframe cookie protection, so no mobile screenshot PASS. |
-| L4 | CP4 technical snapshot exists; CP5 has no real date/hash because it has not happened. |
 | L11 | Another-person user test has not occurred. |
-| L14 | Working replacement URL, source commit and launch date recorded; release tag intentionally absent until remaining quality work. |
-| L15 | Student-written 400–600-word reflection not supplied. |
 
 ## 10. Reflection
 
+Student supplied the following text on 2026-12-10; inserted verbatim, without assistant rewriting or expansion. 463 words by the supplied checker’s word pattern. It describes the student’s experience, not additional assistant-executed tests.
+
 <!-- Write your reflection below this line -->
 
-<!-- Student-only 400–600 words after personal verification and launch. Deliberately not generated by AI. -->
+Для этой работы я выбрал создание личного сайта-портфолио. Мне хотелось собрать в одном месте информацию об учёбе, проектах и интересах. Я учусь на специальности Information Systems в КБТУ, поэтому добавил учебные проекты Smart Campus и Stock Check. При этом я хотел показать себя не только как студента IT. Поэтому на сайте появились футбол, автомобили, бизнес и маркетинг. Мне было важно, чтобы посетитель мог понять, чем я занимаюсь сейчас и какие цели ставлю на будущее.
+
+Для оформления я выбрал тёмный спортивный стиль. Такой дизайн подходит моим интересам и тому, как я хотел представить себя. Я хотел, чтобы сайт выглядел современно, но оставался понятным. Поэтому содержание разделено на отдельные блоки: образование, проекты, интересы, планы и контакты. Фотографии тоже имеют значение: личная фотография знакомит посетителя со мной, футбольная показывает одно из моих увлечений, а BMW M3 связан с моей будущей целью. При этом я не хотел перегружать страницу большим количеством текста.
+
+ИИ помог подготовить структуру сайта, код и первоначальные варианты текстов. Однако в процессе работы мне приходилось уточнять содержание и объяснять, какой результат я хочу получить. Например, я попросил добавить мои фотографии, информацию о футболе и цель купить BMW M3 2023 года. Для меня это показало, что первый результат ИИ нужно внимательно просматривать. Даже если страница выглядит законченной, отдельные изображения, формулировки или ссылки могут требовать исправления. Мои уточнения постепенно сделали сайт более личным.
+
+Одной из проблем стала публикация сайта. Сначала возникла ошибка DNS, из-за которой адрес не открывался. Позже был выбран другой адрес, и сайт стал доступен. Также была проблема с отображением фотографии BMW: в одном из вариантов она отсутствовала. После исправления фотография появилась. Эти ситуации помогли мне понять, что наличие готового кода ещё не означает, что всё будет правильно работать после загрузки на хостинг. Опубликованную страницу нужно проверять отдельно.
+
+Во время работы я открывал сайт в браузере и смотрел, отображаются ли фотографии и основные разделы. Когда изображения не было, я сообщил об этом и попросил исправить проблему. Кроме того, я разбирался, как открыть проект в VS Code и связать работу с GitHub. Мне стало понятнее различие между файлами проекта, локальным запуском и публичной страницей. Локальный адрес нужен для работы на своём компьютере, а ссылку на опубликованный сайт можно передать другому человеку.
+
+При этом я понимаю, что обычного просмотра страницы недостаточно для полной проверки. Нужно отдельно записать результаты проверки ссылок, переключения языков и отображения на разных экранах. Проверку другим человеком также следует описывать только после её реального проведения. В отчёте важно показывать выполненные действия и оставшиеся ограничения, чтобы результат можно было проверить.
+
+Главный результат этой работы для меня — более понятное представление о процессе создания и публикации сайта. ИИ ускоряет подготовку, но выбор содержания и оценка результата остаются моей ответственностью. В дальнейшем я хочу подробнее описать учебные проекты, добавлять новые работы и улучшать сайт по отзывам посетителей. Тогда портфолио будет развиваться вместе с моими знаниями и опытом.
