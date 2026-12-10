@@ -11,7 +11,10 @@
   },
   "peer_reply": {
     "student_reply": "все хорошо чтеко работает",
-    "status": "Role and exact tasks pending clarification; not yet represented as a completed structured peer test"
+    "role_confirmation": "друг проверил",
+    "status": "Friend role confirmed; mobile EN/KK views and Smart Campus source destination supported by three supplied screenshots",
+    "evidence": "peer-mobile-check.json",
+    "limit": "Opening a contact was not independently documented and is not claimed as observed."
   },
   "limitations": "Personal technical judgement of every agent finding, other browser engines and hosted-mobile evidence are not inferred from this confirmation."
 }

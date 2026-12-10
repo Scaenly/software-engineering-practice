@@ -1,0 +1,55 @@
+{
+  "received_date": "2026-12-10",
+  "tester_role": "friend, confirmed by student; no name collected",
+  "student_role_reply": "друг проверил",
+  "earlier_student_feedback": "все хорошо чтеко работает",
+  "feedback_scope": "Student-reported general success; no direct statement from the friend was fabricated.",
+  "screenshots": [
+    {
+      "file": "launch-mobile-en.jpg",
+      "source_upload": "5249077810066826929.jpg",
+      "bytes": 63818,
+      "sha256": "da063f9d39a2d7bbcee8efa7e928b7aca39ea990dd94900938fc4cdcb2dae2ee",
+      "format": "JPEG",
+      "pixel_dimensions": [
+        590,
+        1280
+      ],
+      "exif_tag_count": 0,
+      "observed": "English hero and portrait visible with public hostname"
+    },
+    {
+      "file": "launch-mobile-kk.jpg",
+      "source_upload": "5249077810066826933.jpg",
+      "bytes": 65668,
+      "sha256": "36609439b156fb3da5e52f6f3ac1fb585b077eb76984f8430c0fa135357f8082",
+      "format": "JPEG",
+      "pixel_dimensions": [
+        590,
+        1280
+      ],
+      "exif_tag_count": 0,
+      "observed": "Kazakh hero, language selection and applied-status feedback visible with public hostname"
+    },
+    {
+      "file": "peer-smart-campus-mobile.jpg",
+      "source_upload": "5249077810066826932.jpg",
+      "bytes": 55678,
+      "sha256": "2207aa56d0dfeae06ec6c4f16d3fec810a7e36f259ca6259338708e61c7c7e10",
+      "format": "JPEG",
+      "pixel_dimensions": [
+        590,
+        1280
+      ],
+      "exif_tag_count": 0,
+      "observed": "GitHub week-08/app source directory visible, matching the Smart Campus project link"
+    }
+  ],
+  "inspection": "Parent assistant visually inspected all three user-provided images. Originals copied byte-for-byte; no cropping, generated content, retouching or extension changes.",
+  "device_scope": "iOS-style mobile browser interface visible; exact browser app, device model and CSS viewport width not established. Screenshots show 16:04/16:05 but do not independently prove a calendar date.",
+  "limitations": [
+    "Supplied screenshots show English/Kazakh hero rendering, portrait and the Smart Campus source destination.",
+    "Contact opening, all mobile sections, all mobile languages, keyboard/screen-reader behaviour and absence of horizontal overflow outside these views are not established."
+  ],
+  "correction": "No product defect reported for the observed tasks; no product-code change made. The report and evidence now record the real peer/mobile check."
+}

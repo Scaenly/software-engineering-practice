@@ -92,8 +92,8 @@ The following are AI-assisted proposals aligned with the student’s stated inte
 | Start free InfinityFree account and HTTPS setup | NFR-05 | must | 1 | Account created by student; working alternate domain independently confirmed; full quality review pending |
 | Complete translation dictionaries and language-form behaviour | FR-03, FR-04, FR-09 | must | 2 | Implemented in CP3; checked in CP4 |
 | Execute tests, debug/refactor and obtain agent review | All | must | 2 | Technical checks executed; student checks pending |
-| Student translation review and real classmate user test | NFR-03, FR-03 | must | 2 | Student confirmed kk/ru/en; precise peer-test record still being clarified |
-| Public HTTPS checks, screenshots, tag and reflection | All | must | 2 | HTTPS desktop checks, source tag and student-supplied reflection recorded; hosted-mobile evidence pending |
+| Student translation review and real classmate user test | NFR-03, FR-03 | must | 2 | Student confirmed kk/ru/en; friend role and observed mobile/project tasks documented with screenshots |
+| Public HTTPS checks, screenshots, tag and reflection | All | must | 2 | HTTPS desktop checks, source tag, student-supplied reflection and real peer/mobile screenshots recorded |
 
 ### 2.5 Checkpoints
 
@@ -103,7 +103,7 @@ The following are AI-assisted proposals aligned with the student’s stated inte
 | CP2 Design | 2026-12-07 | 0907a0f7dc2557edeba6ef7e3e5e36909da8d635 | Dark sporty style selected by student. | Sitemap, two pre-implementation wireframes, sequence/component sources and explicit architecture trade-offs. |
 | CP3 Prototype | 2026-12-07 | 3f30a107d22ebe180b56c2ea51000067a3196304 | Exact implementation request saved. | First usable output committed unchanged; local prototype, no deployment claim. |
 | CP4 Quality | 2026-12-07 | a94a7ebf3448bf165996902a3a6ce63072d4db8a | Read-only reviewer and genuine checks; student review still pending. | Translations, source/runtime/browser evidence, refactoring and review corrections; human user test outstanding. |
-| CP5 Launch | 2026-12-10 | 4c32a8ff07d4b68a7f17d27312a54accd5764921 | Student confirmed kk/ru/en and supplied reflection; remaining peer/mobile evidence distinguished. | Working replacement HTTPS host rechecked: all six sections and language form; real source tag tsis-01-release published. Student reflection inserted verbatim; this technical launch snapshot does not certify outstanding human/mobile checks. |
+| CP5 Launch | 2026-12-10 | 4c32a8ff07d4b68a7f17d27312a54accd5764921 | Student confirmed kk/ru/en, supplied reflection and confirmed friend testing; real mobile screenshots received 2026-12-10. | Working replacement HTTPS host rechecked: all six sections and language form; real source tag tsis-01-release published. Student reflection inserted verbatim; later evidence records the peer/mobile observations with explicit limits; personal engineering-decision review remains separate. |
 
 ## 3. Task 2 — content, privacy and ethics
 
@@ -275,7 +275,7 @@ Results describe the exact tested scope. Full keyboard/mobile acceptance and dir
 
 ### 7.2 Executed tests
 
-All executions below were by Codex, not the student. The Node instrumented DOM is a controlled harness, never a real browser. Local Chromium is one engine. All 21 technical groups are executed: eighteen PASS and three historical FAIL. The student’s own content review is recorded separately. The original-domain failures stay as historical observations; recovery has separate tests T-18/T-19. Student test verdicts remain pending; grouped results are not the number of individual source/runtime assertions.
+T-01–T-21 were executed by Codex, not the student; T-22 records student-supplied peer/mobile screenshots visually inspected by Codex, not a claimed assistant-operated phone test. The Node instrumented DOM is a controlled harness, never a real browser. Local Chromium is one engine. All 22 recorded groups have observations: nineteen PASS and three historical FAIL. The student’s own content review is recorded separately. The original-domain failures stay as historical observations; recovery has separate tests T-18/T-19. Student test verdicts remain pending; grouped results are not the number of individual source/runtime assertions.
 
 | ID | Category | Steps | Expected | Observed | Result | Environment |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -304,6 +304,8 @@ All executions below were by Codex, not the student. The Node instrumented DOM i
 
 | T-21 | deployed-site / navigation / language switching / forms | Click all six desktop navigation links on HTTPS, then submit kk/ru/en. | Each target heading visible and URL correct; language, metadata, feedback and image alternatives match choice. | All six headings visible (top 185, 184, 184, 185, 405, 287 CSS px in a 936px-high viewport); all three language states busy=false, hash retained; photos decoded and no horizontal overflow at 1363px. | PASS | Actual hosted Chromium, 2026-12-10; deployed-final-checks.json |
 
+| T-22 | deployed-site / responsive layout / language switching / links | Friend opens the public site on a phone in English/Kazakh and reaches Smart Campus source; student supplies screenshots. | Hero content and photo render, Kazakh feedback appears, source destination is correct. | Three real supplied images show EN/KK hero, portrait, successful Kazakh status and GitHub week-08/app. No specific defect was reported; contact opening and other mobile sections are not inferred. | PASS | Student-confirmed friend; assistant inspection of supplied mobile screenshots, received 2026-12-10; peer-mobile-check.json |
+
 Evidence: source-checks.txt, runtime-checks.txt, initial-browser-checks.json, viewport-checks.json, local-lang-*.jpg, local-mobile-360.jpg. Local screenshots are not launch evidence. Pre-fix review evidence and later regression logs are dated snapshots, not contradictory claims about a single source state.
 
 Photo update: the student requested portrait/football/car images after deployment. The unknown-source car upload was excluded and replaced with an authorized CC0 photograph. Images use intrinsic dimensions, a high-priority hero, lazy lower images and translated alternatives. All original pixel dimensions are retained in encoded assets; CSS frames the football screenshot without its black bars. Actual updated checks: **28 source + 28 controlled runtime assertions PASS**, saved in photo-source-checks.txt and photo-runtime-checks.txt. Their scope does not imply human language review or physical-device testing. The complete deployment bundle remains below 300000 bytes.
@@ -327,7 +329,13 @@ These two lines summarize the actual results in Exchange 3, not a fabricated con
 
 ### 7.4 Manual user test
 
-NOT RUN. The student explicitly confirmed on 2026-12-07 that no other-person test had been conducted because the original site did not open. The replacement URL now opens for the student; no peer-test feedback has yet been supplied. No other-person feedback has been supplied. A proposed task is to find a prototype, change to Kazakh while staying in Projects, then locate Telegram. Record only the actual tester role, steps, observation and any correction after a real session. There is deliberately no completed tester row to satisfy the checker artificially.
+On 2026-12-07 this was genuinely NOT RUN because the original domain did not open. On 2026-12-10 the student confirmed “друг проверил” and supplied three mobile screenshots. Earlier general feedback was “все хорошо чтеко работает”. The assistant inspected the supplied evidence; this was not an assistant-operated physical-phone session or a direct interview with the friend.
+
+| Tester (role) | What they tried | What they found | What was corrected | Evidence |
+| --- | --- | --- | --- | --- |
+| Friend, confirmed by student; no name collected | Open the public portfolio on a phone in English and Kazakh, and find the Smart Campus project/source | English and Kazakh hero text fit the shown mobile view; portrait visible in English; Kazakh selection and successful applied-language status visible; the linked GitHub week-08/app directory opened. Student reported general success, without a specific defect. | No product change was justified by the reported feedback. Added the real screenshots and this bounded record; earlier missing-evidence status is now resolved. | launch-mobile-en.jpg, launch-mobile-kk.jpg, peer-smart-campus-mobile.jpg; peer-mobile-check.json |
+
+The proposed contact-opening task was not shown in these screenshots and is not recorded as independently verified. Exact phone model, browser app and CSS width were not supplied. No full mobile accessibility, every-section, every-language or screen-reader verdict is inferred from three screenshots.
 
 ### 7.5 Security and dependability
 
@@ -389,7 +397,7 @@ These are assistant engineering judgements and implemented technical choices, pe
 | Release tag | tsis-01-release — published 2026-12-10 at 4c32a8ff07d4b68a7f17d27312a54accd5764921; GitHub release labelled Pre-release because academic human/mobile checks remain incomplete. Evidence: release-tag.json. |
 | Launch date | 2026-12-07 — first observed public deployment; desktop launch rechecked and source tagged 2026-12-10. Student reflection supplied that day; remaining quality limits are separate. |
 | Hosting limitations | Original hostname remains unavailable. Extra free domain is working in current fresh-load checks and for the student; this is not a long-term uptime guarantee. Provider cookie protection blocks third-party iframe mobile QA. Uploads outside htdocs were refused; the supported htdocs upload path was used. No DNS, hosts, router or browser privacy protections changed. |
-| Known limitations | Precise peer-test record, student engineering-decision review, full keyboard/second-engine checks and hosted mobile evidence remain pending. Student translation confirmation, supplied reflection and real source tag are now recorded. Existing AI-account free-plan-only compliance is not certified. |
+| Known limitations | Student engineering-decision review and full keyboard/second-engine checks remain pending. Real friend/mobile evidence now covers English/Kazakh hero rendering and the Smart Campus source link, without certifying all mobile sections or contact opening. Student translation confirmation, supplied reflection and real source tag are recorded. Existing AI-account free-plan-only compliance is not certified. |
 
 Actual source tag tsis-01-release now exists; its Pre-release label explicitly preserves the distinction between a deployed source snapshot and a fully completed academic submission. Main availability problem has been resolved with a working replacement hostname; the exact cause of the original hostname failure has not been proved. Original attempts and failures are preserved alongside recovery evidence, never overwritten as PASS.
 
@@ -401,7 +409,9 @@ Actual source tag tsis-01-release now exists; its Pre-release label explicitly p
 | Every navigation path | PASS | All six desktop navigation links clicked on actual HTTPS on 2026-12-10; matching URL hash and visible heading confirmed, including return Home. See deployed-final-checks.json. |
 | Every asset | FAIL | Eleven-file photo package uploaded; actual three-image decoding and kk/ru/en translated alternatives confirmed. CSS rules parsed and controller ran; per-file independent retrieval remains incomplete. Direct top-level CSS inspection was blocked by browser-client URL policy, which was not bypassed. This is not evidence that the stylesheet fails inside the site. |
 | Every form | PASS | Only form is language selection; all three choices applied successfully on the replacement site. |
-| Mobile layout | FAIL | Cross-origin hosted 360px iframe hit provider cookie protection. Local 360/768/1440 checks remain separate; no physical-device or hosted-mobile PASS invented. |
+| Mobile layout | PASS | Real user-supplied phone screenshots show the public hostname, English/Kazakh hero and portrait. The student confirmed a friend tested it. This is a bounded visual verdict for those views, not every mobile section or a measured CSS-width/overflow audit. Earlier iframe-cookie failures are preserved as historical tests. |
+
+Peer/mobile launch evidence received 2026-12-10: launch-mobile-en.jpg, launch-mobile-kk.jpg and peer-smart-campus-mobile.jpg. All are byte-for-byte copies of supplied images; provenance, hashes and limits are in peer-mobile-check.json.
 
 Photo update evidence: photo-browser-checks.json, photo-source-checks.txt, photo-runtime-checks.txt, photos-hero-live.jpg, photos-interests-live.jpg and photos-local-mobile.jpg. The latter is explicitly a local iframe screenshot, not hosted-mobile evidence.
 
@@ -409,12 +419,13 @@ Evidence: hosting-recovery.json, recovery-browser-checks.json, launch-desktop-re
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
-Updated from the actual final checker run in evidence/checker.txt. Student identifier is intentionally withheld from the public declaration, so declaration validator D3 remains FAIL; this follows the public-privacy boundary. An earlier public checkpoint contained it outside site/, prompting automatic push rejection. The student approved the cleanup on 2026-12-07. The remote branch history was replaced using an expected-head lease and fetched back for verification; no identifier was found in its seven checkpoint trees. CP1–CP3, all site files and raw AI transcripts remain unchanged. Older GitHub cached objects may remain accessible; a branch rewrite does not guarantee complete erasure. Historical validator outputs are explicitly privacy-redacted, current outputs are rerun; AI transcripts remain exact. No screenshot renaming, invented URL, fake tester or AI-written personal reflection is used to turn these green. See submission.yml known_fails.
+Updated from the actual final checker run in evidence/checker.txt. Student identifier is intentionally withheld from the public declaration, so declaration validator D3 remains FAIL; this follows the public-privacy boundary. An earlier public checkpoint contained it outside site/, prompting automatic push rejection. The student approved the cleanup on 2026-12-07. The remote branch history was replaced using an expected-head lease and fetched back for verification; no identifier was found in its seven checkpoint trees. CP1–CP3, all site files and raw AI transcripts remain unchanged. Older GitHub cached objects may remain accessible; a branch rewrite does not guarantee complete erasure. Historical validator outputs are explicitly privacy-redacted, current outputs are rerun; AI transcripts remain exact. No local screenshot is relabelled as public deployment, and no invented URL, fake tester or assistant-written reflection is used to turn checks green. The new launch-mobile files are unchanged copies of the actual phone screenshots supplied by the student. See submission.yml known_fails.
 
 | Check | Why it stays |
 | --- | --- |
-| E1 | Hosted desktop screenshots exist; mobile hosted verification is blocked by provider iframe cookie protection, so no mobile screenshot PASS. |
-| L11 | Another-person user test has not occurred. |
+| Provided checker | No retained failures after genuine mobile screenshots and a documented friend test were added; see current checker.txt. A clean structural checker is not a quality/grade guarantee. |
+| Declaration D3 | Student identifier intentionally remains absent from this public repository. |
+| Deployed per-file verification (§9.2) | Independent retrieval of every hosted resource remains incomplete because direct stylesheet-document inspection was blocked by browser-client policy. Observed runtime CSS, script, translations and photos work. |
 
 ## 10. Reflection
 

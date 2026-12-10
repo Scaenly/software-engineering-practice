@@ -21,15 +21,15 @@ counts:
   nonfunctional_requirements: 7
   user_stories: 6
   acceptance_criteria: 7
-  tests: 21
-  tests_passed: 18
+  tests: 22
+  tests_passed: 19
   exchanges: 7
 checker:
-  pass: 24
-  fail: 2
+  pass: 26
+  fail: 0
   error: 0
   commit: "03de036fd1d5eeaf46088f9f3dda4a87241c7f4e"
-  known_fails: [E1, L11]
+  known_fails: []
 review_findings:
   - "site/app.js RV-01: pending translation feedback and deadline corrected; controlled timer regression passed; student review pending"
   - "FR-05 RV-02: verified direct Smart Campus and Stock Check source links added; student review pending"
