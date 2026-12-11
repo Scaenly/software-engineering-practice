@@ -221,6 +221,12 @@ The description as it stands on GitHub, pasted:
 Baseline: 66/66 tests passed. New test against baseline: C3 failed on the old message, 67 other tests passed. Fixed branch: 68/68 passed; typecheck, lint and production build passed.
 C1–C7 were run in the local browser before and after: all seven expected codes match, only C3's message differs; B1/B2 remain unchanged. Evidence and full logs are on the `week-13` branch in `week-13/evidence/`.
 
+Before (baseline):
+![C3 before](https://raw.githubusercontent.com/Scaenly/software-engineering-practice/week-13/week-13/evidence/before.png)
+
+After (feature):
+![C3 after](https://raw.githubusercontent.com/Scaenly/software-engineering-practice/week-13/week-13/evidence/after.png)
+
 ## Risks
 Message text is asserted exactly, so future wording edits require an intentional test update. No booking decision or dependency change. NO MERGE: classmate review, two substantive comments with answers, and human approval are still pending; reciprocal human review is also pending. No AI or self approval substitutes for the classmate.
 ```
@@ -365,6 +371,8 @@ The supplied checker reads app/ on the submission branch. Since NO MERGE is requ
 | L1 | Classmate usernames have not been supplied. |
 | L7 | No classmate comments, answers or approval yet. |
 | L8 | No reciprocal human review yet. |
+
+Latest exact results: workflow checker 17 PASS, 4 FAIL, 0 ERROR; declaration validator 12 PASS, 2 FAIL, 0 ERROR. Full logs: evidence/check-workflow.txt and evidence/validate-submission.txt.
 
 Declaration validator limitations, separate from checker IDs: D3 (student ID blank), D12 (reviewer and reviewed PR missing). Do not invent these fields to make the validator green. The student's own code review and AI-finding classifications remain pending even if the shape checker accepts the draft tables.
 
