@@ -8,9 +8,9 @@
 
 **Every line of the change and the test was read by me before I committed it:** no — student personal acceptance is pending; Codex prepared and checked the commits.
 
-**My pull request was approved by a classmate, never by me or by a second account of mine:** no — no approval exists; no self-approval was attempted.
+**My pull request was approved by a classmate, never by me or by a second account of mine:** yes — alihnwx approved the exact feature head twice; no self-approval.
 
-**My reviewer never pushed, merged or committed a suggestion in my repository:** yes — no reviewer has acted or been assigned yet.
+**My reviewer never pushed, merged or committed a suggestion in my repository:** yes — alihnwx commented and approved; the merge was performed by the author-side assistant after approval.
 
 **The review comments I wrote on my classmate's PR are my own, not an assistant's:** no — reciprocal review has not been done; Codex did not compose/post human review comments.
 
@@ -22,7 +22,7 @@
 
 **Anything I accepted from the AI without fully understanding it:** Student code inspection, classification of findings, and acceptance of the AI-assisted agent-task draft are pending; no claim that the student has understood or personally verified all generated work is made.
 
-The 80–150-word reflection in §10 was supplied by the student and is copied verbatim. Reviewers, human comments, replies, approvals and reciprocal reviews are not fabricated. Provided week-13/README.md and both checkers are unmodified. No real bookings, credentials, deployment or background agent execution.
+The 80–150-word reflection in §10 was supplied by the student and is copied verbatim. The two initial reviewer questions and two author replies were drafted by ChatGPT and posted by their respective account holders. The final approval was verified on GitHub. No reciprocal review has been supplied. Provided week-13/README.md and both checkers are unmodified. No real bookings, credentials, deployment or background agent execution.
 
 Operational limitations: ordinary git push failed for lack of credentials, so GitHub Git-data tools transferred commits and the real resulting SHAs were fetched back. Initial native Chromium was incomplete; a temporary scratch browser runtime enabled genuine local screenshots. GitHub screenshots use the live cloud browser. SETUP.md was not present in the upload or repository; the five submission headings follow the existing Week 12 PR convention. No student ID is published in this draft.
 

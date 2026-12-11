@@ -4,7 +4,7 @@
 **Group:** Monday 16:00–19:00 (repository README)
 **Date:** 2026-12-11
 
-Technical work and observations below were prepared and run by Codex. The student supplied §10 verbatim. Human review, reciprocal review, student code inspection and personal classification of AI findings are pending. No human action is fabricated. The feature remains unmerged; app/ on week-13 intentionally remains the baseline. Feature results refer to d213038.
+Technical work and observations below were prepared and run by Codex. The student supplied §10 verbatim. Received review is recorded from GitHub; reciprocal review, student code inspection and personal classification of AI findings remain pending. The feature is merged into week-13 after approval. The two initial reviewer questions and author replies were AI-assisted drafts posted by the respective accounts. Feature results refer to d213038.
 
 ## 1. Setup
 
@@ -15,7 +15,7 @@ Technical work and observations below were prepared and run by Codex. The studen
 | Stack (language, framework, test runner) | TypeScript, React 18, Vite 7.3.7, Vitest 5.1.0 |
 | Test command | cd week-13/app && npm test |
 | My GitHub username | Scaenly |
-| My reviewer's GitHub username (reviews my PR) | Pending — student has not supplied a classmate username |
+| My reviewer's GitHub username (reviews my PR) | alihnwx |
 | The classmate whose PR I review (GitHub username) | Pending — reciprocal PR not supplied |
 | AI chat for Parts 7–8 (tool) | ChatGPT / Codex, this session; simulated review, no separate agent |
 | Its exact model (with its version, or `not displayed`) | GPT-6 |
@@ -72,7 +72,7 @@ npm warn Unknown env config "http-proxy". This will stop working in the next maj
 | Acceptance criteria | AC2 duration is > 0 and <= 120 minutes. AC6 invalid inputs show understandable feedback. C1–C7 codes unchanged. | C3 checks too_long and 120/121/action; C2 still available. AC2 duration is > 0 and <= 120 minutes. AC6 invalid inputs show understandable feedback. |
 | Owner (assignee) | Scaenly | Scaenly |
 | Labels | enhancement | enhancement |
-| Status (board column or open / closed) | open | open |
+| Status (board column or open / closed) | closed | closed |
 | Linked to | Related to #20 and PR #21 | Related to #19 and PR #21 |
 
 URLs: https://github.com/Scaenly/software-engineering-practice/issues/19 and https://github.com/Scaenly/software-engineering-practice/issues/20.
@@ -228,7 +228,7 @@ After (feature):
 ![C3 after](https://raw.githubusercontent.com/Scaenly/software-engineering-practice/week-13/week-13/evidence/after.png)
 
 ## Risks
-Message text is asserted exactly, so future wording edits require an intentional test update. No booking decision or dependency change. NO MERGE: classmate review, two substantive comments with answers, and human approval are still pending; reciprocal human review is also pending. No AI or self approval substitutes for the classmate.
+Message text is asserted exactly, so future wording edits require an intentional test update. No booking decision or dependency change. Original PR description retained as historical evidence; later approval and merge are recorded in sections 7 and 9. Reciprocal human review is still pending.
 ```
 
 ## 7. Task 6 — the human code review
@@ -237,12 +237,18 @@ Message text is asserted exactly, so future wording edits require an intentional
 
 | | |
 | --- | --- |
-| Reviewer (GitHub username) | Not supplied; collaborator invitation and review request are pending |
+| Reviewer (GitHub username) | alihnwx |
 
 | # | The reviewer's comment | My answer | Changed |
 | --- | --- | --- | --- |
+| 1 | The message is clearer now. Does a 120-minute booking still return available? Please show the before and after results so we can confirm that only the message changed. | Yes, C2 returns available before and after the change. All seven cases have the same reason codes. Only the C3 message changed. All 68 tests passed after the fix. | no — C2 already passes |
+| 2 | How did you check that B1 and B2 stay unchanged after C1–C6? It would help to see the test that checks the booking data. | C7 confirms that B1 and B2 remain unchanged. The existing T8 test also compares the complete booking data before and after the checks. You can see it in contract.test.ts. | no — existing test already checks full data |
 
-**Decision:** PENDING — no human review exists. No approval, questions or answers are invented. After the student supplies a classmate, they must leave two substantive comments and a justified decision; the author must answer every comment. A screenshot of the current open PR is evidence of the pending state, not proof of completed review.
+**Decision:** approve
+
+The reviewer's final comment: Thanks for the explanation. I checked the changes, and everything looks good now. The 120-minute limit works correctly, and the booking data remains unchanged. No further comments from me.
+
+Two APPROVED reviews on d213038 were verified via GitHub. Screenshots: evidence/pr-comments.png and evidence/pr-approval.png. The first two questions and author replies were drafted with ChatGPT and posted by their account holders; the final approval is a separate GitHub action by alihnwx. Collaborator permission was read when checked. Independent authorship of the drafted questions is not claimed.
 
 ### 7.2 The review I gave
 
@@ -329,25 +335,30 @@ AI-assisted draft for the student's review; no claim of personal rewriting or ru
 | Issue is clear and linked to the PR | yes | #19 and #20 are linked in PR #21 with acceptance criteria |
 | Diff is focused; no secrets or unrelated changes | yes | fix.diff: two app files, one message line and two tests; no dependency/rule/fixture edit; no secret in added lines |
 | Required tests pass and evidence is visible | yes | Feature: 68/68 tests, C1–C7 before/after, typecheck/lint/build exit 0; logs and screenshots in evidence/ |
-| Reviewer questions are answered | no | No classmate review has happened; no comments or answers exist yet |
-| Human reviewer approves before merge | no | GitHub reviews list is empty; classmate username not supplied |
+| Reviewer questions are answered | yes | Two questions answered on PR #21; reviewer stated no further comments |
+| Human reviewer approves before merge | yes | alihnwx approved exact head d213038 twice on GitHub |
 
-**Decision:** NO MERGE
+**Decision:** MERGED
 
 | | |
 | --- | --- |
-| Merge commit (if merged) | none — the feature PR is open |
-| Blocker and next step (if NO MERGE) | Find a course classmate, add them as collaborator, request two substantive comments and a justified review, answer them, recheck all five gates before merging. Complete reciprocal review and personal finding checks. |
+| Merge commit (if merged) | 7914ff9a5ca5a5905ed4285e5877dc5f54391587 |
+| Blocker and next step (if NO MERGE) | No feature merge blocker; reciprocal review and personal finding checks remain pending. |
 
-`git log --oneline --graph -n 12` on week-13 after the NO MERGE decision and evidence commit:
+`git log --oneline --graph -n 12` on week-13 after the merge:
 
 ```text
-* ff141e6 Record C1-C7 evidence, regression red/green and bounded AI review (#19, #20)
+*   7914ff9 Merge pull request #21: duration feedback
+|\  
+| * d213038 Explain entered duration, 120-minute limit and next action (#19)
+| * 92abedb Pin C3 feedback and the C2 duration boundary (#20)
+* | 94823e2 Declare exact checker results and preserve pending human fields
+* | a3f43cd Document NO MERGE gates, pending human review and student reflection
+* | ff141e6 Record C1-C7 evidence, regression red/green and bounded AI review (#19, #20)
+|/  
 * cf6829e week-13: baseline with README and .gitignore
 * c47b254 initial setup: add README with student info and gitignore
 ```
-
-Feature commits remain on fix/duration-feedback only; no direct app change was pushed to week-13.
 
 ### 9.4 The evidence trace
 
@@ -357,24 +368,20 @@ Feature commits remain on fix/duration-feedback only; no direct app change was p
 | Branch | fix/duration-feedback from week-13 |
 | Commit IDs | 92abedb (#20), d213038 (#19); baseline cf6829e |
 | Pull request | https://github.com/Scaenly/software-engineering-practice/pull/21 |
-| Reviewer | Not assigned — classmate GitHub username pending |
+| Reviewer | alihnwx |
 | Test result | 7/7 C-cases PASS on feature; 68/68 suite PASS; baseline 66/66; intentional C3 red proved the regression test |
-| Final merge status | NO MERGE — human gates are no; both issues and feature PR stay open |
+| Final merge status | MERGED — PR #21 merged after approval; issues #19 and #20 closed |
 
 ### 9.5 Checks I am keeping as FAIL or ERROR
 
-The supplied checker reads app/ on the submission branch. Since NO MERGE is required, that directory remains the baseline; A1 is expected to fail even though the C3 test exists and passes on the feature PR. The missing human steps are disclosed rather than filled with invented evidence. The student ID is blank in the public draft, following the earlier privacy preference.
+Reciprocal review has not been supplied. The student ID is blank in this public draft.
 
 | Check | Why it stays |
 | --- | --- |
-| A1 | C3 regression is on unmerged fix/duration-feedback, not baseline app/ on week-13. Merge only after the human gates pass. |
-| L1 | Classmate usernames have not been supplied. |
-| L7 | No classmate comments, answers or approval yet. |
-| L8 | No reciprocal human review yet. |
+| L1 | The classmate whose PR the student reviews has not been identified. |
+| L8 | No reciprocal review evidence has been supplied. |
 
-Latest exact results: workflow checker 17 PASS, 4 FAIL, 0 ERROR; declaration validator 12 PASS, 2 FAIL, 0 ERROR. Full logs: evidence/check-workflow.txt and evidence/validate-submission.txt.
-
-Declaration validator limitations, separate from checker IDs: D3 (student ID blank), D12 (reviewer and reviewed PR missing). Do not invent these fields to make the validator green. The student's own code review and AI-finding classifications remain pending even if the shape checker accepts the draft tables.
+Declaration validator limitations: student ID and reviewed PR remain missing. The student's own code inspection and AI-finding classifications are still pending.
 
 ## 10. Reflection
 

@@ -14,25 +14,25 @@ project:
 workflow:
   issues: [19, 20]
   pull_request: 21
-  reviewer: ""
+  reviewer: "alihnwx"
   reviewed_pr: ""
-  decision: "no-merge"
+  decision: "merged"
 counts:
   cases_pass: 7
   findings: 3
   findings_confirmed: 0
 checker:
-  pass: 17
-  fail: 4
+  pass: 19
+  fail: 2
   error: 0
-  commit: "a3f43cd2f094a031bf85b4a67dac00e5de046ea8"
-  known_fails: [A1, L1, L7, L8]
+  commit: "7914ff9a5ca5a5905ed4285e5877dc5f54391587"
+  known_fails: [L1, L8]
 review_findings:
   - "C3: Codex demonstrated that the new exact-message assertion fails on the baseline and passes after the feedback fix."
   - "C2: the 120-minute boundary stayed available before and after, and all C1-C7 codes stayed the same."
-  - "Gate: no classmate approval exists, so feature PR #21 is open with NO MERGE and the shared app stays at baseline."
+  - "Gate: alihnwx approved the exact feature head; PR #21 merged into week-13 after all five gates."
 honesty:
-  not_self_approved: no
+  not_self_approved: yes
   reviewer_never_pushed: yes
   booking_decisions_unchanged: yes
   merged_only_through_gate: yes
