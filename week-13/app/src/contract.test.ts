@@ -46,3 +46,18 @@ describe('fixed Week 12 contract', () => {
     expect(checkAvailability({ start, durationMinutes, now, roomBlocked }, SAMPLE_BOOKINGS).reasonCode).toBe(expected);
   });
 });
+
+
+describe('Week 13 duration feedback', () => {
+  test('C3: 121 minutes is too_long and says the limit', () => {
+    const result = checkAvailability({ start: '11:30', durationMinutes: 121, roomBlocked: false, now: '09:00' }, SAMPLE_BOOKINGS);
+    expect(result.reasonCode).toBe('too_long');
+    expect(result.isAvailable).toBe(false);
+    expect(result.message).toBe('121 minutes is too long: a booking can last at most 120 minutes. Choose 120 minutes or less.');
+  });
+  test('C2: 120 minutes remains available', () => {
+    const result = checkAvailability({ start: '11:30', durationMinutes: 120, roomBlocked: false, now: '09:00' }, SAMPLE_BOOKINGS);
+    expect(result.reasonCode).toBe('available');
+    expect(result.isAvailable).toBe(true);
+  });
+});
