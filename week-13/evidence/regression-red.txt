@@ -1,0 +1,36 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> vite-react-typescript-starter@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 /workspace/scratch/df2baf8d8963/repo/week-13/app
+
+ ❯ src/contract.test.ts (24 tests | 1 failed) 13ms
+   ❯ Week 13 duration feedback (2)
+     × C3: 121 minutes is too_long and says the limit 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/contract.test.ts > Week 13 duration feedback > C3: 121 minutes is too_long and says the limit
+AssertionError: expected 'A booking can last at most 120 minute…' to be '121 minutes is too long: a booking ca…' // Object.is equality
+
+Expected: "121 minutes is too long: a booking can last at most 120 minutes. Choose 120 minutes or less."
+Received: "A booking can last at most 120 minutes."
+
+ ❯ src/contract.test.ts:56:28
+     54|     expect(result.reasonCode).toBe('too_long');
+     55|     expect(result.isAvailable).toBe(false);
+     56|     expect(result.message).toBe('121 minutes is too long: a booking ca…
+       |                            ^
+     57|   });
+     58|   test('C2: 120 minutes remains available', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 67 passed (68)
+   Start at  18:27:56
+   Duration  311ms (transform 43%, tests 34%, import 17%, worker 6%)
+

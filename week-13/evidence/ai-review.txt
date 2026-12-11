@@ -1,0 +1,9 @@
+Prompt (README Part 7, executed by this Codex session; attached fix.diff):
+Review this pull request diff in read-only mode: do not rewrite or modify any file. Review it three times, as three reviewers: a security reviewer (permissions, secrets, input risks), a performance reviewer (unnecessary work, regressions) and a test reviewer (missing cases, weak assertions). For each finding give the file and line, a severity (high, medium or low) and the evidence.
+
+Answer (unedited):
+Security reviewer — low — week-13/app/src/checkAvailability.ts:13. The added interpolation uses slot?.duration, the parsed numeric duration, rather than echoing the raw input string. The diff introduces no credential, permission, network call or HTML sink. This is a limited positive finding about the diff, not proof of application-wide security; check validation and the rendering sink separately.
+
+Performance reviewer — low — week-13/app/src/checkAvailability.ts:13. The message map is created on every call, so the new interpolated string is also constructed for successful requests. The existing map was already allocated per call. There is no new loop or I/O in this diff and no measured performance regression; do not claim a benchmark result without measuring it.
+
+Test reviewer — low — week-13/app/src/contract.test.ts:53. The new C3 unit test passes numeric 121, while the form passes a string. It pins the full message, too_long and false availability, and the adjacent C2 test pins 120 as available. A string-duration message assertion is not added by this diff; verify the form path in the browser before accepting that path as covered. No blocking defect is established by this review.

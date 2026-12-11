@@ -1,0 +1,14 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> vite-react-typescript-starter@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 /workspace/scratch/df2baf8d8963/repo/week-13/app
+
+
+ Test Files  3 passed (3)
+      Tests  66 passed (66)
+   Start at  18:25:13
+   Duration  517ms (transform 71%, import 15%, tests 11%, worker 3%)
+
