@@ -1,0 +1,40 @@
+schema: 1
+week: "13"
+student:
+  name: "Yerassyl Arystanbek"
+  student_id: ""
+  github: "Scaenly"
+assistant:
+  tool: "ChatGPT / Codex"
+  model: "GPT-6"
+project:
+  starting_point: "week-12"
+  baseline_commit: "cf6829e13d91b880994fe05cd5393526bd4cdfd4"
+  language: "ts"
+workflow:
+  issues: [19, 20]
+  pull_request: 21
+  reviewer: "alihnwx"
+  reviewed_pr: ""
+  decision: "merged"
+counts:
+  cases_pass: 7
+  findings: 3
+  findings_confirmed: 0
+checker:
+  pass: 19
+  fail: 2
+  error: 0
+  commit: "7914ff9a5ca5a5905ed4285e5877dc5f54391587"
+  known_fails: [L1, L8]
+review_findings:
+  - "C3: Codex demonstrated that the new exact-message assertion fails on the baseline and passes after the feedback fix."
+  - "C2: the 120-minute boundary stayed available before and after, and all C1-C7 codes stayed the same."
+  - "Gate: alihnwx approved the exact feature head; PR #21 merged into week-13 after all five gates."
+honesty:
+  not_self_approved: yes
+  reviewer_never_pushed: yes
+  booking_decisions_unchanged: yes
+  merged_only_through_gate: yes
+  outputs_unedited: yes
+  ai_usage_disclosed: yes

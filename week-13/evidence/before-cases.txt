@@ -1,0 +1,8 @@
+C1: invalid_time — Enter valid HH:MM times and a positive whole duration ending by 24:00.
+C2: available — Room A-101 is available for the requested interval.
+C3: too_long — A booking can last at most 120 minutes.
+C4: overlap — The requested interval overlaps an existing booking.
+C5: room_blocked — Room A-101 is blocked.
+C6: available — Room A-101 is available for the requested interval.
+C7: unchanged — B1 10:00–11:00 and B2 14:00–15:00 unchanged after C1–C6.
+7/7 cases match the expected codes; DOM schedule unchanged.

@@ -1,0 +1,18 @@
+Week 13 submission.yml - shape only, never quality   (submission.yml)
+
+PASS   D1   schema and week                                          schema 1, week 13
+PASS   D2   student.name                                             student.name: Yerassyl Arystanbek
+FAIL   D3   student.student_id                                       student.student_id is empty
+PASS   D4   student.github                                           student.github: Scaenly
+PASS   D5   assistant.tool                                           assistant.tool: ChatGPT / Codex
+PASS   D6   assistant.model is an exact model name or not displayed  assistant.model: GPT-6
+PASS   D7   project: starting point, baseline commit, language       week-12, ts, baseline cf6829e13d91b880994fe05cd5393526bd4cdfd4
+PASS   D8   checker numbers add up                                   pass + fail + error = 21
+PASS   D9   checker numbers match a run made now                     declared 19/2/0, a run now gives 19/2/0
+PASS   D10  checker.commit                                           checker.commit: 7914ff9a5ca5a5905ed4285e5877dc5f54391587
+PASS   D11  known_fails lists exactly what still fails               known_fails matches the checker: ['L1', 'L8']
+FAIL   D12  workflow and counts match lab-report.md                  workflow.reviewed_pr must be the URL of the classmate's PR you reviewed
+PASS   D13  review_findings: three, each naming what it is about     3 review findings
+PASS   D14  honesty block answered                                   honesty block answered
+------------------------------------------------------------------------------
+SUMMARY pass=12 fail=2 error=0   (14 checks)

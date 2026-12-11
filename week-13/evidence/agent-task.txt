@@ -1,0 +1,10 @@
+Prompt (README Part 8, executed by this Codex session):
+Draft a bounded background-agent task for a 121-minute validation test. Use an isolated feature branch and fictional test data only. Allow only repository inspection, focused edits and local tests. Return a diff, test output and a reviewable PR description. Require human approval before merge; do not deploy.
+Project files: week-13/app/src/contract.test.ts; week-13/app/src/checkAvailability.ts; week-13/app/src/validation.ts; week-13/app/src/booking.ts; week-13/app/src/bookingRules.ts; week-13/app/src/sampleData.ts; week-13/app/src/App.tsx; week-13/app/package.json; week-13/app/AGENTS.md.
+Test command: cd week-13/app && npm test.
+Issue: #20. Plan only; do not run a background agent.
+
+Answer (unedited):
+Create an isolated branch fix/agent-121-test from the author's feature branch containing the proposed message. Read AGENTS.md and inspect the validator, feedback function, fixture and existing tests. Edit only week-13/app/src/contract.test.ts. Add a C3 regression using fictional Room A-101, B1 10:00–11:00, B2 14:00–15:00 and now 09:00. Assert that 11:30 plus 121 minutes remains too_long, is unavailable and names both 121 and the 120-minute limit with a next action. Confirm that 120 minutes remains available and inputs are unchanged.
+
+Allow repository inspection, a focused test-file edit, npm test, npm run typecheck, npm run lint, npm run build and git diff --check. Limit runtime to 10 minutes in an isolated local checkout, without network or production access. Do not read secrets, add dependencies, change booking rules, deploy, push directly to main or week-13, or merge. Stop on unexpected files or failures and report the blocker. Return the branch name, focused diff, exact test logs and a reviewable PR description. Scaenly and an independent classmate must inspect the result; human approval is required before any merge. Roll back by discarding the isolated branch; if already merged, the author prepares a revert PR for independent review.
