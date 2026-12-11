@@ -1,33 +1,30 @@
 # AI Usage Disclosure — Week 13
 
-Required by the course academic policy (Generative AI use level **D — AI-integrated**).
-You are responsible for the accuracy, testing and integrity of everything you submit,
-including anything an AI tool produced.
-
 | Tool | Exact model / plan | Used for | Which files it touched |
 | --- | --- | --- | --- |
-| | | the change and the regression test (Parts 3–4), if an assistant wrote any of it | |
-| | | the simulated AI-agent review (Part 7) | none — a chat, read-only |
-| | | the background-agent task, with the deck's prompt (Part 8) | none — a chat |
+| ChatGPT / Codex | GPT-6 (system-provided identity); user plan not independently checked | Repository inspection, baseline README/.gitignore, two issues, C3/C2 tests, message change, local tests/build/browser checks, screenshots, reports, declarations, GitHub branches/commits/PR descriptions | app/README.md, app/.gitignore, app/src/contract.test.ts and app/src/checkAvailability.ts on feature; lab-report.md, AI_USAGE.md, submission.yml, evidence/* |
+| ChatGPT / Codex | GPT-6 | Simulated security/performance/test review, read-only during that step | none during review; answer recorded afterward in report/evidence |
+| ChatGPT / Codex | GPT-6 | Deck prompt and bounded task design; no background agent run | no project code; draft spec recorded afterward |
 
-**Every line of the change and the test was read by me before I committed it:** yes / no
-<!-- Name anything you committed without reading. -->
+**Every line of the change and the test was read by me before I committed it:** no — student personal acceptance is pending; Codex prepared and checked the commits.
 
-**My pull request was approved by a classmate, never by me or by a second account of mine:** yes / no
+**My pull request was approved by a classmate, never by me or by a second account of mine:** no — no approval exists; no self-approval was attempted.
 
-**My reviewer never pushed, merged or committed a suggestion in my repository:** yes / no
+**My reviewer never pushed, merged or committed a suggestion in my repository:** yes — no reviewer has acted or been assigned yet.
 
-**The review comments I wrote on my classmate's PR are my own, not an assistant's:** yes / no
+**The review comments I wrote on my classmate's PR are my own, not an assistant's:** no — reciprocal review has not been done; Codex did not compose/post human review comments.
 
-**I classified every AI finding in §8.2 after checking it myself:** yes / no
+**I classified every AI finding in §8.2 after checking it myself:** no — all are unverified pending the student's own checks. Codex evidence is explicitly identified.
 
-**I used another assistant as well (to write the issues, the PR description, to explain an error …):** yes / no
-<!-- If "yes": which one, the exact model, and for which part. -->
+**I used another assistant as well (to write the issues, the PR description, to explain an error …):** no — this same Codex session prepared them; no second assistant or sub-agent.
 
-**Every terminal output in lab-report.md was pasted from a real run, unedited:** yes / no
+**Every terminal output in lab-report.md was pasted from a real run, unedited:** yes — captured stdout/stderr was copied as logged; excerpts are not substituted for complete suite logs. Commands are labelled outside the blocks.
 
-**Anything I accepted from the AI without fully understanding it:**
-<!-- Name the file and the part. An honest entry here costs far less than a blank one that turns out to be untrue. -->
+**Anything I accepted from the AI without fully understanding it:** Student code inspection, classification of findings, and acceptance of the AI-assisted agent-task draft are pending; no claim that the student has understood or personally verified all generated work is made.
 
-Signed: <your name>
-Date:
+The 80–150-word reflection in §10 was supplied by the student and is copied verbatim. Reviewers, human comments, replies, approvals and reciprocal reviews are not fabricated. Provided week-13/README.md and both checkers are unmodified. No real bookings, credentials, deployment or background agent execution.
+
+Operational limitations: ordinary git push failed for lack of credentials, so GitHub Git-data tools transferred commits and the real resulting SHAs were fetched back. Initial native Chromium was incomplete; a temporary scratch browser runtime enabled genuine local screenshots. GitHub screenshots use the live cloud browser. SETUP.md was not present in the upload or repository; the five submission headings follow the existing Week 12 PR convention. No student ID is published in this draft.
+
+Signed: pending student acceptance (prepared for Yerassyl Arystanbek)
+Date: 2026-12-11
